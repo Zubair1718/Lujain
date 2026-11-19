@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="description" content="LOJAIN — Bespoke modest couture atelier from Dubai Design District. Custom abayas, liquid silk kaftans, and festive bishts. Made-to-measure, hand-crafted in UAE." />
+  <title>LOJAIN — Bespoke Modest Atelier | Dubai, UAE</title>
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://lojain.ae/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="LOJAIN — Bespoke Modest Atelier" />
+  <meta property="og:description" content="Custom abayas, liquid silks, and festive bishts. Made-to-measure couture from Dubai d3." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Italiana&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Almarai:wght@300;400;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Fade-in utility (small inline to avoid FOUC) -->
+  <style>
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .arabic-inline { font-family: 'Almarai', sans-serif; }
+
+    /* Stagger children */
+    .stagger-1 { transition-delay: 0.1s; }
+    .stagger-2 { transition-delay: 0.2s; }
+    .stagger-3 { transition-delay: 0.3s; }
+    .stagger-4 { transition-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-hidden="true"></div>
+
+  <!-- Toast Notification -->
+  <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <!-- ════════════════════════════════════════════════════
+       MOBILE DRAWER
+  ════════════════════════════════════════════════════ -->
+  <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+    <div class="mobile-drawer-inner">
+      <div>
+        <div class="drawer-header">
+          <span class="drawer-brand">LOJAIN</span>
+          <button class="drawer-close" onclick="closeMenu()" aria-label="Close menu">✕</button>
+        </div>
+        <ul class="drawer-nav">
+          <li><a href="#new-in"     onclick="closeMenu()" data-i18n="nav_new">New Arrivals</a></li>
+          <li><a href="#categories" onclick="closeMenu()" data-i18n="nav_collections">Collections</a></li>
+          <li><a href="#process"    onclick="closeMenu()" data-i18n="nav_process">Our Process</a></li>
+          <li><a href="#about"      onclick="closeMenu()" data-i18n="nav_atelier">The Atelier</a></li>
+        </ul>
+      </div>
+      <div class="drawer-footer">
+        <p data-i18n="drawer_address">Dubai Design District (d3), UAE</p>
+        <p style="margin-top: 5px;">WhatsApp: +971 4 290 0000</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════
+       ANNOUNCEMENT BAR
+  ════════════════════════════════════════════════════ -->
+  <div class="announcement-bar" data-i18n="announcement">
+    ✧ Made-to-Measure Couture &amp; Custom Tailoring · Free Delivery across UAE over <strong>AED 250</strong> · Pay in 4 with <strong>Tabby</strong>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════════════════ -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+
+      <!-- Left: Hamburger + Desktop links -->
+      <div class="nav-left">
+        <button
+          class="mobile-menu-btn"
+          id="hamburgerBtn"
+          onclick="toggleMenu()"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-menu">
+          <li><a href="#new-in"     data-i18n="nav_new">New Arrivals</a></li>
+          <li><a href="#categories" data-i18n="nav_collections">Collections</a></li>
+          <li><a href="#process"    data-i18n="nav_process">Our Process</a></li>
+          <li><a href="#about"      data-i18n="nav_atelier">The Atelier</a></li>
+        </ul>
+      </div>
+
+      <!-- Center: Brand -->
+      <a href="#" class="nav-brand" aria-label="LOJAIN — Home">
+        <span class="brand-name">LOJAIN</span>
+        <span class="brand-sub" data-i18n="brand_sub">
+          Liquid Silver · <span class="arabic-inline">لُجَيْن</span>
+        </span>
+      </a>
+
+      <!-- Right: Lang, Search, Wishlist, Cart -->
+      <div class="nav-right">
+        <div class="lang-toggle" role="group" aria-label="Language selector">
+          <button class="active" onclick="switchLanguage('en', this)">EN</button>
+          <button onclick="switchLanguage('ar', this)">عر</button>
+        </div>
+
+        <button class="nav-icon-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </button>
+
+        <button
+          class="nav-icon-btn"
+          aria-label="Wishlist"
+          onclick="showToast(window.currentLang === 'ar' ? 'تمت مزامنة قائمة الرغبات' : 'Wishlist synchronized')"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.3l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.9z"/>
+          </svg>
+        </button>
+
+        <button
+          class="nav-icon-btn"
+          aria-label="Shopping bag"
+          onclick="showToast(window.currentLang === 'ar' ? 'حقيبة التسوق جاهزة' : 'Your Bag is ready')"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="cart-count" id="cartCountBadge" aria-label="0 items in cart">0</span>
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════════════════
+       SECTION 1: HERO SLIDESHOW
+  ════════════════════════════════════════════════════ -->
+  <section class="hero-cinematic-slideshow" id="heroExperience" aria-label="Featured collection slideshow">
+
+    <div class="hero-slides-wrapper" id="heroSlidesWrapper">
+
+      <!-- Slide 0: Bespoke Abayas -->
+      <div class="hero-slide active" data-slide-index="0" aria-hidden="false">
+        <img
+          src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=2000&q=85"
+          alt="Bespoke Silver Abayas"
+          class="hero-slide-bg"
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div class="hero-slide-gradient" aria-hidden="true"></div>
+      </div>
+
+      <!-- Slide 1: Liquid Silks -->
+      <div class="hero-slide" data-slide-index="1" aria-hidden="true">
+        <img
+          src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=2000&q=85"
+          alt="Liquid Mulberry Silk Kaftans"
+          class="hero-slide-bg"
+          loading="lazy"
+        />
+        <div class="hero-slide-gradient" aria-hidden="true"></div>
+      </div>
+
+      <!-- Slide 2: Evening Bishts -->
+      <div class="hero-slide" data-slide-index="2" aria-hidden="true">
+        <img
+          src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=2000&q=85"
+          alt="Evening Bishts with Sterling Zari"
+          class="hero-slide-bg"
+          loading="lazy"
+        />
+        <div class="hero-slide-gradient" aria-hidden="true"></div>
+      </div>
+
+      <!-- Slide 3: The Atelier -->
+      <div class="hero-slide" data-slide-index="3" aria-hidden="true">
+        <img
+          src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=2000&q=85"
+          alt="Lojain Dubai d3 Atelier"
+          class="hero-slide-bg"
+          loading="lazy"
+        />
+        <div class="hero-slide-gradient" aria-hidden="true"></div>
+      </div>
+
+    </div>
+
+    <!-- Hero Text Overlay -->
+    <div class="hero-container">
+      <div class="hero-content-box">
+        <span class="hero-eyebrow" id="heroEyebrow" data-i18n="hero_eyebrow_0">
+          Bespoke Couture · 2026
+        </span>
+        <h1 class="hero-headline" id="heroHeadline" data-i18n="hero_title_0">
+          Liquid Silver
+        </h1>
+        <div class="hero-action-row">
+          <a href="#new-in" class="btn-hero-solid" id="heroCta" data-i18n="hero_btn_0">
+            Start Custom Order
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom: Slide indicators + arrows -->
+    <div class="hero-bottom-bar">
+      <div class="hero-indicators" id="heroIndicators" role="tablist" aria-label="Slide controls">
+        <button class="hero-indicator-item active" onclick="jumpToSlide(0)" role="tab" aria-selected="true" aria-label="Go to slide 1: Abayas">
+          <span class="num">01</span>
+          <span class="label" data-i18n="hero_tab_0">Abayas</span>
+          <span class="line" aria-hidden="true"><span class="fill" id="fill0"></span></span>
+        </button>
+        <button class="hero-indicator-item" onclick="jumpToSlide(1)" role="tab" aria-selected="false" aria-label="Go to slide 2: Silks">
+          <span class="num">02</span>
+          <span class="label" data-i18n="hero_tab_1">Silks</span>
+          <span class="line" aria-hidden="true"><span class="fill" id="fill1"></span></span>
+        </button>
+        <button class="hero-indicator-item" onclick="jumpToSlide(2)" role="tab" aria-selected="false" aria-label="Go to slide 3: Bishts">
+          <span class="num">03</span>
+          <span class="label" data-i18n="hero_tab_2">Bishts</span>
+          <span class="line" aria-hidden="true"><span class="fill" id="fill2"></span></span>
+        </button>
+        <button class="hero-indicator-item" onclick="jumpToSlide(3)" role="tab" aria-selected="false" aria-label="Go to slide 4: Atelier">
+          <span class="num">04</span>
+          <span class="label" data-i18n="hero_tab_3">Atelier</span>
+          <span class="line" aria-hidden="true"><span class="fill" id="fill3"></span></span>
+        </button>
+      </div>
+
+      <div class="hero-arrows">
+        <button class="hero-arrow-btn" onclick="prevSlide()" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+        </button>
+        <button class="hero-arrow-btn" onclick="nextSlide()" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════════════════
+       SECTION 2: CATEGORIES
+  ════════════════════════════════════════════════════ -->
+  <section class="categories-section" id="categories">
+    <div class="section-wrap">
+      <div class="section-header fade-up">
+        <span class="section-subtitle" data-i18n="cat_subtitle">Tailored Collections</span>
+        <h2 class="section-title" data-i18n="cat_title">Explore Custom Silhouettes</h2>
+      </div>
+
+      <div class="category-grid">
+
+        <a href="#new-in" class="category-item fade-up stagger-1">
+          <img
+            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80"
+            alt="Bespoke Silver Abayas"
+            class="category-img"
+            loading="lazy"
+          />
+          <div class="category-overlay">
+            <h3 class="category-title" data-i18n="cat_1_title">Bespoke Abayas</h3>
+            <span class="category-meta" data-i18n="cat_1_meta">Custom Length &amp; Cut</span>
+            <span class="category-arrow">Explore →</span>
+          </div>
+        </a>
+
+        <a href="#new-in" class="category-item fade-up stagger-2">
+          <img
+            src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80"
+            alt="Liquid Silk Kaftans"
+            class="category-img"
+            loading="lazy"
+          />
+          <div class="category-overlay">
+            <h3 class="category-title" data-i18n="cat_2_title">Liquid Silks</h3>
+            <span class="category-meta" data-i18n="cat_2_meta">Mulberry Silk Drape</span>
+            <span class="category-arrow">Explore →</span>
+          </div>
+        </a>
+
+        <a href="#new-in" class="category-item fade-up stagger-3">
+          <img
+            src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80"
+            alt="Tailored Linen Co-ords"
+            class="category-img"
+            loading="lazy"
+          />
+          <div class="category-overlay">
+            <h3 class="category-title" data-i18n="cat_3_title">Tailored Co-ords</h3>
+            <span class="category-meta" data-i18n="cat_3_meta">Personalized Inseam</span>
+            <span class="category-arrow">Explore →</span>
+          </div>
+        </a>
+
+        <a href="#new-in" class="category-item fade-up stagger-4">
+          <img
+            src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=800&q=80"
+            alt="Festive Bishts"
+            class="category-img"
+            loading="lazy"
+          />
+          <div class="category-overlay">
+            <h3 class="category-title" data-i18n="cat_4_title">Festive Bishts</h3>
+            <span class="category-meta" data-i18n="cat_4_meta">Zari Hand Needlework</span>
+            <span class="category-arrow">Explore →</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════
+       SECTION 3: PRODUCTS / NEW ARRIVALS
+  ════════════════════════════════════════════════════ -->
+  <section class="products-section" id="new-in" aria-label="New arrivals">
+    <div class="products-inner">
+
+      <div class="section-header fade-up">
+        <span class="section-subtitle" data-i18n="prod_subtitle">Handcrafted Made-to-Measure</span>
+        <h2 class="section-title" data-i18n="prod_title">New Custom Arrivals</h2>
+      </div>
+
+      <!-- Filter Pills -->
+      <div class="filter-pills" role="group" aria-label="Filter products">
+        <button class="filter-pill active" onclick="filterProducts(this)" data-i18n="filter_all">All</button>
+        <button class="filter-pill" onclick="filterProducts(this)" data-i18n="filter_abayas">Abayas</button>
+        <button class="filter-pill" onclick="filterProducts(this)" data-i18n="filter_silks">Silks</button>
+        <button class="filter-pill" onclick="filterProducts(this)" data-i18n="filter_coords">Co-ords</button>
+        <button class="filter-pill" onclick="filterProducts(this)" data-i18n="filter_bisht">Bishts</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="product-grid">
+
+        <!-- Product 1 -->
+        <article class="product-card fade-up stagger-1">
+          <div class="product-frame">
+            <img
+              src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80"
+              alt="Silver Filigree Japanese Crepe Abaya"
+              class="product-img-default"
+              loading="lazy"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80"
+              alt="Silver Filigree Abaya alternate view"
+              class="product-img-hover"
+              loading="lazy"
+            />
+            <span class="product-badge new">New</span>
+            <button class="wishlist-button" onclick="toggleWishlist(this)" aria-label="Save to Wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.3l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.9z"/>
+              </svg>
+            </button>
+            <div class="quick-size-drawer" aria-hidden="true">
+              <span class="size-drawer-label" data-i18n="size_label">Select Custom Length</span>
+              <div class="size-drawer-buttons">
+                <button class="size-pill" onclick="selectSize(this)">52″</button>
+                <button class="size-pill" onclick="selectSize(this)">54″</button>
+                <button class="size-pill" onclick="selectSize(this)">56″</button>
+                <button class="size-pill" onclick="selectSize(this)">58″</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-meta">
+            <div class="product-info">
+              <span class="product-tag">Custom Made-to-Measure</span>
+              <a href="#" class="product-name">Silver Filigree Japanese Crepe Abaya</a>
+              <div class="product-price">AED 580</div>
+            </div>
+            <button class="card-cart-btn" onclick="addToCart('Silver Filigree Abaya')" aria-label="Add Silver Filigree Abaya to cart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Product 2 -->
+        <article class="product-card fade-up stagger-2">
+          <div class="product-frame">
+            <img
+              src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=800&q=80"
+              alt="Liquid Mercury Mulberry Kaftan"
+              class="product-img-default"
+              loading="lazy"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=800&q=80"
+              alt="Liquid Mercury Kaftan alternate"
+              class="product-img-hover"
+              loading="lazy"
+            />
+            <button class="wishlist-button" onclick="toggleWishlist(this)" aria-label="Save to Wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.3l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.9z"/>
+              </svg>
+            </button>
+            <div class="quick-size-drawer" aria-hidden="true">
+              <span class="size-drawer-label" data-i18n="size_label">Select Custom Length</span>
+              <div class="size-drawer-buttons">
+                <button class="size-pill" onclick="selectSize(this)">Custom</button>
+                <button class="size-pill" onclick="selectSize(this)">54″</button>
+                <button class="size-pill" onclick="selectSize(this)">56″</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-meta">
+            <div class="product-info">
+              <span class="product-tag">Pure Mulberry Silk</span>
+              <a href="#" class="product-name">Liquid Mercury Mulberry Kaftan</a>
+              <div class="product-price">AED 720</div>
+            </div>
+            <button class="card-cart-btn" onclick="addToCart('Liquid Mercury Kaftan')" aria-label="Add Liquid Mercury Kaftan to cart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Product 3 -->
+        <article class="product-card fade-up stagger-3">
+          <div class="product-frame">
+            <img
+              src="https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&w=800&q=80"
+              alt="Platinum Vest Wide-Leg Trouser Set"
+              class="product-img-default"
+              loading="lazy"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80"
+              alt="Platinum Linen Set alternate"
+              class="product-img-hover"
+              loading="lazy"
+            />
+            <button class="wishlist-button" onclick="toggleWishlist(this)" aria-label="Save to Wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.3l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.9z"/>
+              </svg>
+            </button>
+            <div class="quick-size-drawer" aria-hidden="true">
+              <span class="size-drawer-label" data-i18n="size_label">Select Custom Inseam</span>
+              <div class="size-drawer-buttons">
+                <button class="size-pill" onclick="selectSize(this)">Petite</button>
+                <button class="size-pill" onclick="selectSize(this)">Regular</button>
+                <button class="size-pill" onclick="selectSize(this)">Tall</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-meta">
+            <div class="product-info">
+              <span class="product-tag">Tailored Linen</span>
+              <a href="#" class="product-name">Platinum Vest &amp; Wide-Leg Trouser Set</a>
+              <div class="product-price">AED 490</div>
+            </div>
+            <button class="card-cart-btn" onclick="addToCart('Platinum Vest Set')" aria-label="Add Platinum Vest Set to cart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Product 4 -->
+        <article class="product-card fade-up stagger-4">
+          <div class="product-frame">
+            <img
+              src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=800&q=80"
+              alt="Obsidian Bisht with Sterling Silver Piping"
+              class="product-img-default"
+              loading="lazy"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80"
+              alt="Obsidian Bisht alternate"
+              class="product-img-hover"
+              loading="lazy"
+            />
+            <span class="product-badge limited">Limited</span>
+            <button class="wishlist-button" onclick="toggleWishlist(this)" aria-label="Save to Wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.3l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.9z"/>
+              </svg>
+            </button>
+            <div class="quick-size-drawer" aria-hidden="true">
+              <span class="size-drawer-label" data-i18n="size_label">Custom Shoulder Cut</span>
+              <div class="size-drawer-buttons">
+                <button class="size-pill" onclick="selectSize(this)">Narrow</button>
+                <button class="size-pill" onclick="selectSize(this)">Standard</button>
+                <button class="size-pill" onclick="selectSize(this)">Oversized</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-meta">
+            <div class="product-info">
+              <span class="product-tag">Night Capsule</span>
+              <a href="#" class="product-name">Obsidian Bisht with Sterling Silver Piping</a>
+              <div class="product-price">AED 640</div>
+            </div>
+            <button class="card-cart-btn" onclick="addToCart('Obsidian Bisht')" aria-label="Add Obsidian Bisht to cart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Product 5 -->
+        <article class="product-card fade-up stagger-1">
+          <div class="product-frame">
+            <img
+              src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80"
+              alt="Ice Chrome Sheer Layered Organza Robe"
+              class="product-img-default"
+              loading="lazy"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80"
+              alt="Ice Chrome Robe alternate"
+              class="product-img-hover"
+              loading="lazy"
+            />
+            <span class="product-badge limited">Limited</span>
+            <button class="wishlist-button" onclick="toggleWishlist(this)" aria-label="Save to Wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.3l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.9z"/>
+              </svg>
+            </button>
+            <div class="quick-size-drawer" aria-hidden="true">
+              <span class="size-drawer-label" data-i18n="size_label">Select Custom Length</span>
+              <div class="size-drawer-buttons">
+                <button class="size-pill" onclick="selectSize(this)">54″</button>
+                <button class="size-pill" onclick="selectSize(this)">56″</button>
+                <button class="size-pill" onclick="selectSize(this)">58″</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-meta">
+            <div class="product-info">
+              <span class="product-tag">Atelier Limited</span>
+              <a href="#" class="product-name">Ice Chrome Sheer Layered Organza Robe</a>
+              <div class="product-price">AED 810</div>
+            </div>
+            <button class="card-cart-btn" onclick="addToCart('Ice Chrome Robe')" aria-label="Add Ice Chrome Robe to cart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Product 6 -->
+        <article class="product-card fade-up stagger-2">
+          <div class="product-frame">
+            <img
+              src="https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?auto=format&fit=crop&w=800&q=80"
+              alt="Watermarked Molten Silver Silk Gown"
+              class="product-img-default"
+              loading="lazy"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1548142813-c348350df52b?auto=format&fit=crop&w=800&q=80"
+              alt="Silver Gown alternate"
+              class="product-img-hover"
+              loading="lazy"
+            />
+            <button class="wishlist-button" onclick="toggleWishlist(this)" aria-label="Save to Wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.3l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.9z"/>
+              </svg>
+            </button>
+            <div class="quick-size-drawer" aria-hidden="true">
+              <span class="size-drawer-label" data-i18n="size_label">Custom Fitting</span>
+              <div class="size-drawer-buttons">
+                <button class="size-pill" onclick="selectSize(this)">Custom</button>
+                <button class="size-pill" onclick="selectSize(this)">Standard</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-meta">
+            <div class="product-info">
+              <span class="product-tag">Eid Occasion</span>
+              <a href="#" class="product-name">Watermarked Molten Silver Silk Gown</a>
+              <div class="product-price">AED 890</div>
+            </div>
+            <button class="card-cart-btn" onclick="addToCart('Watermarked Silver Gown')" aria-label="Add Watermarked Silver Gown to cart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Product 7 -->
+        <article class="product-card fade-up stagger-3">
+          <div class="product-frame">
+            <img
+              src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80"
+              alt="Sterling Silver Micro-Hem Swiss Sheila"
+              class="product-img-default"
+              loading="lazy"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=800&q=80"
+              alt="Swiss Sheila alternate"
+              class="product-img-hover"
+              loading="lazy"
+            />
+            <button class="wishlist-button" onclick="toggleWishlist(this)" aria-label="Save to Wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.3l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.9z"/>
+              </svg>
+            </button>
+            <div class="quick-size-drawer" aria-hidden="true">
+              <span class="size-drawer-label" data-i18n="size_label">Select Dimensions</span>
+              <div class="size-drawer-buttons">
+                <button class="size-pill" onclick="selectSize(this)">1.8m</button>
+                <button class="size-pill" onclick="selectSize(this)">2.0m</button>
+                <button class="size-pill" onclick="selectSize(this)">2.25m</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-meta">
+            <div class="product-info">
+              <span class="product-tag">Swiss Voile</span>
+              <a href="#" class="product-name">Sterling Silver Micro-Hem Swiss Sheila</a>
+              <div class="product-price">AED 195</div>
+            </div>
+            <button class="card-cart-btn" onclick="addToCart('Swiss Sheila')" aria-label="Add Swiss Sheila to cart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+        <!-- Product 8 -->
+        <article class="product-card fade-up stagger-4">
+          <div class="product-frame">
+            <img
+              src="https://images.unsplash.com/photo-1508427953056-b00b8d78ebf5?auto=format&fit=crop&w=800&q=80"
+              alt="Architectural Quilted Silver Stitch Bisht"
+              class="product-img-default"
+              loading="lazy"
+            />
+            <img
+              src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80"
+              alt="Quilted Bisht alternate"
+              class="product-img-hover"
+              loading="lazy"
+            />
+            <span class="product-badge new">New</span>
+            <button class="wishlist-button" onclick="toggleWishlist(this)" aria-label="Save to Wishlist">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.3l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.9z"/>
+              </svg>
+            </button>
+            <div class="quick-size-drawer" aria-hidden="true">
+              <span class="size-drawer-label" data-i18n="size_label">Select Custom Length</span>
+              <div class="size-drawer-buttons">
+                <button class="size-pill" onclick="selectSize(this)">54″</button>
+                <button class="size-pill" onclick="selectSize(this)">56″</button>
+                <button class="size-pill" onclick="selectSize(this)">Custom</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-meta">
+            <div class="product-info">
+              <span class="product-tag">Heritage Atelier</span>
+              <a href="#" class="product-name">Architectural Quilted Silver Stitch Bisht</a>
+              <div class="product-price">AED 920</div>
+            </div>
+            <button class="card-cart-btn" onclick="addToCart('Quilted Silver Bisht')" aria-label="Add Quilted Silver Bisht to cart">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+                <line x1="3" y1="6" x2="21" y2="6"/>
+                <path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
+            </button>
+          </div>
+        </article>
+
+      </div><!-- /product-grid -->
+
+      <div class="view-all-row fade-up">
+        <a href="#" class="btn-outline">
+          View All Pieces
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════
+       SECTION 4: BRAND STORY / EDITORIAL
+  ════════════════════════════════════════════════════ -->
+  <section class="editorial-section" id="about" aria-label="About Lojain">
+    <div class="editorial-banner fade-up">
+
+      <div class="editorial-content">
+        <span class="editorial-eyebrow" data-i18n="story_eyebrow">The Origin · لُجَيْن</span>
+        <h2 class="editorial-title" data-i18n="story_title">
+          Woven in <span class="silver-word">Molten Silver</span>
+        </h2>
+        <p class="editorial-desc" data-i18n="story_desc">
+          Derived from the classical Arabic word for luminous, pure silver, Lojain was founded to offer Emirati women a modern sanctuary of modesty. Each design embodies lightness, movement, and a discreet metallic sheen inspired by Dubai's skyline at dusk.
+        </p>
+
+        <div class="editorial-cta-row">
+          <a href="#new-in" class="btn-hero-solid" data-i18n="story_btn">Explore Custom Capsule</a>
+          <a href="#process" class="btn-outline-light" data-i18n="story_btn2">Book a Fitting</a>
+        </div>
+
+        <div class="editorial-stats">
+          <div class="stat-item">
+            <span class="stat-num" data-i18n="story_stat1">500+</span>
+            <span class="stat-label" data-i18n="story_stat1_label">Pieces Crafted</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" data-i18n="story_stat2">8+</span>
+            <span class="stat-label" data-i18n="story_stat2_label">Years in Dubai</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num" data-i18n="story_stat3">100%</span>
+            <span class="stat-label" data-i18n="story_stat3_label">Custom Made</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-visual">
+        <img
+          src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200&q=80"
+          alt="Lojain Fashion Editorial — Dubai d3 Atelier"
+          loading="lazy"
+        />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════
+       SECTION 5: OUR PROCESS
+  ════════════════════════════════════════════════════ -->
+  <section class="process-section" id="process" aria-label="Our bespoke process">
+    <div class="process-inner">
+
+      <div class="section-header fade-up">
+        <span class="section-subtitle" data-i18n="process_subtitle">The Bespoke Journey</span>
+        <h2 class="section-title" data-i18n="process_title">From Vision to Garment</h2>
+      </div>
+
+      <div class="process-steps">
+
+        <div class="process-step fade-up stagger-1">
+          <div class="step-num-wrap">01</div>
+          <h4 data-i18n="step1_title">Consultation</h4>
+          <p data-i18n="step1_desc">Share your vision, occasion, and style preferences with our master atelier team.</p>
+        </div>
+
+        <div class="process-step fade-up stagger-2">
+          <div class="step-num-wrap">02</div>
+          <h4 data-i18n="step2_title">Custom Measurements</h4>
+          <p data-i18n="step2_desc">Precise measurements taken at our Dubai d3 salon or via our at-home concierge.</p>
+        </div>
+
+        <div class="process-step fade-up stagger-3">
+          <div class="step-num-wrap">03</div>
+          <h4 data-i18n="step3_title">Handcrafting</h4>
+          <p data-i18n="step3_desc">Your garment is handcrafted by our artisans using the finest fabrics and silver threads.</p>
+        </div>
+
+        <div class="process-step fade-up stagger-4">
+          <div class="step-num-wrap">04</div>
+          <h4 data-i18n="step4_title">Delivery</h4>
+          <p data-i18n="step4_desc">White-glove delivery to your door within the agreed timeline, with complimentary alterations.</p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-inner">
+
+      <!-- Brand Column -->
+      <div>
+        <span class="footer-brand-title">LOJAIN</span>
+        <span class="footer-brand-arabic">لُجَيْن — أزياء راقية ومحتشمة</span>
+        <p class="footer-brand-p" data-i18n="footer_desc">
+          Conceived in Dubai Design District (d3). High-fashion modest wear engineered with fluid silver textures and meticulous tailoring.
+        </p>
+        <div class="footer-socials">
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/>
+            </svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Collections -->
+      <div class="footer-col">
+        <h5 data-i18n="footer_col1">Collections</h5>
+        <ul>
+          <li><a href="#new-in" data-i18n="f1">Bespoke Abayas</a></li>
+          <li><a href="#new-in" data-i18n="f2">Liquid Silk Kaftans</a></li>
+          <li><a href="#new-in" data-i18n="f3">Tailored Co-ords</a></li>
+          <li><a href="#new-in" data-i18n="f4">Swiss Chiffon Sheilas</a></li>
+          <li><a href="#new-in" data-i18n="f5">Eid Occasion</a></li>
+        </ul>
+      </div>
+
+      <!-- Client Concierge -->
+      <div class="footer-col">
+        <h5 data-i18n="footer_col2">Client Concierge</h5>
+        <ul>
+          <li><a href="#" data-i18n="f6">Custom Sizing Guide</a></li>
+          <li><a href="#" data-i18n="f7">UAE Shipping Timeline</a></li>
+          <li><a href="#" data-i18n="f8">Doorstep Returns</a></li>
+          <li><a href="#" data-i18n="f9">Track Custom Order</a></li>
+          <li><a href="#" data-i18n="f10">WhatsApp VIP Concierge</a></li>
+        </ul>
+      </div>
+
+      <!-- The Atelier -->
+      <div class="footer-col">
+        <h5 data-i18n="footer_col3">The Atelier</h5>
+        <ul>
+          <li><a href="#about" data-i18n="f11">The Meaning of Lojain</a></li>
+          <li><a href="#process" data-i18n="f12">Bespoke Process</a></li>
+          <li><a href="#" data-i18n="f13">Dubai Flagship Salon</a></li>
+          <li><a href="#" data-i18n="f14">Privacy Policy</a></li>
+          <li><a href="#" data-i18n="f15">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <hr class="footer-divider" />
+
+    <div class="footer-bottom">
+      <p data-i18n="footer_copy">© 2026 LOJAIN Luxury Apparel LLC — Dubai, UAE 🇦🇪</p>
+      <div class="footer-payments">
+        <span class="payment-pill">Visa</span>
+        <span class="payment-pill">Mastercard</span>
+        <span class="payment-pill">Apple Pay</span>
+        <span class="payment-pill">Tabby</span>
+        <span class="payment-pill">Tamara</span>
+      </div>
+      <p data-i18n="footer_vat">Prices in AED (د.إ) incl. VAT</p>
+    </div>
+  </footer>
+
+  <!-- Main JS (deferred) -->
+  <script src="js/main.js" defer></script>
+
+</body>
+</html>
