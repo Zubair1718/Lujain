@@ -56,9 +56,9 @@ export const metadata: Metadata = {
     siteName: "Lujain Dubai",
     images: [
       {
-        url: "/images/collection/olive-pastel.jpeg",
-        width: 1536,
-        height: 2752,
+        url: "/images/catalog/midnight-bloom-primary.jpg",
+        width: 1080,
+        height: 1350,
         alt: "Lujain Dubai Couture Collection",
       },
     ],
