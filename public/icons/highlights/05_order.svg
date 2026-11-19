@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#1D1B18" />
+      <stop offset="65%" stop-color="#131211" />
+      <stop offset="100%" stop-color="#0A0A09" />
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#F5DFB0" />
+      <stop offset="28%" stop-color="#C5A059" />
+      <stop offset="48%" stop-color="#FCF3D7" />
+      <stop offset="72%" stop-color="#C5A059" />
+      <stop offset="90%" stop-color="#A37F38" />
+      <stop offset="100%" stop-color="#7A581F" />
+    </linearGradient>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8CD96" />
+      <stop offset="50%" stop-color="#C5A059" />
+      <stop offset="100%" stop-color="#8A6624" />
+    </linearGradient>
+    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="subtleShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1080" height="1080" fill="url(#bgGrad)" />
+
+  <!-- Outer Guide Ring (Frames perfectly inside Instagram Circle) -->
+  <circle cx="540" cy="540" r="470" fill="none" stroke="url(#goldLine)" stroke-width="1.5" opacity="0.22" />
+  <circle cx="540" cy="540" r="450" fill="none" stroke="url(#goldLine)" stroke-width="0.75" opacity="0.12" />
+
+  <!-- Center Decorative Frame -->
+  <circle cx="540" cy="540" r="310" fill="none" stroke="url(#goldLine)" stroke-width="1" opacity="0.18" stroke-dasharray="4 8" />
+
+  <!-- Main Artwork -->
+  
+  <g transform="translate(540, 545)" filter="url(#subtleShadow)">
+    <!-- Ribbon Handles -->
+    <path d="M -55,-70 C -55,-165 55,-165 55,-70" fill="none" stroke="url(#goldGrad)" stroke-width="5" stroke-linecap="round" />
+    
+    <!-- Boutique Shopping Bag Body -->
+    <path d="M -115,-70 L 115,-70 L 135,145 L -135,145 Z" fill="none" stroke="url(#goldGrad)" stroke-width="4" stroke-linejoin="round" />
+    
+    <!-- Top Fold Crease Line -->
+    <line x1="-118" y1="-45" x2="118" y2="-45" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.4" />
+    
+    <!-- Side Gusset 3D Fold -->
+    <path d="M -115,-70 L -100,145 M 115,-70 L 100,145" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" opacity="0.35" />
+    
+    <!-- Center Embossed Diamond Nuqta Seal -->
+    <polygon points="0,15 22,40 0,65 -22,40" fill="url(#goldGrad)" />
+    <circle cx="0" cy="40" r="5" fill="#131211" />
+    
+    <!-- Subtle UAE Star accent below -->
+    <polygon points="0,95 6,102 0,109 -6,102" fill="url(#goldGrad)" opacity="0.6" />
+  </g>
+
+</svg>

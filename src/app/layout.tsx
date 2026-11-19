@@ -1,0 +1,103 @@
+import type { Metadata, Viewport } from "next";
+import { Jost, Cormorant_Garamond, Almarai } from "next/font/google";
+import "./globals.css";
+import { StoreProvider } from "@/components/StoreContext";
+import CartDrawer from "@/components/CartDrawer";
+import WishlistDrawer from "@/components/WishlistDrawer";
+import FloatingWidgets from "@/components/FloatingWidgets";
+
+const jost = Jost({
+  variable: "--font-jost",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const almarai = Almarai({
+  variable: "--font-almarai",
+  subsets: ["arabic"],
+  weight: ["300", "400", "700", "800"],
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: "#FFFFFF",
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL("https://lujaindubai.com"),
+  title: "Luxury Womenswear & Gulf Couture | LUJAIN DUBAI",
+  description:
+    "Explore Lujain Dubai's handcrafted Gulf womenswear — bespoke Jalabiyas, Moroccan Kaftans, and Silk Cape Sets tailored in the UAE. Ready to wear and made to measure.",
+  keywords: [
+    "Lujain Dubai",
+    "Luxury Womenswear UAE",
+    "Handcrafted Jalabiya",
+    "Moroccan Kaftans Dubai",
+    "Emirati Couture",
+    "Bespoke Kaftan UAE",
+  ],
+  openGraph: {
+    title: "Luxury Womenswear & Gulf Couture | LUJAIN DUBAI",
+    description:
+      "Handcrafted Jalabiyas, Moroccan Kaftans, and Silk Cape Sets tailored in the UAE.",
+    url: "https://lujaindubai.com",
+    siteName: "Lujain Dubai",
+    images: [
+      {
+        url: "/images/collection/olive-pastel.jpeg",
+        width: 1536,
+        height: 2752,
+        alt: "Lujain Dubai Couture Collection",
+      },
+    ],
+    locale: "en_AE",
+    type: "website",
+  },
+  icons: {
+    icon: [
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon.svg", type: "image/svg+xml" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+  },
+  manifest: "/site.webmanifest",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${jost.variable} ${cormorant.variable} ${almarai.variable} h-full antialiased`}
+    >
+      <body
+        suppressHydrationWarning
+        className="min-h-full bg-white text-black font-sans selection:bg-black selection:text-white"
+      >
+        <StoreProvider>
+          {children}
+          <CartDrawer />
+          <WishlistDrawer />
+          <FloatingWidgets />
+        </StoreProvider>
+      </body>
+    </html>
+  );
+}

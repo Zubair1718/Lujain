@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#1D1B18" />
+      <stop offset="65%" stop-color="#131211" />
+      <stop offset="100%" stop-color="#0A0A09" />
+    </radialGradient>
+    <linearGradient id="goldGrad" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#F5DFB0" />
+      <stop offset="28%" stop-color="#C5A059" />
+      <stop offset="48%" stop-color="#FCF3D7" />
+      <stop offset="72%" stop-color="#C5A059" />
+      <stop offset="90%" stop-color="#A37F38" />
+      <stop offset="100%" stop-color="#7A581F" />
+    </linearGradient>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8CD96" />
+      <stop offset="50%" stop-color="#C5A059" />
+      <stop offset="100%" stop-color="#8A6624" />
+    </linearGradient>
+    <filter id="goldGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="subtleShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1080" height="1080" fill="url(#bgGrad)" />
+
+  <!-- Outer Guide Ring (Frames perfectly inside Instagram Circle) -->
+  <circle cx="540" cy="540" r="470" fill="none" stroke="url(#goldLine)" stroke-width="1.5" opacity="0.22" />
+  <circle cx="540" cy="540" r="450" fill="none" stroke="url(#goldLine)" stroke-width="0.75" opacity="0.12" />
+
+  <!-- Center Decorative Frame -->
+  <circle cx="540" cy="540" r="310" fill="none" stroke="url(#goldLine)" stroke-width="1" opacity="0.18" stroke-dasharray="4 8" />
+
+  <!-- Main Artwork -->
+  
+  <g transform="translate(540, 535)" filter="url(#subtleShadow)">
+    <!-- Diamond Nuqta Headpiece / Crown -->
+    <polygon points="0,-200 16,-178 0,-156 -16,-178" fill="url(#goldGrad)" />
+    
+    <!-- Gown Silhouette with Farasha Wing Drape -->
+    <!-- Neckline / Collar -->
+    <path d="M -18,-135 C -10,-130 10,-130 18,-135 L 26,-95 C 10,-90 -10,-90 -26,-95 Z" fill="url(#goldGrad)" />
+    
+    <!-- Bodice and Corset Lines -->
+    <path d="M -24,-90 C -45,-40 -50,10 -32,45 C -15,40 15,40 32,45 C 50,10 45,-40 24,-90 Z" fill="none" stroke="url(#goldGrad)" stroke-width="3" />
+    
+    <!-- Waist Clasp Nuqta -->
+    <polygon points="0,40 12,52 0,64 -12,52" fill="url(#goldGrad)" />
+    
+    <!-- Flowing Farasha Wings (Emirati Cape Drape) -->
+    <path d="M -22,-85 C -120,-40 -185,40 -170,140 C -145,110 -100,85 -55,75" fill="none" stroke="url(#goldGrad)" stroke-width="3.5" stroke-linecap="round" opacity="0.85" />
+    <path d="M 22,-85 C 120,-40 185,40 170,140 C 145,110 100,85 55,75" fill="none" stroke="url(#goldGrad)" stroke-width="3.5" stroke-linecap="round" opacity="0.85" />
+    
+    <!-- Inner Silk Pleat Flutes -->
+    <path d="M -30,55 C -65,110 -110,170 -130,225 C -75,230 -25,232 0,232 C 25,232 75,230 130,225 C 110,170 65,110 30,55 Z" fill="none" stroke="url(#goldGrad)" stroke-width="3.5" />
+    <path d="M -15,62 C -35,115 -55,170 -65,228" fill="none" stroke="url(#goldGrad)" stroke-width="2" opacity="0.6" />
+    <path d="M 15,62 C 35,115 55,170 65,228" fill="none" stroke="url(#goldGrad)" stroke-width="2" opacity="0.6" />
+    <path d="M 0,65 L 0,230" fill="none" stroke="url(#goldGrad)" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.7" />
+  </g>
+
+</svg>
