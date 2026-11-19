@@ -38,22 +38,19 @@ export default function Footer() {
     <footer className="bg-black text-white pt-14 pb-20 sm:pb-24">
       <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-          {/* Column 1 (20% -> ~2-3 cols): Stacked Monogram Logo */}
+          {/* Column 1 (20% -> ~2-3 cols): Brand Logo */}
           <div className="lg:col-span-3 flex flex-col items-start">
-            <Link href="/" className="inline-flex flex-col items-center">
-              <div className="relative w-14 h-14 mb-2">
+            <Link href="/" className="inline-flex flex-col items-start">
+              <div className="relative w-44 h-10 mb-2">
                 <Image
-                  src="/brand/01_Logomark_Master/lujain-symbol-white.svg"
+                  src="/brand/lujain-horizontal-white.svg"
                   alt="Lujain Dubai"
                   fill
                   className="object-contain"
                 />
               </div>
-              <span className="text-[12px] tracking-[0.42em] uppercase text-white pl-[0.42em]">
-                LUJAIN
-              </span>
-              <span className="text-[9px] tracking-[0.3em] uppercase text-white/60 mt-1">
-                DUBAI · AJMAN
+              <span className="text-[10px] tracking-[0.28em] uppercase text-white/60">
+                HAUTE COUTURE · DUBAI DESIGN DISTRICT
               </span>
             </Link>
           </div>

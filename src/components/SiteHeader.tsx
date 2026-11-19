@@ -173,23 +173,21 @@ export default function SiteHeader({
               </button>
             </div>
 
-            {/* Center: Brand Wordmark matching Shaira spacing */}
+            {/* Center: Brand Wordmark */}
             <Link
               href="/"
-              className="flex items-center justify-center gap-2.5 group"
+              className="flex items-center justify-center group py-1"
               aria-label="Lujain Dubai Home"
             >
-              <span className="relative w-5 h-5 hidden sm:block opacity-90 group-hover:opacity-100 transition-opacity">
+              <div className="relative h-9 sm:h-11 w-44 sm:w-56">
                 <Image
-                  src="/brand/01_Logomark_Master/lujain-symbol-black.svg"
-                  alt=""
+                  src="/brand/lujain-horizontal-black.svg"
+                  alt="LUJAIN DUBAI"
                   fill
+                  priority
                   className="object-contain"
                 />
-              </span>
-              <span className="text-[22px] sm:text-[26px] font-normal tracking-[0.42em] text-black uppercase pl-[0.42em] leading-none">
-                LUJAIN
-              </span>
+              </div>
             </Link>
 
             {/* Right: Wishlist, Bespoke Inquiry, Mobile Search, Cart */}
@@ -451,9 +449,14 @@ export default function SiteHeader({
           <div className="relative z-10 w-[84%] max-w-[340px] bg-white h-full flex flex-col justify-between overflow-y-auto">
             <div>
               <div className="flex items-center justify-between px-6 py-4 border-b border-[#e8e8e1]">
-                <span className="text-[14px] uppercase tracking-[0.28em] font-medium">
-                  LUJAIN DUBAI
-                </span>
+                <div className="relative h-7 w-32">
+                  <Image
+                    src="/brand/lujain-horizontal-black.svg"
+                    alt="LUJAIN DUBAI"
+                    fill
+                    className="object-contain"
+                  />
+                </div>
                 <button
                   type="button"
                   onClick={() => setMobileNavOpen(false)}

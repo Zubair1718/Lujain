@@ -21,8 +21,8 @@ export default function CollectionHero({
       {/* Left Editorial Model Frame */}
       <div className="absolute inset-y-0 left-0 w-[44%] sm:w-[34%] md:w-[30%] overflow-hidden">
         <Image
-          src="/images/collection/olive-pastel.jpeg"
-          alt="Lujain Dubai Celadon Brocade Kaftan"
+          src="/images/catalog/midnight-bloom-primary.jpg"
+          alt="Lujain Dubai Midnight Bloom Bisht"
           fill
           priority
           sizes="(max-width: 768px) 44vw, 30vw"
@@ -40,7 +40,7 @@ export default function CollectionHero({
       {/* Right Editorial Model Frame */}
       <div className="absolute inset-y-0 right-0 w-[44%] sm:w-[34%] md:w-[30%] overflow-hidden">
         <Image
-          src="/images/collection/mustard-silhouette.jpeg"
+          src="/images/catalog/mustard-kaftan-primary.jpg"
           alt="Lujain Dubai Saffron Gold Organza Kaftan"
           fill
           priority
