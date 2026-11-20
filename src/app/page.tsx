@@ -1,4 +1,4 @@
-'use client';
+'use client'; // test commit
 import { Suspense, useEffect, useState } from 'react';
 
 function HtmlContent() {
