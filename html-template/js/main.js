@@ -5,13 +5,13 @@
 
 'use strict';
 
-// Ensure a language variable exists
-window.currentLang = window.currentLang || 'en';
+// Ensure middle sections become visible
+document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+
 
 // Initialize fade‑up elements on DOM ready
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.fade-up')
-    .forEach(el => el.classList.add('visible'));
+  document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
 });
 
 // ─── SCROLL PROGRESS ─────────────────────────────────────
