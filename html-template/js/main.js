@@ -5,6 +5,15 @@
 
 'use strict';
 
+// Ensure a language variable exists
+window.currentLang = window.currentLang || 'en';
+
+// Initialize fade‑up elements on DOM ready
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.fade-up')
+    .forEach(el => el.classList.add('visible'));
+});
+
 // ─── SCROLL PROGRESS ─────────────────────────────────────
 const scrollBar = document.getElementById('scrollProgress');
 if (scrollBar) {
