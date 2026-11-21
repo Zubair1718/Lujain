@@ -1,0 +1,127 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { PRODUCTS, GarmentCategory } from "@/data/catalog";
+import { useStore } from "@/components/StoreContext";
+
+const CATEGORIES: ("All" | GarmentCategory)[] = [
+  "All",
+  "Jalabiyas",
+  "Moroccan Kaftans",
+  "Cape Sets",
+  "Evening Gown",
+  "Dresses",
+  "Kaftans",
+];
+
+export default function CollectionsPage() {
+  const [activeCategory, setActiveCategory] = useState<"All" | GarmentCategory>("All");
+  const { addToCart, currency } = useStore();
+
+  const filteredProducts =
+    activeCategory === "All"
+      ? PRODUCTS
+      : PRODUCTS.filter((p) => p.category === activeCategory);
+
+  return (
+    <>
+      <Header />
+      <main style={{ minHeight: "80vh", paddingBottom: "80px", backgroundColor: "#FAFAFC" }}>
+        <section className="section-wrap" style={{ paddingTop: "40px" }}>
+          <div className="section-header" style={{ textAlign: "center", marginBottom: "40px" }}>
+            <span className="section-subtitle">Ready to Wear &amp; Made to Measure</span>
+            <h1 className="section-title" style={{ fontSize: "38px", marginTop: "8px" }}>
+              The Couture Collections
+            </h1>
+            <p style={{ maxWidth: "600px", margin: "12px auto 0", color: "#6E7687", fontSize: "14px" }}>
+              Hand-embroidered Jalabiyas, fluid Moroccan Kaftans, and French silk cape sets tailored in Dubai.
+            </p>
+          </div>
+
+          {/* Category Filter Pills */}
+          <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "10px", marginBottom: "40px" }}>
+            {CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                style={{
+                  padding: "8px 18px",
+                  fontSize: "12px",
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  borderRadius: "20px",
+                  border: activeCategory === cat ? "1px solid #0E1015" : "1px solid #DDE2EC",
+                  backgroundColor: activeCategory === cat ? "#0E1015" : "#ffffff",
+                  color: activeCategory === cat ? "#ffffff" : "#0E1015",
+                  cursor: "pointer",
+                  transition: "all 0.2s ease",
+                }}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
+          {/* Product Grid using template.css */}
+          <div className="product-grid">
+            {filteredProducts.map((p) => (
+              <article key={p.slug} className="product-card" style={{ opacity: 1, transform: "none" }}>
+                <div className="product-frame">
+                  <Link href={`/products/${p.slug}`}>
+                    <img
+                      src={p.images[0]}
+                      alt={p.title}
+                      className="product-img-default"
+                      style={{ opacity: 1 }}
+                    />
+                    {p.images[1] && (
+                      <img
+                        src={p.images[1]}
+                        alt={p.title}
+                        className="product-img-hover"
+                      />
+                    )}
+                  </Link>
+                  <span className={`product-badge ${p.edit === "Couture" ? "bespoke" : "rtw"}`}>
+                    {p.edit === "Couture" ? "Bespoke Order" : "Ready to Wear"}
+                  </span>
+                </div>
+                <div className="product-meta">
+                  <div className="product-info">
+                    <span className="product-tag">{p.fabric}</span>
+                    <Link href={`/products/${p.slug}`} className="product-name">
+                      {p.title}
+                    </Link>
+                    <div className="product-price">AED {p.priceAed.toLocaleString()}</div>
+                  </div>
+                  <button
+                    className="card-cart-btn"
+                    onClick={() => addToCart(p, "Standard", true)}
+                    aria-label="Add to bag"
+                    title="Add to bag"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                      <line x1="3" y1="6" x2="21" y2="6" />
+                      <path d="M16 10a4 4 0 0 1-8 0" />
+                    </svg>
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {filteredProducts.length === 0 && (
+            <div style={{ textAlign: "center", padding: "60px", color: "#6E7687" }}>
+              No pieces found in this category.
+            </div>
+          )}
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}

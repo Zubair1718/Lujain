@@ -71,10 +71,11 @@
           <button class="drawer-close" onclick="closeMenu()" aria-label="Close menu">✕</button>
         </div>
         <ul class="drawer-nav">
+          <li><a href="/collections" onclick="closeMenu()">Collections</a></li>
           <li><a href="#bespoke-atelier" onclick="closeMenu()" data-i18n="nav_bespoke">Bespoke Atelier</a></li>
           <li><a href="#ready-to-wear" onclick="closeMenu()" data-i18n="nav_rtw">Ready to Wear</a></li>
-          <li><a href="#silhouettes" onclick="closeMenu()" data-i18n="nav_silhouettes">Silhouettes</a></li>
-          <li><a href="#the-atelier" onclick="closeMenu()" data-i18n="nav_story">The Atelier</a></li>
+          <li><a href="/faq" onclick="closeMenu()">FAQ</a></li>
+          <li><a href="/contact" onclick="closeMenu()">Contact &amp; Salon</a></li>
         </ul>
       </div>
       <div class="drawer-footer">
@@ -106,15 +107,16 @@
         </button>
 
         <nav class="nav-menu" aria-label="Primary navigation">
+          <a href="/collections" data-i18n="nav_collections">Collections</a>
           <a href="#bespoke-atelier" data-i18n="nav_bespoke">Bespoke Atelier</a>
           <a href="#ready-to-wear" data-i18n="nav_rtw">Ready to Wear</a>
-          <a href="#silhouettes" data-i18n="nav_silhouettes">Silhouettes</a>
-          <a href="#the-atelier" data-i18n="nav_story">The Atelier</a>
+          <a href="/faq" data-i18n="nav_faq">FAQ</a>
+          <a href="/contact" data-i18n="nav_contact">Contact &amp; Salon</a>
         </nav>
       </div>
 
       <!-- Center: Official Brand Logo SVG -->
-      <a href="#" class="nav-brand" aria-label="LOJAIN Atelier Home">
+      <a href="/" class="nav-brand" aria-label="LOJAIN Atelier Home">
         <img src="/brand/lujain-horizontal-black.svg" alt="LOJAIN DUBAI" class="brand-svg-logo" />
         <span class="brand-sub" data-i18n="brand_sub">
           Liquid Silver · <span class="arabic-inline">لُجَيْن</span>
@@ -128,12 +130,12 @@
           <button onclick="switchLanguage('ar', this)">عر</button>
         </div>
 
-        <button class="nav-icon-btn" aria-label="Search collection">
+        <a href="/collections" class="nav-icon-btn" aria-label="Search collection">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
             <circle cx="11" cy="11" r="8" />
             <path d="m21 21-4.3-4.3" />
           </svg>
-        </button>
+        </a>
 
         <button class="nav-icon-btn" aria-label="Saved Wishlist"
           onclick="showToast(window.currentLang === 'ar' ? 'تمت مزامنة قائمة الرغبات' : 'Wishlist synchronized')">
@@ -143,15 +145,14 @@
           </svg>
         </button>
 
-        <button class="nav-icon-btn" aria-label="Shopping bag"
-          onclick="showToast(window.currentLang === 'ar' ? 'حقيبة التسوق جاهزة' : 'Your Bag is ready')">
+        <a href="/cart" class="nav-icon-btn" aria-label="Shopping bag">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
             <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
             <line x1="3" y1="6" x2="21" y2="6" />
             <path d="M16 10a4 4 0 0 1-8 0" />
           </svg>
           <span class="cart-count" id="cartCountBadge" aria-label="0 items">0</span>
-        </button>
+        </a>
       </div>
 
     </div>
@@ -206,10 +207,10 @@
             Liquid Silver
           </h1>
           <div class="hero-action-row">
-            <a href="#ready-to-wear" class="btn-solid-light" id="heroCtaPrimary">
+            <a href="/collections" class="btn-solid-light" id="heroCtaPrimary">
               Ready to Wear
             </a>
-            <a href="#bespoke-atelier" class="btn-outline-light" id="heroCtaSecondary">
+            <a href="/contact" class="btn-outline-light" id="heroCtaSecondary">
               Bespoke Order
             </a>
           </div>
@@ -298,7 +299,7 @@
               Limited seasonal capsule releases crafted with our signature fluid Japanese crepes and mulberry silks,
               available for immediate delivery across the UAE.
             </p>
-            <a href="#curated-collection" class="btn-solid-light" data-i18n="pillar_rtw_btn">
+            <a href="/collections" class="btn-solid-light" data-i18n="pillar_rtw_btn">
               Shop Ready Pieces
             </a>
           </div>
@@ -318,7 +319,7 @@
 
       <div class="category-grid">
 
-        <a href="#curated-collection" class="category-item fade-up stagger-1">
+        <a href="/collections" class="category-item fade-up stagger-1">
           <img src="/images/catalog/ivory-noor-primary.jpg"
             alt="Fluid Abayas Silhouette — Ivory Noor" class="category-img" loading="lazy" />
           <div class="category-overlay">
@@ -328,7 +329,7 @@
           </div>
         </a>
 
-        <a href="#curated-collection" class="category-item fade-up stagger-2">
+        <a href="/collections" class="category-item fade-up stagger-2">
           <img src="/images/catalog/blue-jalabiya-primary.jpg"
             alt="Molten Silks Silhouette — Alya Powder Blue" class="category-img" loading="lazy" />
           <div class="category-overlay">
@@ -338,7 +339,7 @@
           </div>
         </a>
 
-        <a href="#curated-collection" class="category-item fade-up stagger-3">
+        <a href="/collections" class="category-item fade-up stagger-3">
           <img src="/images/catalog/sorbet-set-primary.jpg"
             alt="Tailored Co-ords Silhouette — Sorbet Blossom" class="category-img" loading="lazy" />
           <div class="category-overlay">
@@ -348,7 +349,7 @@
           </div>
         </a>
 
-        <a href="#curated-collection" class="category-item fade-up stagger-4">
+        <a href="/collections" class="category-item fade-up stagger-4">
           <img src="/images/catalog/purple-bisht-primary.jpg"
             alt="Occasion Bishts Silhouette — Layla Mauve" class="category-img" loading="lazy" />
           <div class="category-overlay">
@@ -392,7 +393,7 @@
             <div class="product-meta">
               <div class="product-info">
                 <span class="product-tag">Japanese Crepe &amp; Crystal Placket</span>
-                <a href="#" class="product-name">Midnight Bloom Hand-Beaded Bisht</a>
+                <a href="/products/midnight-bloom-obsidian-bisht" class="product-name">Midnight Bloom Hand-Beaded Bisht</a>
                 <div class="product-price">AED 1,550</div>
               </div>
               <button class="card-cart-btn" onclick="addToCart('Midnight Bloom Bisht')" aria-label="Add to bag">
@@ -423,7 +424,7 @@
             <div class="product-meta">
               <div class="product-info">
                 <span class="product-tag">Heavy Matte Silk Crepe</span>
-                <a href="#" class="product-name">Ivory Noor Crystal &amp; Pearl Jalabiya</a>
+                <a href="/products/ivory-noor-crepe-jalabiya" class="product-name">Ivory Noor Crystal &amp; Pearl Jalabiya</a>
                 <div class="product-price">AED 1,350</div>
               </div>
               <button class="card-cart-btn" onclick="addToCart('Ivory Noor Jalabiya')" aria-label="Add to bag">
@@ -454,7 +455,7 @@
             <div class="product-meta">
               <div class="product-info">
                 <span class="product-tag">Pure Mulberry Satin &amp; French Organza</span>
-                <a href="#" class="product-name">Zumurrud Emerald Draped Cape Kaftan</a>
+                <a href="/products/zumurrud-emerald-cape-kaftan" class="product-name">Zumurrud Emerald Draped Cape Kaftan</a>
                 <div class="product-price">AED 1,480</div>
               </div>
               <button class="card-cart-btn" onclick="addToCart('Zumurrud Emerald Kaftan')" aria-label="Add to bag">
@@ -485,7 +486,7 @@
             <div class="product-meta">
               <div class="product-info">
                 <span class="product-tag">Printed French Organza &amp; Silk Slip</span>
-                <a href="#" class="product-name">Alya Floral Sheer Organza Jalabiya</a>
+                <a href="/products/alya-powder-blue-organza-jalabiya" class="product-name">Alya Floral Sheer Organza Jalabiya</a>
                 <div class="product-price">AED 1,250</div>
               </div>
               <button class="card-cart-btn" onclick="addToCart('Alya Powder Blue Jalabiya')" aria-label="Add to bag">
@@ -516,7 +517,7 @@
             <div class="product-meta">
               <div class="product-info">
                 <span class="product-tag">Liquid Silk Crepe &amp; Micro-Pleats</span>
-                <a href="#" class="product-name">Noor Champagne Liquid Silk Kaftan</a>
+                <a href="/products/noor-champagne-draped-evening-set" class="product-name">Noor Champagne Liquid Silk Kaftan</a>
                 <div class="product-price">AED 1,420</div>
               </div>
               <button class="card-cart-btn" onclick="addToCart('Noor Champagne Kaftan')" aria-label="Add to bag">
@@ -547,7 +548,7 @@
             <div class="product-meta">
               <div class="product-info">
                 <span class="product-tag">Pistachio Twill Silk &amp; Fresh Pearls</span>
-                <a href="#" class="product-name">Maha Pistachio Pearl &amp; Gold Cape Jalabiya</a>
+                <a href="/products/maha-pistachio-tulle-cape-jalabiya" class="product-name">Maha Pistachio Pearl &amp; Gold Cape Jalabiya</a>
                 <div class="product-price">AED 1,190</div>
               </div>
               <button class="card-cart-btn" onclick="addToCart('Maha Pistachio Jalabiya')" aria-label="Add to bag">
@@ -578,7 +579,7 @@
             <div class="product-meta">
               <div class="product-info">
                 <span class="product-tag">Botanical Silk Brocade &amp; Matte Crepe</span>
-                <a href="#" class="product-name">Salma Celadon Scalloped Brocade Co-ord</a>
+                <a href="/products/salma-celadon-crepe-coord-set" class="product-name">Salma Celadon Scalloped Brocade Co-ord</a>
                 <div class="product-price">AED 1,150</div>
               </div>
               <button class="card-cart-btn" onclick="addToCart('Salma Celadon Co-ord')" aria-label="Add to bag">
@@ -609,7 +610,7 @@
             <div class="product-meta">
               <div class="product-info">
                 <span class="product-tag">Heavy Crepe Silk &amp; Organza Cuffs</span>
-                <a href="#" class="product-name">Layla Twin-Crystal Dusty Mauve Bisht</a>
+                <a href="/products/layla-dusty-mauve-crystal-bisht" class="product-name">Layla Twin-Crystal Dusty Mauve Bisht</a>
                 <div class="product-price">AED 1,390</div>
               </div>
               <button class="card-cart-btn" onclick="addToCart('Layla Mauve Bisht')" aria-label="Add to bag">
@@ -625,7 +626,7 @@
         </div><!-- /product-grid -->
 
         <div class="view-all-row fade-up">
-          <a href="#ready-to-wear" class="btn-outline-dark" data-i18n="prod_view_all">
+          <a href="/collections" class="btn-outline-dark" data-i18n="prod_view_all">
             Explore Full Collection
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               aria-hidden="true">
@@ -716,11 +717,11 @@
       <div class="footer-col">
         <h5 data-i18n="f_col1">Collections</h5>
         <ul>
-          <li><a href="#curated-collection" data-i18n="f_l1">Bespoke Abayas</a></li>
-          <li><a href="#curated-collection" data-i18n="f_l2">Liquid Silk Kaftans</a></li>
-          <li><a href="#curated-collection" data-i18n="f_l3">Tailored Co-ords</a></li>
-          <li><a href="#curated-collection" data-i18n="f_l4">Occasion Bishts</a></li>
-          <li><a href="#curated-collection" data-i18n="f_l5">Swiss Voile Sheilas</a></li>
+          <li><a href="/collections" data-i18n="f_l1">Bespoke Abayas</a></li>
+          <li><a href="/collections" data-i18n="f_l2">Liquid Silk Kaftans</a></li>
+          <li><a href="/collections" data-i18n="f_l3">Tailored Co-ords</a></li>
+          <li><a href="/collections" data-i18n="f_l4">Occasion Bishts</a></li>
+          <li><a href="/collections" data-i18n="f_l5">Swiss Voile Sheilas</a></li>
         </ul>
       </div>
 
@@ -729,10 +730,10 @@
         <h5 data-i18n="f_col2">Client Services</h5>
         <ul>
           <li><a href="https://wa.me/971501234567" target="_blank" rel="noopener noreferrer" data-i18n="f_l6">Custom Sizing Consultation</a></li>
-          <li><a href="#" data-i18n="f_l7">UAE Delivery &amp; Fitting</a></li>
-          <li><a href="#" data-i18n="f_l8">Doorstep Alterations</a></li>
-          <li><a href="#" data-i18n="f_l9">Order Status Concierge</a></li>
-          <li><a href="#" data-i18n="f_l10">Private Salon Bookings</a></li>
+          <li><a href="/contact" data-i18n="f_l7">UAE Delivery &amp; Fitting</a></li>
+          <li><a href="/contact" data-i18n="f_l8">Doorstep Alterations</a></li>
+          <li><a href="/contact" data-i18n="f_l9">Order Status Concierge</a></li>
+          <li><a href="/contact" data-i18n="f_l10">Private Salon Bookings</a></li>
         </ul>
       </div>
 
@@ -740,11 +741,11 @@
       <div class="footer-col">
         <h5 data-i18n="f_col3">The Atelier</h5>
         <ul>
-          <li><a href="#the-atelier" data-i18n="f_l11">The Origin of Lojain</a></li>
-          <li><a href="#the-atelier" data-i18n="f_l12">Fabric &amp; Craftsmanship</a></li>
-          <li><a href="#" data-i18n="f_l13">Dubai Flagship Salon</a></li>
-          <li><a href="#" data-i18n="f_l14">Privacy Policy</a></li>
-          <li><a href="#" data-i18n="f_l15">Terms &amp; Conditions</a></li>
+          <li><a href="/#the-atelier" data-i18n="f_l11">The Origin of Lojain</a></li>
+          <li><a href="/faq" data-i18n="f_l12">Frequently Asked Questions</a></li>
+          <li><a href="/contact" data-i18n="f_l13">Dubai Flagship Salon</a></li>
+          <li><a href="/privacy" data-i18n="f_l14">Privacy Policy</a></li>
+          <li><a href="/terms" data-i18n="f_l15">Terms &amp; Conditions</a></li>
         </ul>
       </div>
 

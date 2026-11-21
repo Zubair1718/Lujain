@@ -1,0 +1,237 @@
+'use client';
+
+import React, { useState } from 'react';
+import Link from 'next/link';
+import { useStore } from './StoreContext';
+
+export default function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { cartCount, setIsSearchOpen } = useStore();
+
+  return (
+    <>
+      {/* Mobile Drawer */}
+      <div
+        className={`mobile-drawer ${isMenuOpen ? 'open' : ''}`}
+        id="mobileDrawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation drawer"
+        style={{
+          display: isMenuOpen ? 'block' : 'none',
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          zIndex: 9999,
+          background: 'rgba(0,0,0,0.6)',
+        }}
+        onClick={() => setIsMenuOpen(false)}
+      >
+        <div
+          className="mobile-drawer-inner"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '320px',
+            maxWidth: '85%',
+            height: '100%',
+            background: '#ffffff',
+            padding: '24px',
+            display: 'flex',
+            flexDirection: 'column',
+            justifyContent: 'space-between',
+          }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div>
+            <div
+              className="drawer-header"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                marginBottom: '32px',
+              }}
+            >
+              <img
+                src="/brand/lujain-horizontal-black.svg"
+                alt="LOJAIN"
+                style={{ height: '32px', width: 'auto' }}
+              />
+              <button
+                className="drawer-close"
+                onClick={() => setIsMenuOpen(false)}
+                aria-label="Close menu"
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  fontSize: '20px',
+                  cursor: 'pointer',
+                  padding: '8px',
+                }}
+              >
+                ✕
+              </button>
+            </div>
+            <ul
+              className="drawer-nav"
+              style={{
+                listStyle: 'none',
+                padding: 0,
+                margin: 0,
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '20px',
+              }}
+            >
+              <li>
+                <Link
+                  href="/collections"
+                  onClick={() => setIsMenuOpen(false)}
+                  style={{
+                    color: '#0E1015',
+                    fontSize: '16px',
+                    fontWeight: 500,
+                    textDecoration: 'none',
+                    letterSpacing: '0.05em',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  Collections
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#bespoke-atelier"
+                  onClick={() => setIsMenuOpen(false)}
+                  style={{
+                    color: '#0E1015',
+                    fontSize: '16px',
+                    fontWeight: 500,
+                    textDecoration: 'none',
+                    letterSpacing: '0.05em',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  Bespoke Atelier
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/faq"
+                  onClick={() => setIsMenuOpen(false)}
+                  style={{
+                    color: '#0E1015',
+                    fontSize: '16px',
+                    fontWeight: 500,
+                    textDecoration: 'none',
+                    letterSpacing: '0.05em',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  FAQ
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact"
+                  onClick={() => setIsMenuOpen(false)}
+                  style={{
+                    color: '#0E1015',
+                    fontSize: '16px',
+                    fontWeight: 500,
+                    textDecoration: 'none',
+                    letterSpacing: '0.05em',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  Contact &amp; Salon
+                </Link>
+              </li>
+            </ul>
+          </div>
+          <div
+            className="drawer-footer"
+            style={{
+              paddingTop: '24px',
+              borderTop: '1px solid #DDE2EC',
+              fontSize: '13px',
+              color: '#6E7687',
+            }}
+          >
+            <p>Dubai Design District (d3), UAE</p>
+            <p style={{ marginTop: '6px' }}>Concierge: +971 4 290 0000</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Announcement Bar */}
+      <aside className="announcement-bar">
+        ✧ Bespoke Couture &amp; Ready-to-Wear · Complimentary UAE Delivery over <strong>AED 250</strong> · Split in 4 with <strong>Tabby</strong>
+      </aside>
+
+      {/* Navigation Header */}
+      <header className="nav" role="banner">
+        <div className="nav-container">
+          {/* Left: Mobile button + Desktop Menu */}
+          <div className="nav-left">
+            <button
+              className="mobile-menu-btn"
+              id="hamburgerBtn"
+              onClick={() => setIsMenuOpen(true)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={isMenuOpen}
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+
+            <nav className="nav-menu" aria-label="Primary navigation">
+              <Link href="/collections">Collections</Link>
+              <Link href="/#bespoke-atelier">Bespoke Atelier</Link>
+              <Link href="/faq">FAQ</Link>
+              <Link href="/contact">Contact &amp; Salon</Link>
+            </nav>
+          </div>
+
+          {/* Center: Official Brand Logo SVG */}
+          <Link href="/" className="nav-brand" aria-label="LOJAIN Atelier Home">
+            <img
+              src="/brand/lujain-horizontal-black.svg"
+              alt="LOJAIN DUBAI"
+              className="brand-svg-logo"
+            />
+            <span className="brand-sub">
+              Liquid Silver · <span className="arabic-inline">لُجَيْن</span>
+            </span>
+          </Link>
+
+          {/* Right: Search, Wishlist, Cart */}
+          <div className="nav-right">
+            <Link href="/collections" className="nav-icon-btn" aria-label="Search collection">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+            </Link>
+
+            <Link href="/cart" className="nav-icon-btn" aria-label="Shopping bag">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <path d="M16 10a4 4 0 0 1-8 0" />
+              </svg>
+              <span className="cart-count" id="cartCountBadge" aria-label={`${cartCount} items`}>
+                {cartCount}
+              </span>
+            </Link>
+          </div>
+        </div>
+      </header>
+    </>
+  );
+}

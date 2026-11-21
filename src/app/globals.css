@@ -1,15 +1,7 @@
+@import "./template.css";
 @import "tailwindcss";
 
-@theme inline {
-  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-cormorant), Georgia, serif;
-  --font-arabic: var(--font-almarai), sans-serif;
 
-  --color-obsidian: #0E1015;
-  --color-bone: #FAFAFC;
-  --color-silver-border: #DDE2EC;
-  --color-gold: #C5A059;
-}
 
 :root {
   --color-obsidian: #0E1015;

@@ -11,7 +11,7 @@ import {
   buildWhatsAppUrl,
 } from "@/data/catalog";
 import { useStore } from "@/components/StoreContext";
-import SiteHeader from "@/components/SiteHeader";
+import Header from "@/components/Header";
 import ProductCard from "@/components/ProductCard";
 import Footer from "@/components/Footer";
 import ArabesquePattern from "@/components/ArabesquePattern";
@@ -58,7 +58,7 @@ export default function ProductDetailClient({
 
   return (
     <div className="min-h-screen bg-white text-black flex flex-col">
-      <SiteHeader activeCollection={product.category} />
+      <Header />
 
       <main className="relative flex-1 overflow-x-clip">
         <ArabesquePattern className="hidden lg:block absolute -left-28 top-10 w-[260px] h-[260px] text-black" />

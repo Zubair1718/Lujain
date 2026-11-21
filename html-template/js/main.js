@@ -5,15 +5,6 @@
 
 'use strict';
 
-// Ensure middle sections become visible
-document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
-
-
-// Initialize fade‑up elements on DOM ready
-document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
-});
-
 // ─── SCROLL PROGRESS ─────────────────────────────────────
 const scrollBar = document.getElementById('scrollProgress');
 if (scrollBar) {
@@ -74,19 +65,58 @@ document.addEventListener('keydown', (e) => {
 // ─── CART & WISHLIST ──────────────────────────────────────
 let cartCount = 0;
 
+const PRODUCT_MAP = {
+  'Midnight Bloom Bisht': { slug: 'midnight-bloom-obsidian-bisht', title: 'Midnight Bloom Hand-Beaded Bisht', priceAed: 1550, image: '/images/catalog/midnight-bloom-primary.jpg' },
+  'Ivory Noor Jalabiya': { slug: 'ivory-noor-crepe-jalabiya', title: 'Ivory Noor Crystal & Pearl Jalabiya', priceAed: 1350, image: '/images/catalog/ivory-noor-primary.jpg' },
+  'Zumurrud Emerald Kaftan': { slug: 'zumurrud-emerald-cape-kaftan', title: 'Zumurrud Emerald Draped Cape Kaftan', priceAed: 1480, image: '/images/catalog/green-cape-primary.jpg' },
+  'Alya Powder Blue Jalabiya': { slug: 'alya-powder-blue-organza-jalabiya', title: 'Alya Floral Sheer Organza Jalabiya', priceAed: 1250, image: '/images/catalog/blue-jalabiya-primary.jpg' },
+  'Noor Champagne Kaftan': { slug: 'noor-champagne-draped-evening-set', title: 'Noor Champagne Liquid Silk Kaftan', priceAed: 1420, image: '/images/catalog/noor-champagne-primary.jpg' },
+  'Maha Pistachio Jalabiya': { slug: 'maha-pistachio-tulle-cape-jalabiya', title: 'Maha Pistachio Pearl & Gold Cape Jalabiya', priceAed: 1190, image: '/images/catalog/lime-jalabiya-primary.jpg' },
+  'Salma Celadon Co-ord': { slug: 'salma-celadon-crepe-coord-set', title: 'Salma Celadon Scalloped Brocade Co-ord', priceAed: 1150, image: '/images/catalog/olive-coord-primary.jpg' },
+  'Layla Mauve Bisht': { slug: 'layla-dusty-mauve-crystal-bisht', title: 'Layla Twin-Crystal Dusty Mauve Bisht', priceAed: 1390, image: '/images/catalog/purple-bisht-primary.jpg' }
+};
+
+function syncStoreCart(itemName) {
+  try {
+    const raw = localStorage.getItem('lujain_store_v2');
+    const store = raw ? JSON.parse(raw) : { currency: 'AED', cartItems: [], wishlistSlugs: [] };
+    const p = PRODUCT_MAP[itemName] || { slug: 'midnight-bloom-obsidian-bisht', title: itemName, priceAed: 1200, image: '/images/catalog/midnight-bloom-primary.jpg' };
+    const id = `${p.slug}-Standard`;
+    const existing = store.cartItems.find(i => i.id === id);
+    if (existing) {
+      existing.quantity += 1;
+    } else {
+      store.cartItems.push({ id, slug: p.slug, title: p.title, size: 'Standard', priceAed: p.priceAed, image: p.image, quantity: 1 });
+    }
+    localStorage.setItem('lujain_store_v2', JSON.stringify(store));
+  } catch (e) {}
+}
+
+// Initialize badge count from store on load
+try {
+  const raw = localStorage.getItem('lujain_store_v2');
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    const count = (parsed.cartItems || []).reduce((acc, i) => acc + (i.quantity || 1), 0);
+    if (count > 0) {
+      cartCount = count;
+      const badge = document.getElementById('cartCountBadge');
+      if (badge) badge.textContent = cartCount;
+    }
+  }
+} catch(e) {}
+
 function addToCart(itemName) {
   cartCount++;
+  syncStoreCart(itemName);
   const badge = document.getElementById('cartCountBadge');
   if (badge) {
     badge.textContent = cartCount;
     badge.style.transform = 'scale(1.4)';
     setTimeout(() => { badge.style.transform = 'scale(1)'; }, 220);
   }
-  showToast(
-    window.currentLang === 'ar'
-      ? `تمت إضافة "${itemName}" إلى حقيبة التسوق`
-      : `"${itemName}" added to bag`
-  );
+  // Navigate directly to cart so the customer sees their bag immediately
+  window.location.href = '/cart';
 }
 
 function toggleWishlist(btn) {
