@@ -71,10 +71,12 @@
           <button class="drawer-close" onclick="closeMenu()" aria-label="Close menu">✕</button>
         </div>
         <ul class="drawer-nav">
-          <li><a href="/collections" onclick="closeMenu()">Collections</a></li>
-          <li><a href="#bespoke-atelier" onclick="closeMenu()" data-i18n="nav_bespoke">Bespoke Atelier</a></li>
-          <li><a href="#ready-to-wear" onclick="closeMenu()" data-i18n="nav_rtw">Ready to Wear</a></li>
-          <li><a href="/faq" onclick="closeMenu()">FAQ</a></li>
+          <li><a href="/collections" onclick="closeMenu()">All Collections</a></li>
+          <li style="padding-left: 12px;"><a href="/collections?cat=Jalabiyas" onclick="closeMenu()" style="font-size: 13px; color: #6E7687;">— Jalabiyas</a></li>
+          <li style="padding-left: 12px;"><a href="/collections?cat=Moroccan+Kaftans" onclick="closeMenu()" style="font-size: 13px; color: #6E7687;">— Moroccan Kaftans</a></li>
+          <li style="padding-left: 12px;"><a href="/collections?cat=Cape+Sets" onclick="closeMenu()" style="font-size: 13px; color: #6E7687;">— Cape Sets</a></li>
+          <li><a href="/#bespoke-atelier" onclick="closeMenu()" data-i18n="nav_bespoke">Bespoke Atelier</a></li>
+          <li><a href="/collections" onclick="closeMenu()" data-i18n="nav_rtw">Ready to Wear</a></li>
           <li><a href="/contact" onclick="closeMenu()">Contact &amp; Salon</a></li>
         </ul>
       </div>
@@ -107,10 +109,22 @@
         </button>
 
         <nav class="nav-menu" aria-label="Primary navigation">
-          <a href="/collections" data-i18n="nav_collections">Collections</a>
-          <a href="#bespoke-atelier" data-i18n="nav_bespoke">Bespoke Atelier</a>
-          <a href="#ready-to-wear" data-i18n="nav_rtw">Ready to Wear</a>
-          <a href="/faq" data-i18n="nav_faq">FAQ</a>
+          <div class="nav-item has-dropdown">
+            <a href="/collections" data-i18n="nav_collections">
+              Collections
+              <svg class="dropdown-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <div class="dropdown-menu">
+              <a href="/collections" class="dropdown-link">All Creations</a>
+              <div class="dropdown-divider"></div>
+              <a href="/collections?cat=Jalabiyas" class="dropdown-link">Bespoke Jalabiyas</a>
+              <a href="/collections?cat=Moroccan+Kaftans" class="dropdown-link">Moroccan Kaftans</a>
+              <a href="/collections?cat=Cape+Sets" class="dropdown-link">Silk Cape Sets</a>
+              <a href="/collections?cat=Evening+Gown" class="dropdown-link">Evening Gowns</a>
+            </div>
+          </div>
+          <a href="/#bespoke-atelier" data-i18n="nav_bespoke">Bespoke Atelier</a>
+          <a href="/collections" data-i18n="nav_rtw">Ready to Wear</a>
           <a href="/contact" data-i18n="nav_contact">Contact &amp; Salon</a>
         </nav>
       </div>

@@ -18,7 +18,7 @@ export default function CartPage() {
   return (
     <>
       <Header />
-      <main style={{ minHeight: "80vh", backgroundColor: "#FAFAFC", padding: "40px 20px 80px" }}>
+      <main style={{ minHeight: "80vh", backgroundColor: "#FAFAFC", padding: "120px 20px 80px" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
           <div style={{ paddingBottom: "20px", borderBottom: "1px solid #DDE2EC", marginBottom: "32px" }}>
             <h1 style={{ fontSize: "32px", fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 400, color: "#0E1015", margin: 0 }}>

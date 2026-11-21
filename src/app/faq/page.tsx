@@ -9,7 +9,7 @@ export default function FaqPage() {
   return (
     <>
       <Header />
-      <main style={{ minHeight: "80vh", backgroundColor: "#FAFAFC", padding: "40px 20px 80px" }}>
+      <main style={{ minHeight: "80vh", backgroundColor: "#FAFAFC", padding: "120px 20px 80px" }}>
         <div style={{ maxWidth: "900px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "32px" }}>
             <span className="section-subtitle">Assistance &amp; Advisory</span>

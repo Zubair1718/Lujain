@@ -27,7 +27,7 @@ export default function CheckoutPage() {
   return (
     <>
       <Header />
-      <main style={{ minHeight: "80vh", backgroundColor: "#FAFAFC", padding: "40px 20px 80px" }}>
+      <main style={{ minHeight: "80vh", backgroundColor: "#FAFAFC", padding: "120px 20px 80px" }}>
         <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
           <Link
             href="/cart"

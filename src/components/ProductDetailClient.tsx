@@ -63,7 +63,7 @@ export default function ProductDetailClient({
       <main className="relative flex-1 overflow-x-clip">
         <ArabesquePattern className="hidden lg:block absolute -left-28 top-10 w-[260px] h-[260px] text-black" />
 
-        <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12 pt-6 pb-16">
+        <div className="relative z-10 max-w-[1360px] mx-auto px-4 sm:px-8 lg:px-12 pt-28 sm:pt-32 pb-16">
           <nav
             aria-label="Breadcrumb"
             className="text-[12px] text-[#666] mb-6 flex flex-wrap items-center gap-1.5"

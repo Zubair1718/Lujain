@@ -254,6 +254,99 @@ button {
   transform-origin: right;
 }
 
+/* ─── DROPDOWN SUBMENU ─── */
+.nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-item.has-dropdown {
+  position: relative;
+}
+
+.nav-item.has-dropdown > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-item.has-dropdown .dropdown-chevron {
+  transition: transform 0.25s ease;
+  opacity: 0.6;
+}
+
+.nav-item.has-dropdown:hover .dropdown-chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+.nav-item.has-dropdown .dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 210px;
+  background: #ffffff;
+  border: 1px solid #E8E8E1;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  padding: 8px 0;
+  margin-top: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+/* Invisible bridge so mouse does not leave the hover area between link and dropdown */
+.nav-item.has-dropdown .dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
+}
+
+.nav-item.has-dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.dropdown-link {
+  display: block;
+  padding: 10px 20px;
+  font-size: 11.5px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #0E1015 !important;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+  white-space: nowrap;
+}
+
+.dropdown-link::after {
+  display: none !important;
+}
+
+.dropdown-link:hover {
+  background-color: #F8F9FA;
+  color: #C5A059 !important;
+  padding-left: 24px;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #F0F2F5;
+  margin: 6px 0;
+}
+
+
 .nav-brand {
   text-align: center;
   flex: 0 0 auto;

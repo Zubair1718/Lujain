@@ -6,7 +6,7 @@ import { useStore } from './StoreContext';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { cartCount, setIsSearchOpen } = useStore();
+  const { cartCount } = useStore();
 
   return (
     <>
@@ -84,7 +84,7 @@ export default function Header() {
                 margin: 0,
                 display: 'flex',
                 flexDirection: 'column',
-                gap: '20px',
+                gap: '16px',
               }}
             >
               <li>
@@ -93,23 +93,50 @@ export default function Header() {
                   onClick={() => setIsMenuOpen(false)}
                   style={{
                     color: '#0E1015',
-                    fontSize: '16px',
-                    fontWeight: 500,
+                    fontSize: '15px',
+                    fontWeight: 600,
                     textDecoration: 'none',
                     letterSpacing: '0.05em',
                     textTransform: 'uppercase',
                   }}
                 >
-                  Collections
+                  All Collections
                 </Link>
               </li>
-              <li>
+              <li style={{ paddingLeft: '12px' }}>
+                <Link
+                  href="/collections?cat=Jalabiyas"
+                  onClick={() => setIsMenuOpen(false)}
+                  style={{ color: '#6E7687', fontSize: '13px', textDecoration: 'none' }}
+                >
+                  — Bespoke Jalabiyas
+                </Link>
+              </li>
+              <li style={{ paddingLeft: '12px' }}>
+                <Link
+                  href="/collections?cat=Moroccan+Kaftans"
+                  onClick={() => setIsMenuOpen(false)}
+                  style={{ color: '#6E7687', fontSize: '13px', textDecoration: 'none' }}
+                >
+                  — Moroccan Kaftans
+                </Link>
+              </li>
+              <li style={{ paddingLeft: '12px' }}>
+                <Link
+                  href="/collections?cat=Cape+Sets"
+                  onClick={() => setIsMenuOpen(false)}
+                  style={{ color: '#6E7687', fontSize: '13px', textDecoration: 'none' }}
+                >
+                  — Silk Cape Sets
+                </Link>
+              </li>
+              <li style={{ paddingTop: '8px', borderTop: '1px solid #F0F2F5' }}>
                 <Link
                   href="/#bespoke-atelier"
                   onClick={() => setIsMenuOpen(false)}
                   style={{
                     color: '#0E1015',
-                    fontSize: '16px',
+                    fontSize: '15px',
                     fontWeight: 500,
                     textDecoration: 'none',
                     letterSpacing: '0.05em',
@@ -121,18 +148,18 @@ export default function Header() {
               </li>
               <li>
                 <Link
-                  href="/faq"
+                  href="/collections"
                   onClick={() => setIsMenuOpen(false)}
                   style={{
                     color: '#0E1015',
-                    fontSize: '16px',
+                    fontSize: '15px',
                     fontWeight: 500,
                     textDecoration: 'none',
                     letterSpacing: '0.05em',
                     textTransform: 'uppercase',
                   }}
                 >
-                  FAQ
+                  Ready to Wear
                 </Link>
               </li>
               <li>
@@ -141,7 +168,7 @@ export default function Header() {
                   onClick={() => setIsMenuOpen(false)}
                   style={{
                     color: '#0E1015',
-                    fontSize: '16px',
+                    fontSize: '15px',
                     fontWeight: 500,
                     textDecoration: 'none',
                     letterSpacing: '0.05em',
@@ -169,7 +196,7 @@ export default function Header() {
       </div>
 
       {/* Announcement Bar */}
-      <aside className="announcement-bar">
+      <aside className="announcement-bar" data-i18n="announcement">
         ✧ Bespoke Couture &amp; Ready-to-Wear · Complimentary UAE Delivery over <strong>AED 250</strong> · Split in 4 with <strong>Tabby</strong>
       </aside>
 
@@ -191,10 +218,43 @@ export default function Header() {
             </button>
 
             <nav className="nav-menu" aria-label="Primary navigation">
-              <Link href="/collections">Collections</Link>
-              <Link href="/#bespoke-atelier">Bespoke Atelier</Link>
-              <Link href="/faq">FAQ</Link>
-              <Link href="/contact">Contact &amp; Salon</Link>
+              {/* Collections with Dropdown */}
+              <div className="nav-item has-dropdown">
+                <Link href="/collections" data-i18n="nav_collections">
+                  Collections
+                  <svg className="dropdown-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </Link>
+                <div className="dropdown-menu">
+                  <Link href="/collections" className="dropdown-link">
+                    All Creations
+                  </Link>
+                  <div className="dropdown-divider"></div>
+                  <Link href="/collections?cat=Jalabiyas" className="dropdown-link">
+                    Bespoke Jalabiyas
+                  </Link>
+                  <Link href="/collections?cat=Moroccan+Kaftans" className="dropdown-link">
+                    Moroccan Kaftans
+                  </Link>
+                  <Link href="/collections?cat=Cape+Sets" className="dropdown-link">
+                    Silk Cape Sets
+                  </Link>
+                  <Link href="/collections?cat=Evening+Gown" className="dropdown-link">
+                    Evening Gowns
+                  </Link>
+                </div>
+              </div>
+
+              <Link href="/#bespoke-atelier" data-i18n="nav_bespoke">
+                Bespoke Atelier
+              </Link>
+              <Link href="/collections" data-i18n="nav_rtw">
+                Ready to Wear
+              </Link>
+              <Link href="/contact" data-i18n="nav_contact">
+                Contact &amp; Salon
+              </Link>
             </nav>
           </div>
 
@@ -205,7 +265,7 @@ export default function Header() {
               alt="LOJAIN DUBAI"
               className="brand-svg-logo"
             />
-            <span className="brand-sub">
+            <span className="brand-sub" data-i18n="brand_sub">
               Liquid Silver · <span className="arabic-inline">لُجَيْن</span>
             </span>
           </Link>
