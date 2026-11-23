@@ -62,9 +62,10 @@ export default function ProductDetailClient({
   };
 
   const buyNowUrl = buildWhatsAppUrl(
-    `Hello Lujain Dubai, I would like to purchase:\n\n• ${product.title}\n• Quantity: ${quantity}\n• Size: ${selectedSize}${selectedSize === "BESPOKE" && bespokeNotes.trim()
-      ? `\n• Custom Measurements: ${bespokeNotes.trim()}`
-      : ""
+    `Hello Lujain Dubai, I would like to purchase:\n\n• ${product.title}\n• Quantity: ${quantity}\n• Size: ${selectedSize}${
+      selectedSize === "BESPOKE" && bespokeNotes.trim()
+        ? `\n• Custom Measurements: ${bespokeNotes.trim()}`
+        : ""
     }\n• Price: ${formatPrice(product.priceAed * quantity, currency)}\n\nPlease share payment & delivery confirmation.`
   );
 
@@ -77,13 +78,17 @@ export default function ProductDetailClient({
     <div className="min-h-screen bg-white text-[#0E1015] flex flex-col font-sans">
       <Header />
 
-      <main className="flex-1" style={{ paddingTop: "110px", paddingBottom: "100px" }}>
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12">
-
-          {/* Breadcrumb Navigation */}
+      {/* Main Container: Normal, balanced top padding (40px) */}
+      <main className="flex-1" style={{ paddingTop: "40px", paddingBottom: "100px" }}>
+        
+        {/* Canvas container: Balanced width (1480px) to prevent empty right-side void on widescreen */}
+        <div className="max-w-[1480px] w-full mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+          
+          {/* Breadcrumb Navigation: Sits naturally below header with normal margin */}
           <nav
             aria-label="Breadcrumb"
-            className="text-[11px] uppercase tracking-[0.18em] text-[#8C93A3] mb-8 sm:mb-10 flex flex-wrap items-center gap-2"
+            style={{ marginBottom: "28px" }}
+            className="text-[11px] uppercase tracking-[0.18em] text-[#8C93A3] flex flex-wrap items-center gap-2"
           >
             <Link href="/" className="hover:text-[#0E1015] transition-colors">
               Home
@@ -103,15 +108,15 @@ export default function ProductDetailClient({
             <span className="text-[#0E1015] font-medium">{product.title}</span>
           </nav>
 
-          {/* Product Showcase: Left Gallery + Right Details */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-18 items-start">
-
+          {/* Balanced 50/50 Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 xl:gap-20 items-start">
+            
             {/* LEFT: Image Gallery with Next/Prev Arrows */}
-            <div className="lg:col-span-7 flex flex-col-reverse sm:flex-row gap-4 items-start lg:sticky lg:top-[120px]">
-
+            <div className="flex flex-col-reverse sm:flex-row gap-4 items-start lg:sticky lg:top-[120px]">
+              
               {/* Thumbnail Strip */}
               {totalImages > 1 && (
-                <div className="flex sm:flex-col gap-3 shrink-0 overflow-x-auto sm:overflow-visible w-full sm:w-[76px] pb-2 sm:pb-0">
+                <div className="flex sm:flex-col gap-3.5 shrink-0 overflow-x-auto sm:overflow-visible w-full sm:w-[84px] pb-2 sm:pb-0">
                   {product.images.map((img, idx) => (
                     <button
                       key={img + idx}
@@ -119,16 +124,16 @@ export default function ProductDetailClient({
                       onClick={() => setActiveImageIdx(idx)}
                       style={{
                         borderColor: activeImageIdx === idx ? "#0E1015" : "#E5E7EB",
-                        opacity: activeImageIdx === idx ? 1 : 0.6,
+                        opacity: activeImageIdx === idx ? 1 : 0.65,
                       }}
-                      className="relative w-[64px] sm:w-full aspect-[3/4] bg-[#F7F7F6] overflow-hidden cursor-pointer transition-all duration-200 border"
+                      className="relative w-[68px] sm:w-full aspect-[3/4] bg-[#F7F7F6] overflow-hidden cursor-pointer transition-all duration-200 border"
                       aria-label={`View image ${idx + 1}`}
                     >
                       <Image
                         src={img}
                         alt={`${product.title} view ${idx + 1}`}
                         fill
-                        sizes="76px"
+                        sizes="84px"
                         className="object-cover object-top"
                       />
                     </button>
@@ -137,11 +142,11 @@ export default function ProductDetailClient({
               )}
 
               {/* Main Image Viewport with Next/Prev Controls */}
-              <div className="relative flex-1 w-full aspect-[3/4] bg-[#F7F7F6] overflow-hidden group">
+              <div className="relative flex-1 w-full aspect-[3/4] bg-[#F7F7F6] overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.04)] group">
                 {product.saleBadge && (
                   <span
                     style={{ backgroundColor: "#0E1015", color: "#FFFFFF" }}
-                    className="absolute top-4 left-4 z-10 text-[10px] tracking-[0.2em] uppercase font-medium px-3 py-1.5"
+                    className="absolute top-4 left-4 z-10 text-[10px] tracking-[0.2em] uppercase font-medium px-3 py-1.5 shadow-sm"
                   >
                     {product.saleBadge}
                   </span>
@@ -152,7 +157,7 @@ export default function ProductDetailClient({
                   alt={product.title}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 100vw, 55vw"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover object-top transition-opacity duration-300"
                 />
 
@@ -164,10 +169,10 @@ export default function ProductDetailClient({
                       onClick={handlePrevImage}
                       aria-label="Previous image"
                       style={{
-                        backgroundColor: "rgba(255, 255, 255, 0.9)",
+                        backgroundColor: "rgba(255, 255, 255, 0.92)",
                         color: "#0E1015",
                       }}
-                      className="absolute left-3.5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-white transition-all cursor-pointer"
+                      className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full flex items-center justify-center shadow-md hover:bg-white transition-all cursor-pointer"
                     >
                       <ChevronLeft className="w-5 h-5" />
                     </button>
@@ -177,10 +182,10 @@ export default function ProductDetailClient({
                       onClick={handleNextImage}
                       aria-label="Next image"
                       style={{
-                        backgroundColor: "rgba(255, 255, 255, 0.9)",
+                        backgroundColor: "rgba(255, 255, 255, 0.92)",
                         color: "#0E1015",
                       }}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:bg-white transition-all cursor-pointer"
+                      className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full flex items-center justify-center shadow-md hover:bg-white transition-all cursor-pointer"
                     >
                       <ChevronRight className="w-5 h-5" />
                     </button>
@@ -191,7 +196,7 @@ export default function ProductDetailClient({
                         backgroundColor: "rgba(14, 16, 21, 0.75)",
                         color: "#FFFFFF",
                       }}
-                      className="absolute bottom-4 right-4 z-10 text-[11px] tracking-widest font-mono px-2.5 py-1 rounded"
+                      className="absolute bottom-4 right-4 z-10 text-[11px] tracking-widest font-mono px-3 py-1 rounded shadow-sm"
                     >
                       0{activeImageIdx + 1} / 0{totalImages}
                     </div>
@@ -200,60 +205,135 @@ export default function ProductDetailClient({
               </div>
             </div>
 
-            {/* RIGHT: Elegant, Balanced Editorial Details */}
-            <div className="lg:col-span-5 flex flex-col justify-start">
-
-              {/* Category */}
-              <span className="text-[11px] uppercase tracking-[0.2em] font-medium text-[#8C93A3] block mb-2.5">
+            {/* RIGHT: Spacious Editorial Details with Explicit Line Spacing & Margins */}
+            <div className="w-full flex flex-col justify-start">
+              
+              {/* Category Eyebrow */}
+              <span
+                style={{ marginBottom: "12px", display: "block" }}
+                className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-medium text-[#8C93A3]"
+              >
                 {product.category} · {product.edits?.[0] || "Couture"}
               </span>
 
-              {/* Title */}
-              <h1 className="text-2xl sm:text-3xl lg:text-[32px] font-serif font-light text-[#0E1015] tracking-tight leading-snug mb-3">
+              {/* Title with Generous Line Height */}
+              <h1
+                style={{ marginBottom: "16px", lineHeight: 1.35 }}
+                className="text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] font-serif font-light text-[#0E1015] tracking-tight"
+              >
                 {product.title}
               </h1>
 
               {/* Price */}
-              <div className="flex items-baseline gap-3 mb-6">
-                <span className="text-xl sm:text-2xl font-light text-[#0E1015]">
+              <div
+                style={{ marginBottom: "28px" }}
+                className="flex items-baseline gap-3"
+              >
+                <span className="text-2xl sm:text-3xl font-light text-[#0E1015] tracking-tight">
                   {formatPrice(product.priceAed, currency)}
                 </span>
                 {product.compareAtAed && (
-                  <span className="line-through text-sm text-[#9CA3AF]">
+                  <span className="line-through text-base text-[#9CA3AF]">
                     {formatPrice(product.compareAtAed, currency)}
                   </span>
                 )}
+                <span className="text-[11px] uppercase tracking-[0.15em] text-[#8C93A3] font-normal ml-1">
+                  (VAT Inclusive)
+                </span>
               </div>
 
-              {/* Description */}
-              <div className="space-y-3 pb-6 border-b border-[#E5E7EB]">
-                <span className="text-xs uppercase tracking-wider font-semibold text-[#0E1015] block">
+              {/* Description & Specifications: Explicit Margins & Line Heights */}
+              <div
+                style={{
+                  marginBottom: "32px",
+                  paddingBottom: "32px",
+                  borderBottom: "1px solid #E5E7EB",
+                }}
+              >
+                <span
+                  style={{
+                    display: "block",
+                    marginBottom: "14px",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    letterSpacing: "0.2em",
+                    textTransform: "uppercase",
+                    color: "#0E1015",
+                  }}
+                >
                   Description
                 </span>
-                <p className="text-xs sm:text-[13.5px] text-[#4A5568] leading-relaxed">
+                
+                {/* Paragraph with Generous Line Height */}
+                <p
+                  style={{
+                    fontSize: "14.5px",
+                    lineHeight: "2.0",
+                    color: "#4A5568",
+                    marginBottom: "20px",
+                  }}
+                >
                   {product.description}
                 </p>
-                <div className="text-[12px] text-[#6E7687] space-y-1 pt-1">
-                  <p>• <strong>Fabric:</strong> {product.fabric}</p>
-                  <p>• <strong>Embroidery:</strong> {product.embroidery}</p>
-                  <p>• <strong>Silhouette:</strong> {product.silhouette}</p>
-                  <p>• <strong>Dispatch:</strong> {product.dispatch}</p>
-                  <p>• <strong>Care:</strong> Specialist Dry Clean Only</p>
+
+                {/* Atelier Specifications List with Explicit Vertical Margin Per Item */}
+                <div
+                  style={{
+                    paddingTop: "16px",
+                    borderTop: "1px solid #F3F4F6",
+                  }}
+                >
+                  <p style={{ fontSize: "13.5px", lineHeight: "1.85", color: "#4A5568", marginBottom: "10px" }}>
+                    • <strong style={{ color: "#0E1015", fontWeight: 600 }}>Fabric:</strong> {product.fabric}
+                  </p>
+                  <p style={{ fontSize: "13.5px", lineHeight: "1.85", color: "#4A5568", marginBottom: "10px" }}>
+                    • <strong style={{ color: "#0E1015", fontWeight: 600 }}>Embroidery:</strong> {product.embroidery}
+                  </p>
+                  <p style={{ fontSize: "13.5px", lineHeight: "1.85", color: "#4A5568", marginBottom: "10px" }}>
+                    • <strong style={{ color: "#0E1015", fontWeight: 600 }}>Silhouette:</strong> {product.silhouette}
+                  </p>
+                  <p style={{ fontSize: "13.5px", lineHeight: "1.85", color: "#4A5568", marginBottom: "10px" }}>
+                    • <strong style={{ color: "#0E1015", fontWeight: 600 }}>Dispatch:</strong> {product.dispatch}
+                  </p>
+                  <p style={{ fontSize: "13.5px", lineHeight: "1.85", color: "#4A5568", marginBottom: "0px" }}>
+                    • <strong style={{ color: "#0E1015", fontWeight: 600 }}>Care:</strong> Specialist Dry Clean Only
+                  </p>
                 </div>
               </div>
 
-              {/* Size Selector */}
-              <div className="py-6 border-b border-[#E5E7EB]">
-                <div className="flex items-center justify-between mb-3.5">
-                  <span className="text-xs uppercase tracking-widest font-semibold text-[#0E1015]">
+              {/* Size Selector: Explicit 32px Margin & Padding */}
+              <div
+                style={{
+                  marginBottom: "32px",
+                  paddingBottom: "32px",
+                  borderBottom: "1px solid #E5E7EB",
+                }}
+              >
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginBottom: "16px",
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: "12px",
+                      fontWeight: 600,
+                      letterSpacing: "0.2em",
+                      textTransform: "uppercase",
+                      color: "#0E1015",
+                    }}
+                  >
                     Size
                   </span>
-                  <span className="text-xs text-[#6E7687]">
-                    Selected: <strong className="text-[#0E1015]">{selectedSize}</strong>
+                  <span style={{ fontSize: "12px", color: "#6E7687" }}>
+                    Selected: <strong style={{ color: "#0E1015", fontWeight: 600 }}>{selectedSize}</strong>
                   </span>
                 </div>
 
-                <div className="flex flex-wrap gap-2.5">
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
                   {product.sizes.map((size) => {
                     const active = selectedSize === size;
                     return (
@@ -264,10 +344,20 @@ export default function ProductDetailClient({
                         style={{
                           backgroundColor: active ? "#0E1015" : "#FFFFFF",
                           color: active ? "#FFFFFF" : "#0E1015",
-                          borderColor: active ? "#0E1015" : "#D1D5DB",
-                          borderWidth: "1px",
+                          border: `1.5px solid ${active ? "#0E1015" : "#D1D5DB"}`,
+                          minWidth: "62px",
+                          height: "46px",
+                          padding: "0 18px",
+                          fontSize: "12px",
+                          fontWeight: 600,
+                          letterSpacing: "0.15em",
+                          textTransform: "uppercase",
+                          cursor: "pointer",
+                          display: "inline-flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          transition: "all 0.2s ease",
                         }}
-                        className="min-w-[54px] h-[42px] px-4 text-xs uppercase tracking-[0.12em] font-medium transition-all duration-200 cursor-pointer flex items-center justify-center"
                       >
                         {size}
                       </button>
@@ -276,8 +366,25 @@ export default function ProductDetailClient({
                 </div>
 
                 {selectedSize === "BESPOKE" && (
-                  <div className="mt-4 p-4 bg-[#F9FAFB] border border-[#E5E7EB] space-y-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#0E1015] block">
+                  <div
+                    style={{
+                      marginTop: "20px",
+                      padding: "20px",
+                      backgroundColor: "#F9FAFB",
+                      border: "1px solid #E5E7EB",
+                    }}
+                  >
+                    <span
+                      style={{
+                        display: "block",
+                        marginBottom: "8px",
+                        fontSize: "11px",
+                        fontWeight: 600,
+                        letterSpacing: "0.1em",
+                        textTransform: "uppercase",
+                        color: "#0E1015",
+                      }}
+                    >
                       Custom Measurements (Optional)
                     </span>
                     <input
@@ -285,38 +392,90 @@ export default function ProductDetailClient({
                       value={bespokeNotes}
                       onChange={(e) => setBespokeNotes(e.target.value)}
                       placeholder="e.g. Height 168cm, Abaya Length 58 in, Bust 36 in"
-                      className="w-full border border-[#D1D5DB] px-3.5 py-2 text-xs text-[#0E1015] bg-white focus:outline-none focus:border-[#0E1015]"
+                      style={{
+                        width: "100%",
+                        border: "1px solid #D1D5DB",
+                        padding: "10px 14px",
+                        fontSize: "12px",
+                        color: "#0E1015",
+                        backgroundColor: "#FFFFFF",
+                        outline: "none",
+                        marginBottom: "6px",
+                      }}
                     />
-                    <p className="text-[10px] text-[#6E7687]">
-                      Our master atelier cutter in Dubai will also verify measurements via WhatsApp.
+                    <p style={{ fontSize: "11px", color: "#6E7687", lineHeight: "1.6" }}>
+                      Our master atelier cutter in Dubai will personally verify measurements via WhatsApp before hand-crafting.
                     </p>
                   </div>
                 )}
               </div>
 
-              {/* Quantity Stepper */}
-              <div className="py-6 border-b border-[#E5E7EB]">
-                <span className="text-xs uppercase tracking-widest font-semibold text-[#0E1015] block mb-3">
+              {/* Quantity Stepper: Explicit 32px Margin & Padding */}
+              <div
+                style={{
+                  marginBottom: "32px",
+                  paddingBottom: "32px",
+                  borderBottom: "1px solid #E5E7EB",
+                }}
+              >
+                <span
+                  style={{
+                    display: "block",
+                    marginBottom: "16px",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    letterSpacing: "0.2em",
+                    textTransform: "uppercase",
+                    color: "#0E1015",
+                  }}
+                >
                   Quantity
                 </span>
-                <div className="inline-flex items-center border border-[#0E1015]">
+                
+                <div style={{ display: "inline-flex", alignItems: "center", border: "1.5px solid #0E1015" }}>
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                    style={{ backgroundColor: "#0E1015", color: "#FFFFFF" }}
-                    className="w-8 h-8 flex items-center justify-center hover:opacity-80 transition-opacity cursor-pointer"
+                    style={{
+                      backgroundColor: "#0E1015",
+                      color: "#FFFFFF",
+                      width: "42px",
+                      height: "42px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      cursor: "pointer",
+                      border: "none",
+                    }}
                     aria-label="Decrease quantity"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
-                  <span className="w-12 text-center text-xs font-semibold text-[#0E1015]">
+                  <span
+                    style={{
+                      width: "56px",
+                      textAlign: "center",
+                      fontSize: "13px",
+                      fontWeight: 600,
+                      color: "#0E1015",
+                    }}
+                  >
                     {quantity}
                   </span>
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => q + 1)}
-                    style={{ backgroundColor: "#0E1015", color: "#FFFFFF" }}
-                    className="w-8 h-8 flex items-center justify-center hover:opacity-80 transition-opacity cursor-pointer"
+                    style={{
+                      backgroundColor: "#0E1015",
+                      color: "#FFFFFF",
+                      width: "42px",
+                      height: "42px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      cursor: "pointer",
+                      border: "none",
+                    }}
                     aria-label="Increase quantity"
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -324,16 +483,35 @@ export default function ProductDetailClient({
                 </div>
               </div>
 
-              {/* Action Buttons: Add to Bag & Buy Now (WhatsApp Concierge) */}
-              <div className="space-y-3 pt-6">
+              {/* Action Buttons: Add to Bag & WhatsApp Concierge */}
+              <div
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "14px",
+                  marginBottom: "32px",
+                }}
+              >
                 <button
                   type="button"
                   onClick={handleAddToCart}
                   style={{
+                    width: "100%",
+                    height: "56px",
                     backgroundColor: "#0E1015",
                     color: "#FFFFFF",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    letterSpacing: "0.25em",
+                    textTransform: "uppercase",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "10px",
+                    cursor: "pointer",
+                    border: "none",
+                    boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
                   }}
-                  className="w-full h-[52px] hover:bg-[#C5A059] text-xs uppercase tracking-[0.2em] font-medium transition-all duration-200 flex items-center justify-center gap-2.5 cursor-pointer shadow-sm"
                 >
                   {justAdded ? (
                     <>
@@ -353,12 +531,22 @@ export default function ProductDetailClient({
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{
+                    width: "100%",
+                    height: "54px",
                     backgroundColor: "#FFFFFF",
                     color: "#0E1015",
-                    borderColor: "#0E1015",
-                    borderWidth: "1px",
+                    border: "1.5px solid #0E1015",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    letterSpacing: "0.2em",
+                    textTransform: "uppercase",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: "10px",
+                    cursor: "pointer",
+                    textDecoration: "none",
                   }}
-                  className="w-full h-[50px] hover:bg-[#0E1015] hover:text-white text-xs uppercase tracking-[0.18em] font-medium transition-all duration-200 flex items-center justify-center gap-2.5"
                 >
                   <MessageCircle className="w-4 h-4 text-[#25D366]" />
                   <span>Order via WhatsApp Concierge</span>
@@ -366,7 +554,13 @@ export default function ProductDetailClient({
               </div>
 
               {/* Understated Delivery & Fittings Note */}
-              <div className="pt-6 text-[11px] text-[#6E7687] leading-relaxed">
+              <div
+                style={{
+                  fontSize: "12.5px",
+                  color: "#6E7687",
+                  lineHeight: "1.9",
+                }}
+              >
                 <p>• Complimentary UAE delivery on all orders over AED 250.</p>
                 <p>• Bespoke fitting consultations available across Dubai, Abu Dhabi, and Sharjah.</p>
               </div>
@@ -375,9 +569,15 @@ export default function ProductDetailClient({
           </div>
 
           {/* You May Also Like / Curated Selection Section */}
-          <section className="mt-24 pt-16 border-t border-[#E5E7EB]">
+          <section
+            style={{
+              marginTop: "100px",
+              paddingTop: "60px",
+              borderTop: "1px solid #E5E7EB",
+            }}
+          >
             <div className="text-center mb-12">
-              <span className="text-[11px] uppercase tracking-[0.2em] font-medium text-[#8C93A3] block mb-1.5">
+              <span className="text-[11px] uppercase tracking-[0.25em] font-medium text-[#8C93A3] block mb-2">
                 Curated Selection
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif font-light text-[#0E1015]">
