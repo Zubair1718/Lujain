@@ -24,7 +24,7 @@ html,
 body {
   background-color: var(--color-body);
   color: var(--color-text);
-  font-family: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-jost), var(--font-cormorant), var(--font-almarai), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 

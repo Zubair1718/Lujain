@@ -142,7 +142,7 @@ export default function ProductDetailClient({
               )}
 
               {/* Main Image Viewport with Next/Prev Controls */}
-              <div className="relative flex-1 w-full aspect-[3/4] bg-[#F7F7F6] overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.04)] group">
+              <div className="relative flex-1 w-full aspect-[3/4] bg-[#F7F7F6] overflow-hidden shadow-[0_2px_16px_rgba(0,0,0,0.04)] group" style={{ maxHeight: 'calc(100vh - 120px)' }}>
                 {product.saleBadge && (
                   <span
                     style={{ backgroundColor: "#0E1015", color: "#FFFFFF" }}
