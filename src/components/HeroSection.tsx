@@ -10,7 +10,7 @@ export default function HeroSection() {
 
   return (
     <section
-      className="hero-cinematic-slideshow"
+      className="hero-cinematic-slideshow max-w-screen-lg mx-auto p-4 h-[80vh] flex items-center justify-center"
       id="heroExperience"
       aria-label="Atelier hero exhibition"
     >

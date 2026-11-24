@@ -57,7 +57,7 @@ export default function Header() {
               }}
             >
               <img
-                src="/brand/lujain-horizontal-black.svg"
+                src="/favicon.ico"
                 alt="LOJAIN"
                 style={{ height: '32px', width: 'auto' }}
               />
