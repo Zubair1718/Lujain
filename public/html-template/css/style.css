@@ -84,7 +84,74 @@ button {
   cursor: pointer;
 }
 
-/* Custom Scrollbar */
+/* Header dropdown hover */
+.nav-item.has-dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* Flex for dropdown toggle link */
+.nav-item.has-dropdown > a {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem; /* 4px */
+}
+
+/* Chevron rotation */
+.dropdown-chevron {
+  transition: transform var(--transition-fast);
+}
+
+/* Rotate when open (JS will toggle class) */
+.dropdown-open .dropdown-chevron {
+  transform: rotate(180deg);
+}
+
+/* Nav link styling */
+.nav-menu a {
+  padding: 0.5rem 0.75rem;
+  margin-right: 1.5rem;
+  font-weight: 500;
+  color: var(--obsidian);
+  transition: color var(--transition-fast);
+}
+
+.nav-menu a:hover {
+  color: var(--slate-dark);
+}
+
+/* Header enhancements */
+.nav {
+  padding: 0.75rem 0; /* taller header */
+}
+
+.brand-svg-logo {
+  height: 48px; /* larger logo */
+}
+
+/* Mobile drawer link styling */
+.drawer-nav li a {
+  display: block;
+  padding: 0.5rem 0;
+  font-size: 13px;
+  color: #6E7687;
+}
+
+.drawer-nav li a:hover {
+  color: var(--obsidian);
+}
+
+/* Mobile drawer link styling */
+.drawer-nav li a {
+  display: block;
+  padding: 0.5rem 0;
+  font-size: 13px;
+  color: #6E7687;
+}
+
+.drawer-nav li a:hover {
+  color: var(--obsidian);
+}
+
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: var(--bg-base); }
 ::-webkit-scrollbar-thumb { background: #CCD2DC; border-radius: 4px; }
@@ -135,6 +202,7 @@ button {
 }
 
 .toast-msg.show {
+  pointer-events: auto;
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
@@ -1081,6 +1149,8 @@ button {
 }
 
 .product-frame {
+  display: block;
+  cursor: pointer;
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;

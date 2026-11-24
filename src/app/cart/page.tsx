@@ -20,13 +20,30 @@ export default function CartPage() {
       <Header />
       <main style={{ minHeight: "80vh", backgroundColor: "#FAFAFC", padding: "120px 20px 80px" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-          <div style={{ paddingBottom: "20px", borderBottom: "1px solid #DDE2EC", marginBottom: "32px" }}>
-            <h1 style={{ fontSize: "32px", fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 400, color: "#0E1015", margin: 0 }}>
-              Your Shopping Bag
-            </h1>
-            <p style={{ fontSize: "14px", color: "#6E7687", marginTop: "4px", margin: 0 }}>
-              {cartItems.length} {cartItems.length === 1 ? "piece" : "pieces"} selected
-            </p>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", paddingBottom: "20px", borderBottom: "1px solid #DDE2EC", marginBottom: "32px", flexWrap: "wrap", gap: "12px" }}>
+            <div>
+              <h1 style={{ fontSize: "32px", fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 400, color: "#0E1015", margin: 0 }}>
+                Your Shopping Bag
+              </h1>
+              <p style={{ fontSize: "14px", color: "#6E7687", marginTop: "4px", margin: 0 }}>
+                {cartItems.length} {cartItems.length === 1 ? "piece" : "pieces"} selected
+              </p>
+            </div>
+            <Link
+              href="/collections"
+              style={{
+                color: "#0E1015",
+                fontSize: "14px",
+                fontWeight: 600,
+                textDecoration: "underline",
+                textUnderlineOffset: "4px",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px"
+              }}
+            >
+              ← Continue Shopping
+            </Link>
           </div>
 
           {cartItems.length === 0 ? (
@@ -139,9 +156,33 @@ export default function CartPage() {
                 <Link
                   href="/checkout"
                   className="btn-solid-dark"
-                  style={{ display: "block", textAlign: "center", textDecoration: "none", width: "100%", boxSizing: "border-box", padding: "14px", marginBottom: "16px" }}
+                  style={{ display: "block", textAlign: "center", textDecoration: "none", width: "100%", boxSizing: "border-box", padding: "14px", marginBottom: "12px" }}
                 >
                   Proceed to Checkout →
+                </Link>
+
+                <Link
+                  href="/collections"
+                  style={{
+                    display: "block",
+                    textAlign: "center",
+                    textDecoration: "none",
+                    width: "100%",
+                    boxSizing: "border-box",
+                    padding: "12px",
+                    marginBottom: "16px",
+                    border: "1px solid #0E1015",
+                    borderRadius: "4px",
+                    color: "#0E1015",
+                    fontSize: "13px",
+                    fontWeight: 600,
+                    letterSpacing: "0.5px",
+                    textTransform: "uppercase",
+                    backgroundColor: "transparent",
+                    transition: "all 0.2s ease"
+                  }}
+                >
+                  ← Continue Shopping & Add More
                 </Link>
 
                 <div style={{ fontSize: "12px", color: "#6E7687", lineHeight: 1.6, paddingTop: "16px", borderTop: "1px solid #DDE2EC" }}>

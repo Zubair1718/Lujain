@@ -28,7 +28,7 @@ let _toastTimer;
 function showToast(text) {
   const toast = document.getElementById('toastMsg');
   if (!toast) return;
-  toast.textContent = text;
+  toast.innerHTML = text;
   toast.classList.add('show');
   clearTimeout(_toastTimer);
   _toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
@@ -115,8 +115,11 @@ function addToCart(itemName) {
     badge.style.transform = 'scale(1.4)';
     setTimeout(() => { badge.style.transform = 'scale(1)'; }, 220);
   }
-  // Navigate directly to cart so the customer sees their bag immediately
-  window.location.href = '/cart';
+  showToast(
+    window.currentLang === 'ar'
+      ? `✓ تمت إضافة ${itemName} إلى الحقيبة · <a href="/cart" style="color:#FFFFFF;text-decoration:underline;margin-left:8px;font-weight:600;">عرض الحقيبة ←</a>`
+      : `✓ ${itemName} added to bag · <a href="/cart" style="color:#FFFFFF;text-decoration:underline;margin-left:8px;font-weight:600;">View Bag →</a>`
+  );
 }
 
 function toggleWishlist(btn) {
