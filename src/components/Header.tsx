@@ -6,13 +6,16 @@ import { useStore } from './StoreContext';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { cartCount } = useStore();
+  const [lang, setLang] = useState<'en' | 'ar'>('en');
+  const { cartCount, setIsCartOpen, setIsWishlistOpen } = useStore();
 
   return (
     <>
-      {/* Mobile Drawer */}
+      {/* ════════════════════════════════════════════════════
+           MOBILE DRAWER
+      ════════════════════════════════════════════════════ */}
       <div
-        className={`mobile-drawer ${isMenuOpen ? 'open' : ''}`}
+        className={`mobile-drawer ${isMenuOpen ? 'active' : ''}`}
         id="mobileDrawer"
         role="dialog"
         aria-modal="true"
@@ -24,7 +27,7 @@ export default function Header() {
           left: 0,
           width: '100%',
           height: '100%',
-          zIndex: 9999,
+          zIndex: 99999,
           background: 'rgba(0,0,0,0.6)',
         }}
         onClick={() => setIsMenuOpen(false)}
@@ -57,8 +60,9 @@ export default function Header() {
               }}
             >
               <img
-                src="/favicon.ico"
+                src="/brand/lujain-horizontal-black.svg"
                 alt="LOJAIN"
+                className="brand-svg-logo"
                 style={{ height: '32px', width: 'auto' }}
               />
               <button
@@ -97,7 +101,6 @@ export default function Header() {
                     fontWeight: 600,
                     textDecoration: 'none',
                     letterSpacing: '0.05em',
-                    textTransform: 'uppercase',
                   }}
                 >
                   All Collections
@@ -127,10 +130,10 @@ export default function Header() {
                   onClick={() => setIsMenuOpen(false)}
                   style={{ color: '#6E7687', fontSize: '13px', textDecoration: 'none' }}
                 >
-                  — Silk Cape Sets
+                  — Cape Sets
                 </Link>
               </li>
-              <li style={{ paddingTop: '8px', borderTop: '1px solid #F0F2F5' }}>
+              <li>
                 <Link
                   href="/#bespoke-atelier"
                   onClick={() => setIsMenuOpen(false)}
@@ -139,8 +142,6 @@ export default function Header() {
                     fontSize: '15px',
                     fontWeight: 500,
                     textDecoration: 'none',
-                    letterSpacing: '0.05em',
-                    textTransform: 'uppercase',
                   }}
                 >
                   Bespoke Atelier
@@ -155,8 +156,6 @@ export default function Header() {
                     fontSize: '15px',
                     fontWeight: 500,
                     textDecoration: 'none',
-                    letterSpacing: '0.05em',
-                    textTransform: 'uppercase',
                   }}
                 >
                   Ready to Wear
@@ -171,8 +170,6 @@ export default function Header() {
                     fontSize: '15px',
                     fontWeight: 500,
                     textDecoration: 'none',
-                    letterSpacing: '0.05em',
-                    textTransform: 'uppercase',
                   }}
                 >
                   Contact &amp; Salon
@@ -195,12 +192,16 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Announcement Bar */}
+      {/* ════════════════════════════════════════════════════
+           ANNOUNCEMENT BAR
+      ════════════════════════════════════════════════════ */}
       <aside className="announcement-bar" data-i18n="announcement">
         ✧ Bespoke Couture &amp; Ready-to-Wear · Complimentary UAE Delivery over <strong>AED 250</strong> · Split in 4 with <strong>Tabby</strong>
       </aside>
 
-      {/* Navigation Header */}
+      {/* ════════════════════════════════════════════════════
+           HEADER / NAVIGATION
+      ════════════════════════════════════════════════════ */}
       <header className="nav" role="banner">
         <div className="nav-container">
           {/* Left: Mobile button + Desktop Menu */}
@@ -264,14 +265,32 @@ export default function Header() {
               src="/brand/lujain-horizontal-black.svg"
               alt="LOJAIN DUBAI"
               className="brand-svg-logo"
+              style={{ height: "32px", width: "auto" }}
             />
             <span className="brand-sub" data-i18n="brand_sub">
               Liquid Silver · <span className="arabic-inline">لُجَيْن</span>
             </span>
           </Link>
 
-          {/* Right: Search, Wishlist, Cart */}
+          {/* Right: Lang, Search, Wishlist, Cart */}
           <div className="nav-right">
+            <div className="lang-toggle" role="group" aria-label="Language selector">
+              <button
+                type="button"
+                className={lang === 'en' ? 'active' : ''}
+                onClick={() => setLang('en')}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                className={lang === 'ar' ? 'active' : ''}
+                onClick={() => setLang('ar')}
+              >
+                عر
+              </button>
+            </div>
+
             <Link href="/collections" className="nav-icon-btn" aria-label="Search collection">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                 <circle cx="11" cy="11" r="8" />
@@ -279,7 +298,27 @@ export default function Header() {
               </svg>
             </Link>
 
-            <Link href="/cart" className="nav-icon-btn" aria-label="Shopping bag">
+            <button
+              type="button"
+              className="nav-icon-btn"
+              aria-label="Saved Wishlist"
+              onClick={() => setIsWishlistOpen(true)}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                <path
+                  d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.3l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.9z"
+                />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              className="nav-icon-btn"
+              aria-label="Shopping bag"
+              onClick={() => setIsCartOpen(true)}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+            >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                 <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
                 <line x1="3" y1="6" x2="21" y2="6" />
@@ -288,7 +327,7 @@ export default function Header() {
               <span className="cart-count" id="cartCountBadge" aria-label={`${cartCount} items`}>
                 {cartCount}
               </span>
-            </Link>
+            </button>
           </div>
         </div>
       </header>

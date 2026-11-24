@@ -125,7 +125,9 @@ button {
 }
 
 .brand-svg-logo {
-  height: 48px; /* larger logo */
+  height: 32px;
+  width: auto;
+  display: inline-block;
 }
 
 /* Mobile drawer link styling */
