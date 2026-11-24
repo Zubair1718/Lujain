@@ -103,8 +103,29 @@ try {
       const badge = document.getElementById('cartCountBadge');
       if (badge) badge.textContent = cartCount;
     }
+    const wCount = (parsed.wishlistSlugs || []).length;
+    const wBadge = document.getElementById('wishlistCountBadge');
+    if (wBadge && wCount > 0) {
+      wBadge.textContent = wCount;
+      wBadge.style.display = 'flex';
+    }
   }
 } catch(e) {}
+
+function handleHomepageWishlistClick() {
+  try {
+    const raw = localStorage.getItem('lujain_store_v2');
+    const store = raw ? JSON.parse(raw) : { wishlistSlugs: [] };
+    const count = (store.wishlistSlugs || []).length;
+    if (count > 0) {
+      showToast(window.currentLang === 'ar' ? `لديك ${count} قطع في قائمة الرغبات` : `You have ${count} item${count > 1 ? 's' : ''} in your Wishlist`);
+    } else {
+      showToast(window.currentLang === 'ar' ? 'قائمة الرغبات فارغة حالياً' : 'Your Wishlist is currently empty');
+    }
+  } catch (e) {
+    showToast(window.currentLang === 'ar' ? 'تمت مزامنة قائمة الرغبات' : 'Wishlist synchronized');
+  }
+}
 
 function addToCart(itemName) {
   syncStoreCart(itemName);

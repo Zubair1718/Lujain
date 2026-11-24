@@ -21,7 +21,7 @@ export default function WishlistDrawer() {
   const savedProducts = PRODUCTS.filter((p) => wishlistSlugs.includes(p.slug));
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
+    <div className="fixed inset-0 flex justify-end" style={{ zIndex: 99999 }}>
       <div
         className="fixed inset-0 bg-black/45"
         onClick={() => setIsWishlistOpen(false)}

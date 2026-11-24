@@ -11,6 +11,7 @@ import {
   ChevronRight,
   Minus,
   Plus,
+  Heart,
 } from "lucide-react";
 import {
   Product,
@@ -27,7 +28,8 @@ export default function ProductDetailClient({
 }: {
   product: Product;
 }) {
-  const { currency, addToCart } = useStore();
+  const { currency, addToCart, wishlistSlugs, toggleWishlist } = useStore();
+  const isWishlisted = (wishlistSlugs || []).includes(product.slug);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [selectedSize, setSelectedSize] = useState<string>(
     product.sizes[0] || "M"
@@ -482,7 +484,7 @@ export default function ProductDetailClient({
                 </div>
               </div>
 
-              {/* Action Buttons: Add to Bag & WhatsApp Concierge */}
+              {/* Action Buttons: Add to Bag & Wishlist & WhatsApp Concierge */}
               <div
                 style={{
                   display: "flex",
@@ -491,39 +493,70 @@ export default function ProductDetailClient({
                   marginBottom: "32px",
                 }}
               >
-                <button
-                  type="button"
-                  onClick={handleAddToCart}
-                  style={{
-                    width: "100%",
-                    height: "56px",
-                    backgroundColor: "#0E1015",
-                    color: "#FFFFFF",
-                    fontSize: "12px",
-                    fontWeight: 600,
-                    letterSpacing: "0.25em",
-                    textTransform: "uppercase",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: "10px",
-                    cursor: "pointer",
-                    border: "none",
-                    boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
-                  }}
-                >
-                  {justAdded ? (
-                    <>
-                      <Check className="w-4 h-4 text-white" />
-                      <span>Added to Shopping Bag</span>
-                    </>
-                  ) : (
-                    <>
-                      <ShoppingBag className="w-4 h-4" />
-                      <span>Add to Shopping Bag</span>
-                    </>
-                  )}
-                </button>
+                <div style={{ display: "flex", gap: "10px", width: "100%" }}>
+                  <button
+                    type="button"
+                    onClick={handleAddToCart}
+                    style={{
+                      flex: 1,
+                      height: "56px",
+                      backgroundColor: "#0E1015",
+                      color: "#FFFFFF",
+                      fontSize: "12px",
+                      fontWeight: 600,
+                      letterSpacing: "0.25em",
+                      textTransform: "uppercase",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "10px",
+                      cursor: "pointer",
+                      border: "none",
+                      boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+                      borderRadius: "2px",
+                    }}
+                  >
+                    {justAdded ? (
+                      <>
+                        <Check className="w-4 h-4 text-white" />
+                        <span>Added to Shopping Bag</span>
+                      </>
+                    ) : (
+                      <>
+                        <ShoppingBag className="w-4 h-4" />
+                        <span>Add to Shopping Bag</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(product.slug)}
+                    title={isWishlisted ? "Remove from Wishlist" : "Save to Wishlist"}
+                    aria-label={isWishlisted ? "Remove from Wishlist" : "Save to Wishlist"}
+                    style={{
+                      width: "56px",
+                      height: "56px",
+                      border: isWishlisted ? "1.5px solid #0E1015" : "1.5px solid #DDE2EC",
+                      backgroundColor: isWishlisted ? "#0E1015" : "#FFFFFF",
+                      color: isWishlisted ? "#FFFFFF" : "#0E1015",
+                      borderRadius: "2px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      cursor: "pointer",
+                      transition: "all 0.2s ease",
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Heart
+                      className="w-5 h-5"
+                      fill={isWishlisted ? "currentColor" : "none"}
+                      stroke="currentColor"
+                      strokeWidth={1.5}
+                    />
+                  </button>
+                </div>
 
                 <a
                   href={buyNowUrl}

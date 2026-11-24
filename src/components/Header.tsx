@@ -7,7 +7,7 @@ import { useStore } from './StoreContext';
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [lang, setLang] = useState<'en' | 'ar'>('en');
-  const { cartCount, setIsCartOpen, setIsWishlistOpen } = useStore();
+  const { cartCount, setIsCartOpen, setIsWishlistOpen, wishlistSlugs } = useStore();
 
   return (
     <>
@@ -272,7 +272,7 @@ export default function Header() {
             </span>
           </Link>
 
-          {/* Right: Lang, Search, Wishlist, Cart */}
+          {/* Right: Lang, Wishlist, Cart */}
           <div className="nav-right">
             <div className="lang-toggle" role="group" aria-label="Language selector">
               <button
@@ -291,25 +291,23 @@ export default function Header() {
               </button>
             </div>
 
-            <Link href="/collections" className="nav-icon-btn" aria-label="Search collection">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                <circle cx="11" cy="11" r="8" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>
-            </Link>
-
             <button
               type="button"
               className="nav-icon-btn"
               aria-label="Saved Wishlist"
               onClick={() => setIsWishlistOpen(true)}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, position: 'relative' }}
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                 <path
                   d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.3l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.9z"
                 />
               </svg>
+              {wishlistSlugs && wishlistSlugs.length > 0 && (
+                <span className="cart-count" aria-label={`${wishlistSlugs.length} items in wishlist`}>
+                  {wishlistSlugs.length}
+                </span>
+              )}
             </button>
 
             <button
@@ -317,7 +315,7 @@ export default function Header() {
               className="nav-icon-btn"
               aria-label="Shopping bag"
               onClick={() => setIsCartOpen(true)}
-              style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
+              style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, position: 'relative' }}
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                 <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />

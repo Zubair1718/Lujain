@@ -93,8 +93,8 @@ function CollectionsContent() {
                   />
                 )}
               </Link>
-              <span className={`product-badge ${p.edit === "Couture" ? "bespoke" : "rtw"}`}>
-                {p.edit === "Couture" ? "Bespoke Order" : "Ready to Wear"}
+              <span className={`product-badge ${p.edits?.includes("Couture") ? "bespoke" : "rtw"}`}>
+                {p.edits?.includes("Couture") ? "Bespoke Order" : "Ready to Wear"}
               </span>
             </div>
             <div className="product-meta">
