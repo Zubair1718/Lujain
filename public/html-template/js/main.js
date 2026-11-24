@@ -41,7 +41,7 @@ const hamburgerBtn = document.getElementById('hamburgerBtn');
 function openMenu() {
   mobileDrawer?.classList.add('active');
   hamburgerBtn?.classList.add('open');
-  document.body.style.overflow = 'hidden';
+  // document.body.style.overflow = 'hidden'; (allow background scrolling)
 }
 
 function closeMenu() {
@@ -107,19 +107,13 @@ try {
 } catch(e) {}
 
 function addToCart(itemName) {
-  cartCount++;
   syncStoreCart(itemName);
   const badge = document.getElementById('cartCountBadge');
   if (badge) {
-    badge.textContent = cartCount;
     badge.style.transform = 'scale(1.4)';
     setTimeout(() => { badge.style.transform = 'scale(1)'; }, 220);
   }
-  showToast(
-    window.currentLang === 'ar'
-      ? `✓ تمت إضافة ${itemName} إلى الحقيبة · <a href="/cart" style="color:#FFFFFF;text-decoration:underline;margin-left:8px;font-weight:600;">عرض الحقيبة ←</a>`
-      : `✓ ${itemName} added to bag · <a href="/cart" style="color:#FFFFFF;text-decoration:underline;margin-left:8px;font-weight:600;">View Bag →</a>`
-  );
+  openCartDrawer();
 }
 
 function toggleWishlist(btn) {

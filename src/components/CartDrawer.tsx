@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { X, Plus, Minus, Trash2, MessageCircle } from "lucide-react";
-import { formatPrice, buildWhatsAppUrl } from "@/data/catalog";
+import { X, Plus, Minus, Trash2 } from "lucide-react";
+import { formatPrice } from "@/data/catalog";
 import { useStore } from "./StoreContext";
 
 export default function CartDrawer() {
@@ -14,7 +14,6 @@ export default function CartDrawer() {
     setIsCartOpen,
     updateQuantity,
     removeFromCart,
-    clearCart,
   } = useStore();
 
   if (!isCartOpen) return null;
@@ -24,172 +23,419 @@ export default function CartDrawer() {
     0
   );
 
-  const whatsappSummary = cartItems
-    .map(
-      (i, idx) =>
-        `${idx + 1}. ${i.title} (Size: ${i.size}) x${i.quantity} — ${formatPrice(
-          i.priceAed * i.quantity,
-          currency
-        )}`
-    )
-    .join("\n");
-
-  const checkoutUrl = buildWhatsAppUrl(
-    `Hello Lujain Dubai, I would like to place my order:\n\n${whatsappSummary}\n\nSubtotal: ${formatPrice(
-      subtotalAed,
-      currency
-    )}\n\nPlease confirm availability and delivery details.`
-  );
+  const totalCount = cartItems.reduce((acc, i) => acc + i.quantity, 0);
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end">
+    <aside
+      role="dialog"
+      aria-label="Shopping Bag"
+      style={{
+        position: "fixed",
+        top: 0,
+        right: 0,
+        bottom: 0,
+        width: "100%",
+        maxWidth: "440px",
+        backgroundColor: "#FFFFFF",
+        zIndex: 99999,
+        boxShadow: "-12px 0 40px rgba(0, 0, 0, 0.16)",
+        borderLeft: "1px solid #DDE2EC",
+        display: "flex",
+        flexDirection: "column",
+        fontFamily: "var(--font-ui, 'Plus Jakarta Sans', sans-serif)",
+      }}
+    >
+      {/* Header */}
       <div
-        className="fixed inset-0 bg-black/45"
-        onClick={() => setIsCartOpen(false)}
-      />
-
-      <aside
-        role="dialog"
-        aria-label="Shopping Bag"
-        className="relative z-10 w-full max-w-[420px] bg-white h-full flex flex-col justify-between shadow-2xl border-l border-[#e8e8e1]"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "22px 24px",
+          borderBottom: "1px solid #DDE2EC",
+          backgroundColor: "#FFFFFF",
+        }}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-[#e8e8e1]">
-          <h2 className="text-[18px] uppercase tracking-[0.14em] font-medium text-black">
-            CART
-          </h2>
-          <button
-            type="button"
-            onClick={() => setIsCartOpen(false)}
-            className="p-1 text-black hover:opacity-65 cursor-pointer"
-            aria-label="Close cart"
+        <div style={{ display: "flex", alignItems: "baseline", gap: "10px" }}>
+          <h2
+            style={{
+              fontFamily: "var(--font-display, 'Italiana', serif)",
+              fontSize: "22px",
+              fontWeight: 400,
+              letterSpacing: "0.08em",
+              color: "#0E1015",
+              margin: 0,
+              textTransform: "uppercase",
+            }}
           >
-            <X className="w-5 h-5" />
-          </button>
+            Shopping Bag
+          </h2>
+          <span style={{ fontSize: "13px", color: "#6E7687", fontWeight: 500 }}>
+            ({totalCount})
+          </span>
         </div>
+        <button
+          type="button"
+          onClick={() => setIsCartOpen(false)}
+          aria-label="Close cart drawer"
+          style={{
+            width: "36px",
+            height: "36px",
+            borderRadius: "50%",
+            border: "1px solid #DDE2EC",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            color: "#0E1015",
+            backgroundColor: "#FAFAFC",
+            cursor: "pointer",
+            transition: "all 0.2s ease",
+          }}
+        >
+          <X style={{ width: "16px", height: "16px" }} />
+        </button>
+      </div>
 
-        {/* Items */}
-        <div className="flex-1 overflow-y-auto px-6 py-5">
-          {cartItems.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-center py-16">
-              <p className="text-[14px] text-[#555] mb-5">
-                Your cart is currently empty.
-              </p>
-              <button
-                type="button"
-                onClick={() => setIsCartOpen(false)}
-                className="px-7 py-3 bg-black text-white text-[11px] font-semibold uppercase tracking-[0.22em] cursor-pointer hover:opacity-85 transition-opacity"
-              >
-                CONTINUE SHOPPING
-              </button>
-            </div>
-          ) : (
-            <div className="divide-y divide-[#e8e8e1]">
-              {cartItems.map((item) => (
-                <div key={item.id} className="py-4 flex gap-4">
-                  <Link
-                    href={`/products/${item.slug}`}
-                    onClick={() => setIsCartOpen(false)}
-                    className="relative w-20 aspect-[2/3] bg-[#f7f7f7] shrink-0 overflow-hidden"
-                  >
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      sizes="80px"
-                      className="object-cover object-top"
-                    />
-                  </Link>
+      {/* Complimentary Delivery Notice */}
+      <div
+        style={{
+          backgroundColor: "#F5F6F9",
+          padding: "10px 24px",
+          fontSize: "12px",
+          color: "#2C303B",
+          borderBottom: "1px solid #E8ECF2",
+          letterSpacing: "0.2px",
+        }}
+      >
+        ✧ Complimentary UAE Delivery over <strong>AED 250</strong>
+      </div>
 
-                  <div className="flex-1 min-w-0 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <Link
-                          href={`/products/${item.slug}`}
-                          onClick={() => setIsCartOpen(false)}
-                          className="text-[12px] uppercase tracking-[0.12em] text-black leading-snug hover:underline"
-                        >
-                          {item.title}
-                        </Link>
-                        <button
-                          type="button"
-                          onClick={() => removeFromCart(item.id)}
-                          aria-label="Remove item"
-                          className="text-[#777] hover:text-black cursor-pointer shrink-0"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                      <p className="text-[12px] text-[#666] mt-1">
-                        Size: <span className="text-black">{item.size}</span>
-                      </p>
-                    </div>
-
-                    <div className="flex items-center justify-between mt-3">
-                      <div className="inline-flex items-center border border-[#e8e8e1]">
-                        <button
-                          type="button"
-                          onClick={() => updateQuantity(item.id, -1)}
-                          className="w-7 h-7 flex items-center justify-center text-black hover:bg-[#f2f2f2] cursor-pointer"
-                          aria-label="Decrease quantity"
-                        >
-                          <Minus className="w-3 h-3" />
-                        </button>
-                        <span className="w-8 text-center text-[12px] text-black">
-                          {item.quantity}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => updateQuantity(item.id, 1)}
-                          className="w-7 h-7 flex items-center justify-center text-black hover:bg-[#f2f2f2] cursor-pointer"
-                          aria-label="Increase quantity"
-                        >
-                          <Plus className="w-3 h-3" />
-                        </button>
-                      </div>
-
-                      <span className="text-[13px] font-medium text-black">
-                        {formatPrice(item.priceAed * item.quantity, currency)}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Footer */}
-        {cartItems.length > 0 && (
-          <div className="border-t border-[#e8e8e1] px-6 py-5 space-y-4 bg-white">
-            <div className="flex items-center justify-between text-[13px] uppercase tracking-[0.16em]">
-              <span className="text-black">SUBTOTAL</span>
-              <span className="text-black font-semibold">
-                {formatPrice(subtotalAed, currency)}
-              </span>
-            </div>
-            <p className="text-[12px] text-[#666]">
-              Complimentary UAE shipping · Orders confirmed via WhatsApp Atelier Concierge.
+      {/* Items List */}
+      <div
+        style={{
+          flex: 1,
+          overflowY: "auto",
+          padding: "24px",
+          display: "flex",
+          flexDirection: "column",
+          gap: "18px",
+        }}
+      >
+        {cartItems.length === 0 ? (
+          <div
+            style={{
+              height: "100%",
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              justifyContent: "center",
+              textAlign: "center",
+              padding: "40px 20px",
+            }}
+          >
+            <p style={{ fontSize: "15px", color: "#6E7687", marginBottom: "20px" }}>
+              Your shopping bag is currently empty.
             </p>
-            <a
-              href={checkoutUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-3.5 bg-black text-white flex items-center justify-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] hover:bg-[#1f1f1f] transition-colors"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>CHECK OUT VIA WHATSAPP</span>
-            </a>
             <button
               type="button"
-              onClick={clearCart}
-              className="w-full text-center text-[11px] uppercase tracking-[0.15em] text-[#777] hover:text-black cursor-pointer"
+              onClick={() => setIsCartOpen(false)}
+              style={{
+                padding: "12px 24px",
+                backgroundColor: "#0E1015",
+                color: "#FFFFFF",
+                fontSize: "12px",
+                fontWeight: 600,
+                letterSpacing: "0.15em",
+                textTransform: "uppercase",
+                border: "none",
+                borderRadius: "4px",
+                cursor: "pointer",
+              }}
             >
-              Clear Bag
+              Continue Shopping
             </button>
           </div>
+        ) : (
+          cartItems.map((item) => (
+            <div
+              key={item.id}
+              style={{
+                display: "flex",
+                gap: "16px",
+                paddingBottom: "18px",
+                borderBottom: "1px solid #ECEEF3",
+              }}
+            >
+              <Link
+                href={`/products/${item.slug}`}
+                onClick={() => setIsCartOpen(false)}
+                style={{
+                  position: "relative",
+                  width: "78px",
+                  height: "102px",
+                  backgroundColor: "#F4F4F0",
+                  flexShrink: 0,
+                  borderRadius: "6px",
+                  overflow: "hidden",
+                  display: "block",
+                }}
+              >
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  sizes="80px"
+                  style={{ objectFit: "cover", objectPosition: "top" }}
+                />
+              </Link>
+
+              <div
+                style={{
+                  flex: 1,
+                  minWidth: 0,
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "space-between",
+                }}
+              >
+                <div>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      justifyContent: "space-between",
+                      gap: "8px",
+                    }}
+                  >
+                    <Link
+                      href={`/products/${item.slug}`}
+                      onClick={() => setIsCartOpen(false)}
+                      style={{
+                        fontSize: "13px",
+                        fontWeight: 600,
+                        color: "#0E1015",
+                        lineHeight: 1.35,
+                        textDecoration: "none",
+                      }}
+                    >
+                      {item.title}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => removeFromCart(item.id)}
+                      aria-label="Remove item"
+                      style={{
+                        background: "none",
+                        border: "none",
+                        color: "#8C94A4",
+                        cursor: "pointer",
+                        padding: "2px",
+                        flexShrink: 0,
+                      }}
+                    >
+                      <Trash2 style={{ width: "15px", height: "15px" }} />
+                    </button>
+                  </div>
+                  <p
+                    style={{
+                      fontSize: "12px",
+                      color: "#6E7687",
+                      margin: "4px 0 0",
+                    }}
+                  >
+                    Size: <span style={{ color: "#0E1015" }}>{item.size}</span>
+                  </p>
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    marginTop: "12px",
+                  }}
+                >
+                  {/* Quantity Stepper */}
+                  <div
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      border: "1px solid #DDE2EC",
+                      borderRadius: "4px",
+                      backgroundColor: "#FAFAFC",
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => updateQuantity(item.id, -1)}
+                      style={{
+                        width: "28px",
+                        height: "28px",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        border: "none",
+                        background: "none",
+                        cursor: "pointer",
+                        color: "#0E1015",
+                      }}
+                      aria-label="Decrease quantity"
+                    >
+                      <Minus style={{ width: "12px", height: "12px" }} />
+                    </button>
+                    <span
+                      style={{
+                        width: "30px",
+                        textAlign: "center",
+                        fontSize: "12px",
+                        fontWeight: 600,
+                        color: "#0E1015",
+                      }}
+                    >
+                      {item.quantity}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => updateQuantity(item.id, 1)}
+                      style={{
+                        width: "28px",
+                        height: "28px",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        border: "none",
+                        background: "none",
+                        cursor: "pointer",
+                        color: "#0E1015",
+                      }}
+                      aria-label="Increase quantity"
+                    >
+                      <Plus style={{ width: "12px", height: "12px" }} />
+                    </button>
+                  </div>
+
+                  <span
+                    style={{
+                      fontSize: "14px",
+                      fontWeight: 600,
+                      color: "#0E1015",
+                    }}
+                  >
+                    {formatPrice(item.priceAed * item.quantity, currency)}
+                  </span>
+                </div>
+              </div>
+            </div>
+          ))
         )}
-      </aside>
-    </div>
+      </div>
+
+      {/* Footer */}
+      {cartItems.length > 0 && (
+        <div
+          style={{
+            borderTop: "1px solid #DDE2EC",
+            padding: "20px 24px 24px",
+            backgroundColor: "#FAFAFC",
+            boxShadow: "0 -4px 16px rgba(0, 0, 0, 0.03)",
+          }}
+        >
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              marginBottom: "6px",
+            }}
+          >
+            <span
+              style={{
+                fontSize: "13px",
+                textTransform: "uppercase",
+                letterSpacing: "0.12em",
+                color: "#6E7687",
+                fontWeight: 500,
+              }}
+            >
+              Subtotal
+            </span>
+            <span
+              style={{
+                fontSize: "18px",
+                fontWeight: 700,
+                color: "#0E1015",
+              }}
+            >
+              {formatPrice(subtotalAed, currency)}
+            </span>
+          </div>
+
+          <p
+            style={{
+              fontSize: "12px",
+              color: "#6E7687",
+              margin: "0 0 16px",
+              lineHeight: 1.4,
+            }}
+          >
+            Complimentary UAE shipping · Split in 4 with Tabby
+          </p>
+
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "10px",
+            }}
+          >
+            {/* Direct to Cart Page first as requested */}
+            <Link
+              href="/cart"
+              onClick={() => setIsCartOpen(false)}
+              style={{
+                display: "block",
+                textAlign: "center",
+                backgroundColor: "#0E1015",
+                color: "#FFFFFF",
+                padding: "14px 20px",
+                fontSize: "13px",
+                fontWeight: 600,
+                letterSpacing: "0.12em",
+                textTransform: "uppercase",
+                textDecoration: "none",
+                borderRadius: "4px",
+                transition: "background 0.2s ease",
+              }}
+            >
+              View Bag &amp; Checkout →
+            </Link>
+
+            {/* Continue Shopping button - closes side cart so user can add more without interruption */}
+            <button
+              type="button"
+              onClick={() => setIsCartOpen(false)}
+              style={{
+                display: "block",
+                width: "100%",
+                textAlign: "center",
+                backgroundColor: "#FFFFFF",
+                color: "#0E1015",
+                border: "1px solid #DDE2EC",
+                padding: "12px 20px",
+                fontSize: "12px",
+                fontWeight: 600,
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                borderRadius: "4px",
+                cursor: "pointer",
+                transition: "all 0.2s ease",
+              }}
+            >
+              ← Continue Shopping
+            </button>
+          </div>
+        </div>
+      )}
+    </aside>
   );
 }

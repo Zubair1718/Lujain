@@ -81,6 +81,46 @@
   <!-- Scroll Progress -->
   <div class="scroll-progress" id="scrollProgress" role="progressbar" aria-hidden="true"></div>
 
+  
+  <!-- ════════════════════════════════════════════════════
+       CART SIDE DRAWER
+  ════════════════════════════════════════════════════ -->
+  <div class="cart-drawer-overlay" id="cartDrawerOverlay" onclick="closeCartDrawer()" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div class="cart-drawer-header">
+      <div class="cart-drawer-title-wrap">
+        <h2 class="cart-drawer-title">Shopping Bag</h2>
+        <span class="cart-drawer-count" id="cartDrawerCount">(0)</span>
+      </div>
+      <button class="cart-drawer-close" onclick="closeCartDrawer()" aria-label="Close cart">✕</button>
+    </div>
+
+    <!-- Free Delivery Notice -->
+    <div class="cart-drawer-perk" id="cartDrawerPerk">
+      <span>✧ Complimentary UAE Delivery over <strong>AED 250</strong></span>
+    </div>
+
+    <!-- Scrollable Items List -->
+    <div class="cart-drawer-body" id="cartDrawerBody">
+      <!-- Items dynamically injected here -->
+    </div>
+
+    <!-- Footer Checkout Area -->
+    <div class="cart-drawer-footer" id="cartDrawerFooter">
+      <div class="cart-drawer-subtotal">
+        <span>Estimated Total</span>
+        <span class="cart-drawer-total-price" id="cartDrawerTotalPrice">AED 0</span>
+      </div>
+      <div class="cart-drawer-actions">
+        <a href="/cart" class="btn-cart-checkout">View Bag & Checkout →</a>
+        <button type="button" class="btn-cart-continue" onclick="closeCartDrawer()">← Continue Shopping</button>
+      </div>
+      <div class="cart-drawer-trust">
+        <span>Split in 4 with Tabby · Complimentary d3 Consultation</span>
+      </div>
+    </div>
+  </aside>
+
   <!-- Toast Notification -->
   <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
 
@@ -189,7 +229,7 @@
           </svg>
         </button>
 
-        <a href="/cart" class="nav-icon-btn" aria-label="Shopping bag">
+        <a href="/cart" class="nav-icon-btn" aria-label="Shopping bag" onclick="event.preventDefault(); openCartDrawer();">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
             <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
             <line x1="3" y1="6" x2="21" y2="6" />

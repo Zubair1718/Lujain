@@ -57,8 +57,7 @@ export default function ProductDetailClient({
     setJustAdded(true);
     setTimeout(() => {
       setJustAdded(false);
-      window.location.href = "/cart";
-    }, 400);
+    }, 1500);
   };
 
   const buyNowUrl = buildWhatsAppUrl(
