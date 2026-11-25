@@ -28,8 +28,9 @@ export default function ProductDetailClient({
 }: {
   product: Product;
 }) {
-  const { currency, addToCart, wishlistSlugs, toggleWishlist } = useStore();
+  const { currency, addToCart, wishlistSlugs, toggleWishlist, lang } = useStore();
   const isWishlisted = (wishlistSlugs || []).includes(product.slug);
+  const isAr = lang === "ar";
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [selectedSize, setSelectedSize] = useState<string>(
     product.sizes[0] || "M"
@@ -92,11 +93,11 @@ export default function ProductDetailClient({
             className="text-[11px] uppercase tracking-[0.18em] text-[#8C93A3] flex flex-wrap items-center gap-2"
           >
             <Link href="/" className="hover:text-[#0E1015] transition-colors">
-              Home
+              {isAr ? "الرئيسية" : "Home"}
             </Link>
             <span className="text-[#C4C8D0]">/</span>
             <Link href="/collections" className="hover:text-[#0E1015] transition-colors">
-              Collections
+              {isAr ? "التشكيلات" : "Collections"}
             </Link>
             <span className="text-[#C4C8D0]">/</span>
             <Link
@@ -239,7 +240,7 @@ export default function ProductDetailClient({
                   </span>
                 )}
                 <span className="text-[11px] uppercase tracking-[0.15em] text-[#8C93A3] font-normal ml-1">
-                  (VAT Inclusive)
+                  {isAr ? "(شامل ضريبة القيمة المضافة)" : "(VAT Inclusive)"}
                 </span>
               </div>
 
@@ -262,7 +263,7 @@ export default function ProductDetailClient({
                     color: "#0E1015",
                   }}
                 >
-                  Description
+                  {isAr ? "تفاصيل التصميم" : "Description"}
                 </span>
                 
                 {/* Paragraph with Generous Line Height */}
@@ -285,19 +286,19 @@ export default function ProductDetailClient({
                   }}
                 >
                   <p style={{ fontSize: "13.5px", lineHeight: "1.85", color: "#4A5568", marginBottom: "10px" }}>
-                    • <strong style={{ color: "#0E1015", fontWeight: 600 }}>Fabric:</strong> {product.fabric}
+                    • <strong style={{ color: "#0E1015", fontWeight: 600 }}>{isAr ? "القماش:" : "Fabric:"}</strong> {product.fabric}
                   </p>
                   <p style={{ fontSize: "13.5px", lineHeight: "1.85", color: "#4A5568", marginBottom: "10px" }}>
-                    • <strong style={{ color: "#0E1015", fontWeight: 600 }}>Embroidery:</strong> {product.embroidery}
+                    • <strong style={{ color: "#0E1015", fontWeight: 600 }}>{isAr ? "التطريز:" : "Embroidery:"}</strong> {product.embroidery}
                   </p>
                   <p style={{ fontSize: "13.5px", lineHeight: "1.85", color: "#4A5568", marginBottom: "10px" }}>
-                    • <strong style={{ color: "#0E1015", fontWeight: 600 }}>Silhouette:</strong> {product.silhouette}
+                    • <strong style={{ color: "#0E1015", fontWeight: 600 }}>{isAr ? "القصّة:" : "Silhouette:"}</strong> {product.silhouette}
                   </p>
                   <p style={{ fontSize: "13.5px", lineHeight: "1.85", color: "#4A5568", marginBottom: "10px" }}>
-                    • <strong style={{ color: "#0E1015", fontWeight: 600 }}>Dispatch:</strong> {product.dispatch}
+                    • <strong style={{ color: "#0E1015", fontWeight: 600 }}>{isAr ? "الشحن:" : "Dispatch:"}</strong> {product.dispatch}
                   </p>
                   <p style={{ fontSize: "13.5px", lineHeight: "1.85", color: "#4A5568", marginBottom: "0px" }}>
-                    • <strong style={{ color: "#0E1015", fontWeight: 600 }}>Care:</strong> Specialist Dry Clean Only
+                    • <strong style={{ color: "#0E1015", fontWeight: 600 }}>{isAr ? "العناية:" : "Care:"}</strong> {isAr ? "تنظيف جاف متخصص فقط" : "Specialist Dry Clean Only"}
                   </p>
                 </div>
               </div>
@@ -327,10 +328,10 @@ export default function ProductDetailClient({
                       color: "#0E1015",
                     }}
                   >
-                    Size
+                    {isAr ? "المقاس" : "Size"}
                   </span>
                   <span style={{ fontSize: "12px", color: "#6E7687" }}>
-                    Selected: <strong style={{ color: "#0E1015", fontWeight: 600 }}>{selectedSize}</strong>
+                    {isAr ? "المحدد: " : "Selected: "}<strong style={{ color: "#0E1015", fontWeight: 600 }}>{selectedSize}</strong>
                   </span>
                 </div>
 
@@ -519,12 +520,12 @@ export default function ProductDetailClient({
                     {justAdded ? (
                       <>
                         <Check className="w-4 h-4 text-white" />
-                        <span>Added to Shopping Bag</span>
+                        <span>{isAr ? "تمت الإضافة للحقيبة" : "Added to Shopping Bag"}</span>
                       </>
                     ) : (
                       <>
                         <ShoppingBag className="w-4 h-4" />
-                        <span>Add to Shopping Bag</span>
+                        <span>{isAr ? "أضف إلى حقيبة التسوق" : "Add to Shopping Bag"}</span>
                       </>
                     )}
                   </button>
@@ -532,8 +533,8 @@ export default function ProductDetailClient({
                   <button
                     type="button"
                     onClick={() => toggleWishlist(product.slug)}
-                    title={isWishlisted ? "Remove from Wishlist" : "Save to Wishlist"}
-                    aria-label={isWishlisted ? "Remove from Wishlist" : "Save to Wishlist"}
+                    title={isWishlisted ? (isAr ? "إزالة من قائمة الأمنيات" : "Remove from Wishlist") : (isAr ? "حفظ في قائمة الأمنيات" : "Save to Wishlist")}
+                    aria-label={isWishlisted ? (isAr ? "إزالة من قائمة الأمنيات" : "Remove from Wishlist") : (isAr ? "حفظ في قائمة الأمنيات" : "Save to Wishlist")}
                     style={{
                       width: "56px",
                       height: "56px",
@@ -581,7 +582,7 @@ export default function ProductDetailClient({
                   }}
                 >
                   <MessageCircle className="w-4 h-4 text-[#25D366]" />
-                  <span>Order via WhatsApp Concierge</span>
+                  <span>{isAr ? "الطلب عبر كونسيرج واتساب" : "Order via WhatsApp Concierge"}</span>
                 </a>
               </div>
 
@@ -593,8 +594,8 @@ export default function ProductDetailClient({
                   lineHeight: "1.9",
                 }}
               >
-                <p>• Complimentary UAE delivery on all orders over AED 250.</p>
-                <p>• Bespoke fitting consultations available across Dubai, Abu Dhabi, and Sharjah.</p>
+                <p>{isAr ? "• توصيل مجاني داخل الإمارات لكافة الطلبات التي تتجاوز 250 درهم." : "• Complimentary UAE delivery on all orders over AED 250."}</p>
+                <p>{isAr ? "• استشارات قياس وتفصيل خاصة متوفرة في دبي وأبوظبي والشارقة." : "• Bespoke fitting consultations available across Dubai, Abu Dhabi, and Sharjah."}</p>
               </div>
 
             </div>
@@ -610,10 +611,10 @@ export default function ProductDetailClient({
           >
             <div className="text-center mb-12">
               <span className="text-[11px] uppercase tracking-[0.25em] font-medium text-[#8C93A3] block mb-2">
-                Curated Selection
+                {isAr ? "مختارات حصرية" : "Curated Selection"}
               </span>
               <h2 className="text-2xl sm:text-3xl font-serif font-light text-[#0E1015]">
-                You May Also Like
+                {isAr ? "قطع قد تنال إعجابكِ" : "You May Also Like"}
               </h2>
             </div>
 
@@ -637,7 +638,7 @@ export default function ProductDetailClient({
                       )}
                     </Link>
                     <span className={`product-badge ${p.edits?.includes("Couture") ? "bespoke" : "rtw"}`}>
-                      {p.edits?.includes("Couture") ? "Bespoke" : "Ready to Wear"}
+                      {p.edits?.includes("Couture") ? (isAr ? "تفصيل خاص" : "Bespoke") : (isAr ? "جاهز للارتداء" : "Ready to Wear")}
                     </span>
                   </div>
                   <div className="product-meta">
@@ -651,8 +652,8 @@ export default function ProductDetailClient({
                     <button
                       className="card-cart-btn"
                       onClick={() => addToCart(p, "Standard", true)}
-                      aria-label="Add to bag"
-                      title="Add to bag"
+                      aria-label={isAr ? "أضف إلى الحقيبة" : "Add to bag"}
+                      title={isAr ? "أضف إلى الحقيبة" : "Add to bag"}
                     >
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                         <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />

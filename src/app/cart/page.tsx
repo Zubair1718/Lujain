@@ -7,7 +7,8 @@ import { useStore } from "@/components/StoreContext";
 import { formatPrice } from "@/data/catalog";
 
 export default function CartPage() {
-  const { cartItems, updateQuantity, removeFromCart, currency } = useStore();
+  const { cartItems, updateQuantity, removeFromCart, currency, lang } = useStore();
+  const isAr = lang === "ar";
 
   const subtotalAed = cartItems.reduce(
     (acc, item) => acc + item.priceAed * item.quantity,
@@ -23,10 +24,10 @@ export default function CartPage() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", paddingBottom: "20px", borderBottom: "1px solid #DDE2EC", marginBottom: "24px", flexWrap: "wrap", gap: "12px" }}>
             <div>
               <h1 style={{ fontSize: "32px", fontFamily: "'Cormorant Garamond', Georgia, serif", fontWeight: 400, color: "#0E1015", margin: 0 }}>
-                Your Shopping Bag
+                {isAr ? "حقيبة التسوق الخاصة بكِ" : "Your Shopping Bag"}
               </h1>
               <p style={{ fontSize: "14px", color: "#6E7687", marginTop: "4px", margin: 0 }}>
-                {cartItems.length} {cartItems.length === 1 ? "piece" : "pieces"} selected
+                {cartItems.length} {isAr ? "قطع مختارة" : (cartItems.length === 1 ? "piece selected" : "pieces selected")}
               </p>
             </div>
             <Link
@@ -42,22 +43,26 @@ export default function CartPage() {
                 gap: "6px"
               }}
             >
-              ← Continue Shopping
+              {isAr ? "متابعة التسوق ←" : "← Continue Shopping"}
             </Link>
           </div>
 
           {cartItems.length === 0 ? (
             <div style={{ textAlign: "center", padding: "80px 20px", backgroundColor: "#ffffff", border: "1px solid #DDE2EC", borderRadius: "12px" }}>
-              <p style={{ fontSize: "18px", color: "#0E1015", marginBottom: "8px" }}>Your shopping bag is currently empty.</p>
+              <p style={{ fontSize: "18px", color: "#0E1015", marginBottom: "8px" }}>
+                {isAr ? "حقيبة التسوق فارغة حالياً." : "Your shopping bag is currently empty."}
+              </p>
               <p style={{ fontSize: "14px", color: "#6E7687", maxWidth: "420px", margin: "0 auto 24px" }}>
-                Discover our bespoke modest collections, handcrafted Jalabiyas, and evening bishts.
+                {isAr
+                  ? "اكتشفي تصاميمنا الحصرية المحتشمة، والجلابيات المطرزة يدوياً، وبشوت المناسبات."
+                  : "Discover our bespoke modest collections, handcrafted Jalabiyas, and evening bishts."}
               </p>
               <Link
                 href="/collections"
                 className="btn-solid-dark"
                 style={{ display: "inline-block", textDecoration: "none" }}
               >
-                Explore Collections →
+                {isAr ? "استكشاف التشكيلات ←" : "Explore Collections →"}
               </Link>
             </div>
           ) : (
@@ -87,7 +92,9 @@ export default function CartPage() {
                       />
                       <div>
                         <h3 style={{ fontSize: "15px", fontWeight: 500, color: "#0E1015", margin: "0 0 4px" }}>{item.title}</h3>
-                        <p style={{ fontSize: "12px", color: "#6E7687", margin: "0 0 6px" }}>Size: {item.size}</p>
+                        <p style={{ fontSize: "12px", color: "#6E7687", margin: "0 0 6px" }}>
+                          {isAr ? "المقاس: " : "Size: "} {item.size}
+                        </p>
                         <p style={{ fontSize: "14px", fontWeight: 600, color: "#0E1015", margin: 0 }}>
                           {formatPrice(item.priceAed, currency)}
                         </p>
@@ -100,7 +107,7 @@ export default function CartPage() {
                         <button
                           onClick={() => updateQuantity(item.id, -1)}
                           style={{ padding: "6px 10px", background: "none", border: "none", cursor: "pointer", fontSize: "14px" }}
-                          aria-label="Decrease quantity"
+                          aria-label={isAr ? "تقليل الكمية" : "Decrease quantity"}
                         >
                           -
                         </button>
@@ -108,7 +115,7 @@ export default function CartPage() {
                         <button
                           onClick={() => updateQuantity(item.id, 1)}
                           style={{ padding: "6px 10px", background: "none", border: "none", cursor: "pointer", fontSize: "14px" }}
-                          aria-label="Increase quantity"
+                          aria-label={isAr ? "زيادة الكمية" : "Increase quantity"}
                         >
                           +
                         </button>
@@ -118,8 +125,8 @@ export default function CartPage() {
                       <button
                         onClick={() => removeFromCart(item.id)}
                         style={{ background: "none", border: "none", color: "#6E7687", cursor: "pointer", padding: "4px", fontSize: "16px" }}
-                        aria-label="Remove item"
-                        title="Remove"
+                        aria-label={isAr ? "حذف القطعة" : "Remove item"}
+                        title={isAr ? "حذف" : "Remove"}
                       >
                         ✕
                       </button>
@@ -131,24 +138,24 @@ export default function CartPage() {
               {/* Order Summary */}
               <div style={{ backgroundColor: "#ffffff", border: "1px solid #DDE2EC", borderRadius: "12px", padding: "24px" }}>
                 <h2 style={{ fontSize: "14px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.1em", color: "#0E1015", margin: "0 0 16px", paddingBottom: "12px", borderBottom: "1px solid #DDE2EC" }}>
-                  Order Summary
+                  {isAr ? "ملخص الطلب" : "Order Summary"}
                 </h2>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: "12px", fontSize: "14px", marginBottom: "20px" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", color: "#6E7687" }}>
-                    <span>Subtotal</span>
+                    <span>{isAr ? "المجموع الفرعي" : "Subtotal"}</span>
                     <span style={{ color: "#0E1015", fontWeight: 500 }}>{formatPrice(subtotalAed, currency)}</span>
                   </div>
 
                   <div style={{ display: "flex", justifyContent: "space-between", color: "#6E7687" }}>
-                    <span>UAE Delivery</span>
+                    <span>{isAr ? "التوصيل داخل الإمارات" : "UAE Delivery"}</span>
                     <span style={{ color: "#0E1015", fontWeight: 500 }}>
-                      {isFreeDelivery ? "Complimentary" : formatPrice(35, currency)}
+                      {isFreeDelivery ? (isAr ? "مجاني" : "Complimentary") : formatPrice(35, currency)}
                     </span>
                   </div>
 
                   <div style={{ display: "flex", justifyContent: "space-between", fontSize: "16px", fontWeight: 600, color: "#0E1015", paddingTop: "12px", borderTop: "1px solid #DDE2EC" }}>
-                    <span>Estimated Total</span>
+                    <span>{isAr ? "المجموع الإجمالي المقدر" : "Estimated Total"}</span>
                     <span>{formatPrice(subtotalAed + (isFreeDelivery ? 0 : 35), currency)}</span>
                   </div>
                 </div>
@@ -158,7 +165,7 @@ export default function CartPage() {
                   className="btn-solid-dark"
                   style={{ display: "block", textAlign: "center", textDecoration: "none", width: "100%", boxSizing: "border-box", padding: "14px", marginBottom: "12px" }}
                 >
-                  Proceed to Checkout →
+                  {isAr ? "المتابعة لإتمام الطلب ←" : "Proceed to Checkout →"}
                 </Link>
 
                 <Link
@@ -182,13 +189,19 @@ export default function CartPage() {
                     transition: "all 0.2s ease"
                   }}
                 >
-                  ← Continue Shopping & Add More
+                  {isAr ? "متابعة التسوق وإضافة المزيد ←" : "← Continue Shopping & Add More"}
                 </Link>
 
                 <div style={{ fontSize: "12px", color: "#6E7687", lineHeight: 1.6, paddingTop: "16px", borderTop: "1px solid #DDE2EC" }}>
-                  <p style={{ margin: "0 0 6px" }}>✓ Complimentary UAE delivery over AED 250</p>
-                  <p style={{ margin: "0 0 6px" }}>✓ Split in 4 with Tabby or Tamara</p>
-                  <p style={{ margin: 0 }}>✓ Made-to-measure consultation included</p>
+                  <p style={{ margin: "0 0 6px" }}>
+                    {isAr ? "✓ توصيل مجاني داخل الإمارات للطلبات أكثر من 250 درهم" : "✓ Complimentary UAE delivery over AED 250"}
+                  </p>
+                  <p style={{ margin: "0 0 6px" }}>
+                    {isAr ? "✓ قسّمي دفعاتكِ على 4 مع تابي أو تمارا" : "✓ Split in 4 with Tabby or Tamara"}
+                  </p>
+                  <p style={{ margin: 0 }}>
+                    {isAr ? "✓ يشمل استشارة القياس والتفصيل الخاص" : "✓ Made-to-measure consultation included"}
+                  </p>
                 </div>
               </div>
             </div>

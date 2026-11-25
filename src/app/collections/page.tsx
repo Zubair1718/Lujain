@@ -18,11 +18,21 @@ const CATEGORIES: ("All" | GarmentCategory)[] = [
   "Kaftans",
 ];
 
+const CATEGORY_LABELS_AR: Record<string, string> = {
+  All: "الكل",
+  Jalabiyas: "جلابيات",
+  "Moroccan Kaftans": "قفاطين مغربية",
+  "Cape Sets": "أطقم كيب",
+  "Evening Gown": "فساتين سهرة",
+  Dresses: "فساتين",
+  Kaftans: "قفاطين",
+};
+
 function CollectionsContent() {
   const searchParams = useSearchParams();
   const catParam = searchParams.get("cat");
   const [activeCategory, setActiveCategory] = useState<"All" | GarmentCategory>("All");
-  const { addToCart } = useStore();
+  const { addToCart, lang } = useStore();
 
   useEffect(() => {
     if (catParam && CATEGORIES.includes(catParam as any)) {
@@ -40,12 +50,16 @@ function CollectionsContent() {
   return (
     <section className="section-wrap" style={{ paddingTop: "0px" }}>
       <div className="section-header" style={{ textAlign: "center", marginBottom: "28px" }}>
-        <span className="section-subtitle">Ready to Wear &amp; Made to Measure</span>
+        <span className="section-subtitle">
+          {lang === 'ar' ? 'تصاميم جاهزة ومفصلة حسب الطلب' : 'Ready to Wear & Made to Measure'}
+        </span>
         <h1 className="section-title" style={{ fontSize: "38px", marginTop: "8px" }}>
-          The Couture Collections
+          {lang === 'ar' ? 'تشكيلات الهوت كوتور' : 'The Couture Collections'}
         </h1>
         <p style={{ maxWidth: "600px", margin: "12px auto 0", color: "#6E7687", fontSize: "14px" }}>
-          Hand-embroidered Jalabiyas, fluid Moroccan Kaftans, and French silk cape sets tailored in Dubai.
+          {lang === 'ar'
+            ? 'جلابيات مطرزة يدوياً، قفاطين مغربية انسيابية، وأطقم كيب حرير فرنسية مصممة في دبي.'
+            : 'Hand-embroidered Jalabiyas, fluid Moroccan Kaftans, and French silk cape sets tailored in Dubai.'}
         </p>
       </div>
 
@@ -68,7 +82,7 @@ function CollectionsContent() {
               transition: "all 0.2s ease",
             }}
           >
-            {cat}
+            {lang === 'ar' ? (CATEGORY_LABELS_AR[cat] || cat) : cat}
           </button>
         ))}
       </div>
@@ -94,7 +108,9 @@ function CollectionsContent() {
                 )}
               </Link>
               <span className={`product-badge ${p.edits?.includes("Couture") ? "bespoke" : "rtw"}`}>
-                {p.edits?.includes("Couture") ? "Bespoke Order" : "Ready to Wear"}
+                {p.edits?.includes("Couture")
+                  ? (lang === 'ar' ? 'طلب تفصيل' : 'Bespoke Order')
+                  : (lang === 'ar' ? 'تصميم جاهز' : 'Ready to Wear')}
               </span>
             </div>
             <div className="product-meta">
@@ -108,8 +124,8 @@ function CollectionsContent() {
               <button
                 className="card-cart-btn"
                 onClick={() => addToCart(p, "Standard", true)}
-                aria-label="Add to bag"
-                title="Add to bag"
+                aria-label={lang === 'ar' ? 'أضف للحقيبة' : 'Add to bag'}
+                title={lang === 'ar' ? 'أضف للحقيبة' : 'Add to bag'}
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                   <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
@@ -124,7 +140,7 @@ function CollectionsContent() {
 
       {filteredProducts.length === 0 && (
         <div style={{ textAlign: "center", padding: "60px", color: "#6E7687" }}>
-          No pieces found in this category.
+          {lang === 'ar' ? 'لا توجد قطع في هذه الفئة حالياً.' : 'No pieces found in this category.'}
         </div>
       )}
     </section>

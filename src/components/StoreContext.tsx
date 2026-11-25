@@ -4,10 +4,13 @@ import React, {
   createContext,
   useContext,
   useState,
+  useEffect,
   useSyncExternalStore,
   useCallback,
 } from "react";
 import { CurrencyCode, Product } from "@/data/catalog";
+
+export type Language = "en" | "ar";
 
 export interface CartItem {
   id: string;
@@ -23,6 +26,7 @@ interface PersistedState {
   currency: CurrencyCode;
   cartItems: CartItem[];
   wishlistSlugs: string[];
+  lang: Language;
 }
 
 const STORAGE_KEY = "lujain_store_v2";
@@ -30,6 +34,7 @@ const DEFAULT_PERSISTED: PersistedState = {
   currency: "AED",
   cartItems: [],
   wishlistSlugs: [],
+  lang: "en",
 };
 
 let cachedRaw: string | null = null;
@@ -62,12 +67,17 @@ function getSnapshot(): PersistedState {
       return cachedParsed;
     }
     const parsed = JSON.parse(raw) as Partial<PersistedState>;
+    const savedLang =
+      (typeof window !== "undefined"
+        ? (window.localStorage.getItem("lujain_lang") as Language)
+        : null) || null;
     cachedParsed = {
       currency: parsed.currency ?? "AED",
       cartItems: Array.isArray(parsed.cartItems) ? parsed.cartItems : [],
       wishlistSlugs: Array.isArray(parsed.wishlistSlugs)
         ? parsed.wishlistSlugs
         : [],
+      lang: savedLang || parsed.lang || "en",
     };
     return cachedParsed;
   } catch {
@@ -85,6 +95,9 @@ function writePersisted(next: PersistedState) {
   cachedParsed = next;
   try {
     window.localStorage.setItem(STORAGE_KEY, raw);
+    if (next.lang) {
+      window.localStorage.setItem("lujain_lang", next.lang);
+    }
   } catch {
     // ignore quota errors
   }
@@ -108,6 +121,8 @@ interface StoreContextValue {
   setIsWishlistOpen: (open: boolean) => void;
   isSearchOpen: boolean;
   setIsSearchOpen: (open: boolean) => void;
+  lang: Language;
+  setLang: (lang: Language) => void;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -192,6 +207,28 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     writePersisted({ ...curr, wishlistSlugs: nextWishlist });
   }, []);
 
+  const setLang = useCallback((l: Language) => {
+    const curr = getSnapshot();
+    writePersisted({ ...curr, lang: l });
+    try {
+      window.localStorage.setItem("lujain_lang", l);
+    } catch {}
+    if (typeof document !== "undefined") {
+      document.documentElement.setAttribute("dir", l === "ar" ? "rtl" : "ltr");
+      document.documentElement.setAttribute("lang", l);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.setAttribute(
+        "dir",
+        persisted.lang === "ar" ? "rtl" : "ltr"
+      );
+      document.documentElement.setAttribute("lang", persisted.lang);
+    }
+  }, [persisted.lang]);
+
   const cartCount = persisted.cartItems.reduce(
     (sum, item) => sum + item.quantity,
     0
@@ -216,6 +253,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         setIsWishlistOpen,
         isSearchOpen,
         setIsSearchOpen,
+        lang: persisted.lang,
+        setLang,
       }}
     >
       {children}

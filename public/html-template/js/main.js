@@ -436,6 +436,15 @@ const translations = {
 
 function switchLanguage(lang, btn) {
   window.currentLang = lang;
+  try {
+    localStorage.setItem('lujain_lang', lang);
+    const raw = localStorage.getItem('lujain_store_v2');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      parsed.lang = lang;
+      localStorage.setItem('lujain_store_v2', JSON.stringify(parsed));
+    }
+  } catch(e) {}
 
   document.querySelectorAll('.lang-toggle button').forEach(b => b.classList.remove('active'));
   btn?.classList.add('active');
@@ -455,6 +464,26 @@ function switchLanguage(lang, btn) {
 
   showToast(lang === 'ar' ? 'تم التحويل إلى اللغة العربية 🇦🇪' : 'Switched to English');
 }
+
+// Auto-init language from localStorage on load
+try {
+  const savedLang = localStorage.getItem('lujain_lang');
+  if (savedLang === 'ar') {
+    window.currentLang = 'ar';
+    const root = document.documentElement;
+    root.setAttribute('dir', 'rtl');
+    root.setAttribute('lang', 'ar');
+    document.querySelectorAll('.lang-toggle button').forEach(b => {
+      b.classList.toggle('active', b.textContent.includes('عر'));
+    });
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations['ar']?.[key] !== undefined) {
+        el.innerHTML = translations['ar'][key];
+      }
+    });
+  }
+} catch(e) {}
 
 // ─── INTERSECTION OBSERVER FADE-IN ───────────────────────
 const observer = new IntersectionObserver((entries) => {

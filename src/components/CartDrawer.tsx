@@ -14,7 +14,10 @@ export default function CartDrawer() {
     setIsCartOpen,
     updateQuantity,
     removeFromCart,
+    lang,
   } = useStore();
+
+  const isAr = lang === "ar";
 
   if (!isCartOpen) return null;
 
@@ -28,18 +31,21 @@ export default function CartDrawer() {
   return (
     <aside
       role="dialog"
-      aria-label="Shopping Bag"
+      aria-label={isAr ? "حقيبة التسوق" : "Shopping Bag"}
+      dir={isAr ? "rtl" : "ltr"}
       style={{
         position: "fixed",
         top: 0,
-        right: 0,
+        right: isAr ? "auto" : 0,
+        left: isAr ? 0 : "auto",
         bottom: 0,
         width: "100%",
         maxWidth: "440px",
         backgroundColor: "#FFFFFF",
         zIndex: 99999,
-        boxShadow: "-12px 0 40px rgba(0, 0, 0, 0.16)",
-        borderLeft: "1px solid #DDE2EC",
+        boxShadow: isAr ? "12px 0 40px rgba(0, 0, 0, 0.16)" : "-12px 0 40px rgba(0, 0, 0, 0.16)",
+        borderLeft: isAr ? "none" : "1px solid #DDE2EC",
+        borderRight: isAr ? "1px solid #DDE2EC" : "none",
         display: "flex",
         flexDirection: "column",
         fontFamily: "var(--font-ui, 'Plus Jakarta Sans', sans-serif)",
@@ -68,7 +74,7 @@ export default function CartDrawer() {
               textTransform: "uppercase",
             }}
           >
-            Shopping Bag
+            {isAr ? "حقيبة التسوق" : "Shopping Bag"}
           </h2>
           <span style={{ fontSize: "13px", color: "#6E7687", fontWeight: 500 }}>
             ({totalCount})
@@ -77,7 +83,7 @@ export default function CartDrawer() {
         <button
           type="button"
           onClick={() => setIsCartOpen(false)}
-          aria-label="Close cart drawer"
+          aria-label={isAr ? "إغلاق الحقيبة" : "Close cart drawer"}
           style={{
             width: "36px",
             height: "36px",
@@ -107,7 +113,9 @@ export default function CartDrawer() {
           letterSpacing: "0.2px",
         }}
       >
-        ✧ Complimentary UAE Delivery over <strong>AED 250</strong>
+        {isAr ? "✧ توصيل مجاني داخل الإمارات للطلبات أكثر من 250 درهم" : (
+          <>✧ Complimentary UAE Delivery over <strong>AED 250</strong></>
+        )}
       </div>
 
       {/* Items List */}
@@ -134,7 +142,7 @@ export default function CartDrawer() {
             }}
           >
             <p style={{ fontSize: "15px", color: "#6E7687", marginBottom: "20px" }}>
-              Your shopping bag is currently empty.
+              {isAr ? "حقيبة التسوق فارغة حالياً." : "Your shopping bag is currently empty."}
             </p>
             <button
               type="button"
@@ -152,7 +160,7 @@ export default function CartDrawer() {
                 cursor: "pointer",
               }}
             >
-              Continue Shopping
+              {isAr ? "متابعة التسوق" : "Continue Shopping"}
             </button>
           </div>
         ) : (
@@ -223,7 +231,7 @@ export default function CartDrawer() {
                     <button
                       type="button"
                       onClick={() => removeFromCart(item.id)}
-                      aria-label="Remove item"
+                      aria-label={isAr ? "حذف القطعة" : "Remove item"}
                       style={{
                         background: "none",
                         border: "none",
@@ -243,7 +251,7 @@ export default function CartDrawer() {
                       margin: "4px 0 0",
                     }}
                   >
-                    Size: <span style={{ color: "#0E1015" }}>{item.size}</span>
+                    {isAr ? "المقاس: " : "Size: "}<span style={{ color: "#0E1015" }}>{item.size}</span>
                   </p>
                 </div>
 
@@ -357,7 +365,7 @@ export default function CartDrawer() {
                 fontWeight: 500,
               }}
             >
-              Subtotal
+              {isAr ? "المجموع الفرعي" : "Subtotal"}
             </span>
             <span
               style={{
@@ -378,7 +386,7 @@ export default function CartDrawer() {
               lineHeight: 1.4,
             }}
           >
-            Complimentary UAE shipping · Split in 4 with Tabby
+            {isAr ? "شحن مجاني داخل الإمارات · قسّمها على 4 دفعات مع تابي" : "Complimentary UAE shipping · Split in 4 with Tabby"}
           </p>
 
           <div
@@ -407,7 +415,7 @@ export default function CartDrawer() {
                 transition: "background 0.2s ease",
               }}
             >
-              View Bag &amp; Checkout →
+              {isAr ? "عرض السلة وإتمام الطلب ←" : "View Bag & Checkout →"}
             </Link>
 
             {/* Continue Shopping button - closes side cart so user can add more without interruption */}
@@ -431,7 +439,7 @@ export default function CartDrawer() {
                 transition: "all 0.2s ease",
               }}
             >
-              ← Continue Shopping
+              {isAr ? "متابعة التسوق" : "← Continue Shopping"}
             </button>
           </div>
         </div>

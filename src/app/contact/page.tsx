@@ -3,14 +3,18 @@
 import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { useStore } from "@/components/StoreContext";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const { lang } = useStore();
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
   };
+
+  const isAr = lang === "ar";
 
   return (
     <>
@@ -18,12 +22,16 @@ export default function ContactPage() {
       <main style={{ minHeight: "80vh", backgroundColor: "#FAFAFC", padding: "36px 20px 80px" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "28px" }}>
-            <span className="section-subtitle">Dubai Design District (d3)</span>
+            <span className="section-subtitle">
+              {isAr ? "حي دبي للتصميم (d3)" : "Dubai Design District (d3)"}
+            </span>
             <h1 className="section-title" style={{ fontSize: "38px", marginTop: "8px" }}>
-              Contact &amp; Private Salon
+              {isAr ? "التواصل والصالون الخاص" : "Contact & Private Salon"}
             </h1>
             <p style={{ maxWidth: "500px", margin: "12px auto 0", color: "#6E7687", fontSize: "14px" }}>
-              Schedule a bespoke fitting, request custom fabric consultations, or speak with our atelier concierge.
+              {isAr
+                ? "احجزي موعداً للقياس الخاص، اطلبي استشارة للأقمشة الحصرية، أو تواصلي مع كونسيرج الدار."
+                : "Schedule a bespoke fitting, request custom fabric consultations, or speak with our atelier concierge."}
             </p>
           </div>
 
@@ -31,10 +39,10 @@ export default function ContactPage() {
             {/* Contact Form */}
             <div style={{ backgroundColor: "#ffffff", border: "1px solid #DDE2EC", borderRadius: "12px", padding: "32px" }}>
               <h2 style={{ fontSize: "20px", fontFamily: "'Cormorant Garamond', Georgia, serif", color: "#0E1015", margin: "0 0 4px" }}>
-                Send an Inquiry or Book Appointment
+                {isAr ? "إرسال استفسار أو حجز موعد" : "Send an Inquiry or Book Appointment"}
               </h2>
               <p style={{ fontSize: "12px", color: "#6E7687", margin: "0 0 24px" }}>
-                Our client director will respond within 4 business hours.
+                {isAr ? "سيتواصل معكِ مسؤول خدمة العملاء خلال 4 ساعات عمل." : "Our client director will respond within 4 business hours."}
               </p>
 
               {submitted ? (
@@ -42,21 +50,23 @@ export default function ContactPage() {
                   <div style={{ width: "50px", height: "50px", borderRadius: "50%", backgroundColor: "rgba(197, 160, 89, 0.15)", color: "#C5A059", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 16px", fontSize: "24px" }}>
                     ✓
                   </div>
-                  <h3 style={{ fontSize: "18px", color: "#0E1015", margin: "0 0 8px" }}>Message Received with Thanks</h3>
+                  <h3 style={{ fontSize: "18px", color: "#0E1015", margin: "0 0 8px" }}>
+                    {isAr ? "تم استلام رسالتكِ بكل تقدير" : "Message Received with Thanks"}
+                  </h3>
                   <p style={{ fontSize: "13px", color: "#6E7687", maxWidth: "340px", margin: "0 auto" }}>
-                    A couture specialist will be in touch shortly via WhatsApp or phone.
+                    {isAr ? "سيتواصل معكِ أحد اختصاصيي الكوتور قريباً عبر واتساب أو الهاتف." : "A couture specialist will be in touch shortly via WhatsApp or phone."}
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
                   <div>
                     <label style={{ display: "block", fontSize: "11px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", color: "#0E1015", marginBottom: "6px" }}>
-                      Full Name *
+                      {isAr ? "الاسم الكامل *" : "Full Name *"}
                     </label>
                     <input
                       required
                       type="text"
-                      placeholder="Sheikha Al Nahyan"
+                      placeholder={isAr ? "الشيخة النهيان" : "Sheikha Al Nahyan"}
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
                     />
                   </div>
@@ -64,7 +74,7 @@ export default function ContactPage() {
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "16px" }}>
                     <div>
                       <label style={{ display: "block", fontSize: "11px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", color: "#0E1015", marginBottom: "6px" }}>
-                        Email *
+                        {isAr ? "البريد الإلكتروني *" : "Email *"}
                       </label>
                       <input
                         required
@@ -75,7 +85,7 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <label style={{ display: "block", fontSize: "11px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", color: "#0E1015", marginBottom: "6px" }}>
-                        WhatsApp / Mobile *
+                        {isAr ? "رقم الهاتف / واتساب *" : "WhatsApp / Mobile *"}
                       </label>
                       <input
                         required
@@ -88,24 +98,24 @@ export default function ContactPage() {
 
                   <div>
                     <label style={{ display: "block", fontSize: "11px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", color: "#0E1015", marginBottom: "6px" }}>
-                      Service of Interest
+                      {isAr ? "نوع الخدمة المطلوبة" : "Service of Interest"}
                     </label>
                     <select style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}>
-                      <option>Bespoke Made-to-Measure Jalabiya</option>
-                      <option>Moroccan Kaftan Bridal Consultation</option>
-                      <option>Private d3 Salon Appointment</option>
-                      <option>Doorstep UAE Fitting &amp; Alterations</option>
-                      <option>Corporate &amp; VIP Gifting</option>
+                      <option>{isAr ? "طلب تفصيل جلابية حسب المقاس" : "Bespoke Made-to-Measure Jalabiya"}</option>
+                      <option>{isAr ? "استشارة قفطان مغربي للعرائس" : "Moroccan Kaftan Bridal Consultation"}</option>
+                      <option>{isAr ? "حجز موعد خاص بصالون d3" : "Private d3 Salon Appointment"}</option>
+                      <option>{isAr ? "خدمة القياس والتعديل المنزلي بالإمارات" : "Doorstep UAE Fitting & Alterations"}</option>
+                      <option>{isAr ? "هدايا كبار الشخصيات والشركات" : "Corporate & VIP Gifting"}</option>
                     </select>
                   </div>
 
                   <div>
                     <label style={{ display: "block", fontSize: "11px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", color: "#0E1015", marginBottom: "6px" }}>
-                      Your Notes / Preferred Date
+                      {isAr ? "تفاصيل طلبكِ / الموعد المفضل" : "Your Notes / Preferred Date"}
                     </label>
                     <textarea
                       rows={4}
-                      placeholder="Please let us know your preferred dates, occasion, or any specific silhouettes..."
+                      placeholder={isAr ? "يرجى ذكر التواريخ المفضلة، المناسبة، أو تفضيلات الأقمشة والقصات..." : "Please let us know your preferred dates, occasion, or any specific silhouettes..."}
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
                     ></textarea>
                   </div>
@@ -115,7 +125,7 @@ export default function ContactPage() {
                     className="btn-solid-dark"
                     style={{ width: "100%", padding: "14px", fontSize: "12px", letterSpacing: "0.15em", cursor: "pointer", marginTop: "8px" }}
                   >
-                    Send Atelier Inquiry
+                    {isAr ? "إرسال الاستفسار للدار ←" : "Send Atelier Inquiry"}
                   </button>
                 </form>
               )}
@@ -125,31 +135,33 @@ export default function ContactPage() {
             <div style={{ display: "flex", flexDirection: "column", gap: "24px" }}>
               <div style={{ backgroundColor: "#ffffff", border: "1px solid #DDE2EC", borderRadius: "12px", padding: "28px" }}>
                 <h3 style={{ fontSize: "18px", fontFamily: "'Cormorant Garamond', Georgia, serif", color: "#0E1015", margin: "0 0 16px", paddingBottom: "12px", borderBottom: "1px solid #DDE2EC" }}>
-                  Flagship Atelier &amp; Salon
+                  {isAr ? "الصالون الرئيسي ودار الأزياء" : "Flagship Atelier & Salon"}
                 </h3>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: "16px", fontSize: "13px", color: "#6E7687" }}>
                   <div>
-                    <p style={{ margin: "0 0 2px", fontWeight: 600, color: "#0E1015" }}>Location</p>
-                    <p style={{ margin: 0 }}>Dubai Design District (d3), Building 7, Ground Floor Salon, Dubai, UAE</p>
+                    <p style={{ margin: "0 0 2px", fontWeight: 600, color: "#0E1015" }}>{isAr ? "الموقع" : "Location"}</p>
+                    <p style={{ margin: 0 }}>
+                      {isAr ? "حي دبي للتصميم (d3)، المبنى 7، صالون الطابق الأرضي، دبي، الإمارات" : "Dubai Design District (d3), Building 7, Ground Floor Salon, Dubai, UAE"}
+                    </p>
                   </div>
 
                   <div>
-                    <p style={{ margin: "0 0 2px", fontWeight: 600, color: "#0E1015" }}>Salon Hours</p>
-                    <p style={{ margin: "0 0 2px" }}>Saturday – Thursday: 10:00 AM – 9:00 PM</p>
-                    <p style={{ margin: 0 }}>Friday: 2:00 PM – 9:00 PM (By Private Appointment)</p>
+                    <p style={{ margin: "0 0 2px", fontWeight: 600, color: "#0E1015" }}>{isAr ? "أوقات الصالون" : "Salon Hours"}</p>
+                    <p style={{ margin: "0 0 2px" }}>{isAr ? "السبت – الخميس: 10:00 ص – 9:00 م" : "Saturday – Thursday: 10:00 AM – 9:00 PM"}</p>
+                    <p style={{ margin: 0 }}>{isAr ? "الجمعة: 2:00 م – 9:00 م (بموعد خاص مسبق)" : "Friday: 2:00 PM – 9:00 PM (By Private Appointment)"}</p>
                   </div>
 
                   <div>
-                    <p style={{ margin: "0 0 2px", fontWeight: 600, color: "#0E1015" }}>Direct Concierge</p>
-                    <p style={{ margin: "0 0 2px" }}>Phone: +971 4 290 0000</p>
+                    <p style={{ margin: "0 0 2px", fontWeight: 600, color: "#0E1015" }}>{isAr ? "الكونسيرج المباشر" : "Direct Concierge"}</p>
+                    <p style={{ margin: "0 0 2px" }}>{isAr ? "الهاتف: 0000 290 4 971+" : "Phone: +971 4 290 0000"}</p>
                     <a
                       href="https://wa.me/971501234567"
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{ color: "#C5A059", textDecoration: "none", fontWeight: 500 }}
                     >
-                      WhatsApp: +971 50 123 4567 (Instant Chat) →
+                      {isAr ? "واتساب: 4567 123 50 971+ (محادثة فورية) ←" : "WhatsApp: +971 50 123 4567 (Instant Chat) →"}
                     </a>
                   </div>
                 </div>
@@ -158,13 +170,15 @@ export default function ContactPage() {
               {/* VIP Visit card */}
               <div style={{ backgroundColor: "#0E1015", color: "#ffffff", borderRadius: "12px", padding: "28px" }}>
                 <span style={{ fontSize: "11px", textTransform: "uppercase", letterSpacing: "0.15em", color: "#C5A059", fontWeight: 600, display: "block", marginBottom: "6px" }}>
-                  VIP Services
+                  {isAr ? "خدمات كبار الشخصيات" : "VIP Services"}
                 </span>
                 <h4 style={{ fontSize: "18px", fontFamily: "'Cormorant Garamond', Georgia, serif", margin: "0 0 10px" }}>
-                  Private Home &amp; Hotel Visits
+                  {isAr ? "زيارات خاصة للمنازل والفنادق" : "Private Home & Hotel Visits"}
                 </h4>
                 <p style={{ fontSize: "12px", color: "#a0a5b2", lineHeight: 1.6, margin: "0 0 16px" }}>
-                  For clientele seeking utmost privacy, our master fitter and stylist can bring custom fabric selections and silhouette samples directly to your residence across Dubai, Abu Dhabi, and Sharjah.
+                  {isAr
+                    ? "للعميلات الباحثات عن الخصوصية التامة، يمكن لخبير القياس والمصمم لدينا إحضار عينات الأقمشة وتصاميم القطع مباشرة إلى مقر إقامتكِ في دبي وأبوظبي والشارقة."
+                    : "For clientele seeking utmost privacy, our master fitter and stylist can bring custom fabric selections and silhouette samples directly to your residence across Dubai, Abu Dhabi, and Sharjah."}
                 </p>
                 <a
                   href="https://wa.me/971501234567"
@@ -173,7 +187,7 @@ export default function ContactPage() {
                   className="btn-solid-light"
                   style={{ display: "inline-block", textDecoration: "none", fontSize: "11px", padding: "10px 18px" }}
                 >
-                  Inquire for Doorstep Visit →
+                  {isAr ? "طلب زيارة خاصة لمنزلكِ ←" : "Inquire for Doorstep Visit →"}
                 </a>
               </div>
             </div>

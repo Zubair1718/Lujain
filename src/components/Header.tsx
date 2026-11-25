@@ -6,8 +6,7 @@ import { useStore } from './StoreContext';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [lang, setLang] = useState<'en' | 'ar'>('en');
-  const { cartCount, setIsCartOpen, setIsWishlistOpen, wishlistSlugs } = useStore();
+  const { cartCount, setIsCartOpen, setIsWishlistOpen, wishlistSlugs, lang, setLang } = useStore();
 
   return (
     <>
@@ -103,7 +102,7 @@ export default function Header() {
                     letterSpacing: '0.05em',
                   }}
                 >
-                  All Collections
+                  {lang === 'ar' ? 'جميع التشكيلات' : 'All Collections'}
                 </Link>
               </li>
               <li style={{ paddingLeft: '12px' }}>
@@ -112,7 +111,7 @@ export default function Header() {
                   onClick={() => setIsMenuOpen(false)}
                   style={{ color: '#6E7687', fontSize: '13px', textDecoration: 'none' }}
                 >
-                  — Bespoke Jalabiyas
+                  — {lang === 'ar' ? 'جلابيات مفصلة' : 'Bespoke Jalabiyas'}
                 </Link>
               </li>
               <li style={{ paddingLeft: '12px' }}>
@@ -121,7 +120,7 @@ export default function Header() {
                   onClick={() => setIsMenuOpen(false)}
                   style={{ color: '#6E7687', fontSize: '13px', textDecoration: 'none' }}
                 >
-                  — Moroccan Kaftans
+                  — {lang === 'ar' ? 'قفاطين مغربية' : 'Moroccan Kaftans'}
                 </Link>
               </li>
               <li style={{ paddingLeft: '12px' }}>
@@ -130,7 +129,7 @@ export default function Header() {
                   onClick={() => setIsMenuOpen(false)}
                   style={{ color: '#6E7687', fontSize: '13px', textDecoration: 'none' }}
                 >
-                  — Cape Sets
+                  — {lang === 'ar' ? 'أطقم كيب حرير' : 'Cape Sets'}
                 </Link>
               </li>
               <li>
@@ -144,7 +143,7 @@ export default function Header() {
                     textDecoration: 'none',
                   }}
                 >
-                  Bespoke Atelier
+                  {lang === 'ar' ? 'دار التفصيل الخاص' : 'Bespoke Atelier'}
                 </Link>
               </li>
               <li>
@@ -158,7 +157,7 @@ export default function Header() {
                     textDecoration: 'none',
                   }}
                 >
-                  Ready to Wear
+                  {lang === 'ar' ? 'التصاميم الجاهزة' : 'Ready to Wear'}
                 </Link>
               </li>
               <li>
@@ -172,7 +171,7 @@ export default function Header() {
                     textDecoration: 'none',
                   }}
                 >
-                  Contact &amp; Salon
+                  {lang === 'ar' ? 'التواصل والصالون' : 'Contact & Salon'}
                 </Link>
               </li>
             </ul>
@@ -186,8 +185,8 @@ export default function Header() {
               color: '#6E7687',
             }}
           >
-            <p>Dubai Design District (d3), UAE</p>
-            <p style={{ marginTop: '6px' }}>Concierge: +971 4 290 0000</p>
+            <p>{lang === 'ar' ? 'حي دبي للتصميم (d3)، الإمارات العربية المتحدة' : 'Dubai Design District (d3), UAE'}</p>
+            <p style={{ marginTop: '6px' }}>{lang === 'ar' ? 'الكونسيرج: 0000 290 4 971+' : 'Concierge: +971 4 290 0000'}</p>
           </div>
         </div>
       </div>
@@ -196,7 +195,11 @@ export default function Header() {
            ANNOUNCEMENT BAR
       ════════════════════════════════════════════════════ */}
       <aside className="announcement-bar" data-i18n="announcement">
-        ✧ Bespoke Couture &amp; Ready-to-Wear · Complimentary UAE Delivery over <strong>AED 250</strong> · Split in 4 with <strong>Tabby</strong>
+        {lang === 'ar' ? (
+          <>✧ خياطة وتفصيل راقٍ وتصاميم جاهزة · توصيل مجاني داخل الإمارات للطلبات فوق <strong>250 درهم</strong> · قسّميها على 4 دفعات مع <strong>تابي</strong></>
+        ) : (
+          <>✧ Bespoke Couture &amp; Ready-to-Wear · Complimentary UAE Delivery over <strong>AED 250</strong> · Split in 4 with <strong>Tabby</strong></>
+        )}
       </aside>
 
       {/* ════════════════════════════════════════════════════
@@ -222,39 +225,39 @@ export default function Header() {
               {/* Collections with Dropdown */}
               <div className="nav-item has-dropdown">
                 <Link href="/collections" data-i18n="nav_collections">
-                  Collections
+                  {lang === 'ar' ? 'التشكيلات' : 'Collections'}
                   <svg className="dropdown-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="m6 9 6 6 6-6" />
                   </svg>
                 </Link>
                 <div className="dropdown-menu">
                   <Link href="/collections" className="dropdown-link">
-                    All Creations
+                    {lang === 'ar' ? 'جميع التصاميم' : 'All Creations'}
                   </Link>
                   <div className="dropdown-divider"></div>
                   <Link href="/collections?cat=Jalabiyas" className="dropdown-link">
-                    Bespoke Jalabiyas
+                    {lang === 'ar' ? 'جلابيات مفصلة' : 'Bespoke Jalabiyas'}
                   </Link>
                   <Link href="/collections?cat=Moroccan+Kaftans" className="dropdown-link">
-                    Moroccan Kaftans
+                    {lang === 'ar' ? 'قفاطين مغربية' : 'Moroccan Kaftans'}
                   </Link>
                   <Link href="/collections?cat=Cape+Sets" className="dropdown-link">
-                    Silk Cape Sets
+                    {lang === 'ar' ? 'أطقم كيب حرير' : 'Silk Cape Sets'}
                   </Link>
                   <Link href="/collections?cat=Evening+Gown" className="dropdown-link">
-                    Evening Gowns
+                    {lang === 'ar' ? 'فساتين سهرة' : 'Evening Gowns'}
                   </Link>
                 </div>
               </div>
 
               <Link href="/#bespoke-atelier" data-i18n="nav_bespoke">
-                Bespoke Atelier
+                {lang === 'ar' ? 'دار التفصيل الخاص' : 'Bespoke Atelier'}
               </Link>
               <Link href="/collections" data-i18n="nav_rtw">
-                Ready to Wear
+                {lang === 'ar' ? 'التصاميم الجاهزة' : 'Ready to Wear'}
               </Link>
               <Link href="/contact" data-i18n="nav_contact">
-                Contact &amp; Salon
+                {lang === 'ar' ? 'التواصل والصالون' : 'Contact & Salon'}
               </Link>
             </nav>
           </div>
@@ -268,7 +271,7 @@ export default function Header() {
               style={{ height: "32px", width: "auto" }}
             />
             <span className="brand-sub" data-i18n="brand_sub">
-              Liquid Silver · <span className="arabic-inline">لُجَيْن</span>
+              {lang === 'ar' ? 'الفضة السائلة · لُجَيْن' : 'Liquid Silver · لُجَيْن'}
             </span>
           </Link>
 

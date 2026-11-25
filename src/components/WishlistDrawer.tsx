@@ -14,14 +14,17 @@ export default function WishlistDrawer() {
     isWishlistOpen,
     setIsWishlistOpen,
     addToCart,
+    lang,
   } = useStore();
+
+  const isAr = lang === "ar";
 
   if (!isWishlistOpen) return null;
 
   const savedProducts = PRODUCTS.filter((p) => wishlistSlugs.includes(p.slug));
 
   return (
-    <div className="fixed inset-0 flex justify-end" style={{ zIndex: 99999 }}>
+    <div className="fixed inset-0 flex justify-end" style={{ zIndex: 99999 }} dir={isAr ? "rtl" : "ltr"}>
       <div
         className="fixed inset-0 bg-black/45"
         onClick={() => setIsWishlistOpen(false)}
@@ -29,18 +32,18 @@ export default function WishlistDrawer() {
 
       <aside
         role="dialog"
-        aria-label="Wishlist"
-        className="relative z-10 w-full max-w-[400px] bg-white h-full flex flex-col shadow-2xl border-l border-[#e8e8e1]"
+        aria-label={isAr ? "قائمة الأمنيات" : "Wishlist"}
+        className={`relative z-10 w-full max-w-[400px] bg-white h-full flex flex-col shadow-2xl ${isAr ? "border-r border-[#e8e8e1]" : "border-l border-[#e8e8e1]"}`}
       >
         <div className="flex items-center justify-between px-6 py-5 border-b border-[#e8e8e1]">
           <h2 className="text-[18px] uppercase tracking-[0.14em] font-medium text-black">
-            WISHLIST ({savedProducts.length})
+            {isAr ? "قائمة الأمنيات" : "WISHLIST"} ({savedProducts.length})
           </h2>
           <button
             type="button"
             onClick={() => setIsWishlistOpen(false)}
             className="p-1 text-black hover:opacity-65 cursor-pointer"
-            aria-label="Close wishlist"
+            aria-label={isAr ? "إغلاق قائمة الأمنيات" : "Close wishlist"}
           >
             <X className="w-5 h-5" />
           </button>
@@ -50,14 +53,14 @@ export default function WishlistDrawer() {
           {savedProducts.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center py-16">
               <p className="text-[14px] text-[#555] mb-5">
-                No pieces saved to your wishlist yet.
+                {isAr ? "لم تحفظي أي قطع في قائمة أمنياتكِ بعد." : "No pieces saved to your wishlist yet."}
               </p>
               <button
                 type="button"
                 onClick={() => setIsWishlistOpen(false)}
                 className="px-7 py-3 bg-black text-white text-[11px] font-semibold uppercase tracking-[0.22em] cursor-pointer"
               >
-                EXPLORE COLLECTION
+                {isAr ? "استكشاف التشكيلة" : "EXPLORE COLLECTION"}
               </button>
             </div>
           ) : (
@@ -90,7 +93,7 @@ export default function WishlistDrawer() {
                         <button
                           type="button"
                           onClick={() => toggleWishlist(item.slug)}
-                          aria-label="Remove from wishlist"
+                          aria-label={isAr ? "إزالة من قائمة الأمنيات" : "Remove from wishlist"}
                           className="text-[#777] hover:text-black cursor-pointer shrink-0"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -108,7 +111,7 @@ export default function WishlistDrawer() {
                       }}
                       className="mt-3 py-2 px-3 border border-black text-[10px] font-semibold uppercase tracking-[0.18em] text-black hover:bg-black hover:text-white transition-colors cursor-pointer"
                     >
-                      ADD TO CART (M)
+                      {isAr ? "أضف إلى السلة (M)" : "ADD TO CART (M)"}
                     </button>
                   </div>
                 </div>
