@@ -79,8 +79,8 @@ export default function ProductDetailClient({
     <div className="min-h-screen bg-white text-[#0E1015] flex flex-col font-sans">
       <Header />
 
-      {/* Main Container: Normal, balanced top padding (40px) */}
-      <main className="flex-1" style={{ paddingTop: "40px", paddingBottom: "100px" }}>
+      {/* Main Container: Normal, balanced top padding */}
+      <main className="flex-1" style={{ paddingTop: "24px", paddingBottom: "80px" }}>
         
         {/* Canvas container: Balanced width (1480px) to prevent empty right-side void on widescreen */}
         <div className="max-w-[1480px] w-full mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
@@ -88,7 +88,7 @@ export default function ProductDetailClient({
           {/* Breadcrumb Navigation: Sits naturally below header with normal margin */}
           <nav
             aria-label="Breadcrumb"
-            style={{ marginBottom: "28px" }}
+            style={{ marginBottom: "18px" }}
             className="text-[11px] uppercase tracking-[0.18em] text-[#8C93A3] flex flex-wrap items-center gap-2"
           >
             <Link href="/" className="hover:text-[#0E1015] transition-colors">

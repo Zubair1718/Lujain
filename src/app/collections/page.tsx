@@ -38,8 +38,8 @@ function CollectionsContent() {
       : PRODUCTS.filter((p) => p.category === activeCategory);
 
   return (
-    <section className="section-wrap" style={{ paddingTop: "40px" }}>
-      <div className="section-header" style={{ textAlign: "center", marginBottom: "40px" }}>
+    <section className="section-wrap" style={{ paddingTop: "0px" }}>
+      <div className="section-header" style={{ textAlign: "center", marginBottom: "28px" }}>
         <span className="section-subtitle">Ready to Wear &amp; Made to Measure</span>
         <h1 className="section-title" style={{ fontSize: "38px", marginTop: "8px" }}>
           The Couture Collections
@@ -135,7 +135,7 @@ export default function CollectionsPage() {
   return (
     <>
       <Header />
-      <main style={{ minHeight: "80vh", paddingTop: "110px", paddingBottom: "80px", backgroundColor: "#FAFAFC" }}>
+      <main style={{ minHeight: "80vh", paddingTop: "36px", paddingBottom: "80px", backgroundColor: "#FAFAFC" }}>
         <Suspense fallback={<div style={{ textAlign: "center", padding: "80px", color: "#6E7687" }}>Loading collection...</div>}>
           <CollectionsContent />
         </Suspense>

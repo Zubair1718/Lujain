@@ -27,11 +27,11 @@ export default function CheckoutPage() {
   return (
     <>
       <Header />
-      <main style={{ minHeight: "80vh", backgroundColor: "#FAFAFC", padding: "120px 20px 80px" }}>
+      <main style={{ minHeight: "80vh", backgroundColor: "#FAFAFC", padding: "36px 20px 80px" }}>
         <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
           <Link
             href="/cart"
-            style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.1em", color: "#6E7687", textDecoration: "none", display: "inline-block", marginBottom: "24px" }}
+            style={{ fontSize: "12px", textTransform: "uppercase", letterSpacing: "0.1em", color: "#6E7687", textDecoration: "none", display: "inline-block", marginBottom: "18px" }}
           >
             ← Back to shopping bag
           </Link>

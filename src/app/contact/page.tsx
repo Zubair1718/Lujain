@@ -15,9 +15,9 @@ export default function ContactPage() {
   return (
     <>
       <Header />
-      <main style={{ minHeight: "80vh", backgroundColor: "#FAFAFC", padding: "120px 20px 80px" }}>
+      <main style={{ minHeight: "80vh", backgroundColor: "#FAFAFC", padding: "36px 20px 80px" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: "40px" }}>
+          <div style={{ textAlign: "center", marginBottom: "28px" }}>
             <span className="section-subtitle">Dubai Design District (d3)</span>
             <h1 className="section-title" style={{ fontSize: "38px", marginTop: "8px" }}>
               Contact &amp; Private Salon
