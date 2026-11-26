@@ -10,7 +10,21 @@ import { formatPrice } from "@/data/catalog";
 export default function CheckoutPage() {
   const { cartItems, currency, clearCart, lang } = useStore();
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [confirmedOrderNumber, setConfirmedOrderNumber] = useState("");
   const isAr = lang === "ar";
+
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phone: "",
+    deliveryAddress: "",
+    city: "Dubai",
+    specialInstructions: "",
+    paymentMethod: "card",
+  });
 
   const subtotalAed = cartItems.reduce(
     (acc, item) => acc + item.priceAed * item.quantity,
@@ -19,10 +33,52 @@ export default function CheckoutPage() {
   const deliveryAed = subtotalAed >= 250 ? 0 : 35;
   const totalAed = subtotalAed + deliveryAed;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitted(true);
-    clearCart();
+    if (cartItems.length === 0) {
+      setErrorMessage(isAr ? "حقيبة التسوق فارغة." : "Your shopping bag is empty.");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setErrorMessage("");
+
+    try {
+      const response = await fetch("/api/orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          customer: formData,
+          cartItems,
+          currency,
+          subtotalAed,
+          deliveryAed,
+          totalAed,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Failed to place order.");
+      }
+
+      setConfirmedOrderNumber(result.orderNumber);
+      setIsSubmitted(true);
+      clearCart();
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Something went wrong.";
+      setErrorMessage(msg);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -42,6 +98,11 @@ export default function CheckoutPage() {
               <div style={{ width: "60px", height: "60px", borderRadius: "50%", backgroundColor: "rgba(197, 160, 89, 0.15)", color: "#C5A059", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 20px", fontSize: "28px" }}>
                 ✓
               </div>
+              {confirmedOrderNumber && (
+                <div style={{ display: "inline-block", backgroundColor: "rgba(197, 160, 89, 0.12)", color: "#9E7A36", padding: "6px 16px", borderRadius: "20px", fontSize: "12px", fontWeight: 600, letterSpacing: "0.08em", marginBottom: "16px" }}>
+                  {isAr ? `رقم الطلب: ${confirmedOrderNumber}` : `Order Reference: ${confirmedOrderNumber}`}
+                </div>
+              )}
               <h1 style={{ fontSize: "28px", fontFamily: "'Cormorant Garamond', Georgia, serif", color: "#0E1015", margin: "0 0 12px" }}>
                 {isAr ? "تم استلام طلبكِ بكل سرور" : "Order Received with Pleasure"}
               </h1>
@@ -71,6 +132,12 @@ export default function CheckoutPage() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "32px", alignItems: "start" }}>
               {/* Checkout Form */}
               <form onSubmit={handleSubmit} style={{ backgroundColor: "#ffffff", border: "1px solid #DDE2EC", borderRadius: "12px", padding: "28px" }}>
+                {errorMessage && (
+                  <div style={{ padding: "12px 14px", backgroundColor: "#FEE2E2", border: "1px solid #FCA5A5", borderRadius: "6px", color: "#B91C1C", fontSize: "13px", marginBottom: "16px" }}>
+                    {errorMessage}
+                  </div>
+                )}
+
                 <div style={{ paddingBottom: "16px", borderBottom: "1px solid #DDE2EC", marginBottom: "20px" }}>
                   <h2 style={{ fontSize: "18px", fontWeight: 500, color: "#0E1015", margin: "0 0 4px" }}>
                     {isAr ? "بيانات الشحن والتوصيل" : "Shipping & Delivery Details"}
@@ -87,6 +154,9 @@ export default function CheckoutPage() {
                     </label>
                     <input
                       required
+                      name="firstName"
+                      value={formData.firstName}
+                      onChange={handleChange}
                       type="text"
                       placeholder={isAr ? "الشيخة" : "Sheikha"}
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
@@ -98,6 +168,9 @@ export default function CheckoutPage() {
                     </label>
                     <input
                       required
+                      name="lastName"
+                      value={formData.lastName}
+                      onChange={handleChange}
                       type="text"
                       placeholder={isAr ? "آل مكتوم" : "Al Maktoum"}
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
@@ -112,6 +185,9 @@ export default function CheckoutPage() {
                     </label>
                     <input
                       required
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
                       type="email"
                       placeholder="client@example.com"
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
@@ -123,6 +199,9 @@ export default function CheckoutPage() {
                     </label>
                     <input
                       required
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleChange}
                       type="tel"
                       placeholder="+971 50 000 0000"
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
@@ -136,6 +215,9 @@ export default function CheckoutPage() {
                   </label>
                   <input
                     required
+                    name="deliveryAddress"
+                    value={formData.deliveryAddress}
+                    onChange={handleChange}
                     type="text"
                     placeholder={isAr ? "جميرا 1، فيلا 42" : "Jumeirah 1, Villa 42"}
                     style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
@@ -149,6 +231,9 @@ export default function CheckoutPage() {
                     </label>
                     <select
                       required
+                      name="city"
+                      value={formData.city}
+                      onChange={handleChange}
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
                     >
                       <option value="Dubai">{isAr ? "دبي" : "Dubai"}</option>
@@ -167,6 +252,9 @@ export default function CheckoutPage() {
                       {isAr ? "ملاحظات المقاس / التفصيل الخاص" : "Sizing Notes / Custom Fitting"}
                     </label>
                     <input
+                      name="specialInstructions"
+                      value={formData.specialInstructions}
+                      onChange={handleChange}
                       type="text"
                       placeholder={isAr ? "الطول 168 سم، طول العباية المعتاد" : "Height 168cm, standard abaya length"}
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
@@ -181,15 +269,33 @@ export default function CheckoutPage() {
                   </label>
                   <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                     <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px", border: "1px solid #DDE2EC", borderRadius: "6px", cursor: "pointer", fontSize: "13px" }}>
-                      <input type="radio" name="payment" defaultChecked />
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="card"
+                        checked={formData.paymentMethod === "card"}
+                        onChange={handleChange}
+                      />
                       <span>{isAr ? "بطاقة ائتمان / مدى (فيزا، ماستركارد، أبل باي)" : "Credit / Debit Card (Visa, Mastercard, Apple Pay)"}</span>
                     </label>
                     <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px", border: "1px solid #DDE2EC", borderRadius: "6px", cursor: "pointer", fontSize: "13px" }}>
-                      <input type="radio" name="payment" />
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="tabby"
+                        checked={formData.paymentMethod === "tabby"}
+                        onChange={handleChange}
+                      />
                       <span>{isAr ? "تابي (قسّمي دفعاتكِ على 4 دفعات بدون فوائد)" : "Tabby (Split in 4 Interest-Free Payments)"}</span>
                     </label>
                     <label style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px", border: "1px solid #DDE2EC", borderRadius: "6px", cursor: "pointer", fontSize: "13px" }}>
-                      <input type="radio" name="payment" />
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="cod"
+                        checked={formData.paymentMethod === "cod"}
+                        onChange={handleChange}
+                      />
                       <span>{isAr ? "الدفع عند الاستلام / القياس المنزلي داخل الإمارات" : "Cash / Card upon UAE Doorstep Fitting"}</span>
                     </label>
                   </div>
@@ -197,10 +303,13 @@ export default function CheckoutPage() {
 
                 <button
                   type="submit"
+                  disabled={isSubmitting || cartItems.length === 0}
                   className="btn-solid-dark"
-                  style={{ width: "100%", padding: "16px", fontSize: "12px", letterSpacing: "0.15em", cursor: "pointer" }}
+                  style={{ width: "100%", padding: "16px", fontSize: "12px", letterSpacing: "0.15em", cursor: isSubmitting ? "not-allowed" : "pointer", opacity: isSubmitting ? 0.7 : 1 }}
                 >
-                  {isAr ? "تأكيد الطلب الفاخر ←" : "Place Couture Order"}
+                  {isSubmitting
+                    ? (isAr ? "جاري تسجيل طلبكِ الفاخر..." : "Processing Couture Order...")
+                    : (isAr ? "تأكيد الطلب الفاخر ←" : "Place Couture Order")}
                 </button>
               </form>
 
