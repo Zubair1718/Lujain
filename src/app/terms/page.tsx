@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, Scale } from "lucide-react";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Terms and Conditions | LUJAIN DUBAI | لجين دبي",
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 
 export default function TermsAndConditions() {
   return (
+    <>
     <div className="min-h-screen bg-[#FAF8F5] text-[#1A1A1A] py-16 px-4 sm:px-6 lg:px-8 selection:bg-[#C5A059] selection:text-white">
       <div className="max-w-4xl mx-auto space-y-12">
         {/* Navigation Bar Back */}
@@ -117,5 +119,7 @@ export default function TermsAndConditions() {
         </div>
       </div>
     </div>
+    <Footer />
+    </>
   );
 }
