@@ -7,11 +7,50 @@ import { useStore } from "@/components/StoreContext";
 
 export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const { lang } = useStore();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    inquiryType: "Bespoke Made-to-Measure Jalabiya",
+    message: "",
+  });
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setIsSubmitting(true);
+    setErrorMessage("");
+
+    try {
+      const response = await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || "Failed to submit inquiry");
+      }
+
+      setSubmitted(true);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Something went wrong. Please try again.";
+      setErrorMessage(msg);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const isAr = lang === "ar";
@@ -59,12 +98,21 @@ export default function ContactPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+                  {errorMessage && (
+                    <div style={{ padding: "12px 14px", backgroundColor: "#FEE2E2", border: "1px solid #FCA5A5", borderRadius: "6px", color: "#B91C1C", fontSize: "13px" }}>
+                      {errorMessage}
+                    </div>
+                  )}
+
                   <div>
                     <label style={{ display: "block", fontSize: "11px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", color: "#0E1015", marginBottom: "6px" }}>
                       {isAr ? "الاسم الكامل *" : "Full Name *"}
                     </label>
                     <input
                       required
+                      name="fullName"
+                      value={formData.fullName}
+                      onChange={handleChange}
                       type="text"
                       placeholder={isAr ? "الشيخة النهيان" : "Sheikha Al Nahyan"}
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
@@ -78,6 +126,9 @@ export default function ContactPage() {
                       </label>
                       <input
                         required
+                        name="email"
+                        value={formData.email}
+                        onChange={handleChange}
                         type="email"
                         placeholder="client@luxury.ae"
                         style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
@@ -89,6 +140,9 @@ export default function ContactPage() {
                       </label>
                       <input
                         required
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleChange}
                         type="tel"
                         placeholder="+971 50 123 4567"
                         style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
@@ -100,12 +154,17 @@ export default function ContactPage() {
                     <label style={{ display: "block", fontSize: "11px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", color: "#0E1015", marginBottom: "6px" }}>
                       {isAr ? "نوع الخدمة المطلوبة" : "Service of Interest"}
                     </label>
-                    <select style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}>
-                      <option>{isAr ? "طلب تفصيل جلابية حسب المقاس" : "Bespoke Made-to-Measure Jalabiya"}</option>
-                      <option>{isAr ? "استشارة قفطان مغربي للعرائس" : "Moroccan Kaftan Bridal Consultation"}</option>
-                      <option>{isAr ? "حجز موعد خاص بصالون d3" : "Private d3 Salon Appointment"}</option>
-                      <option>{isAr ? "خدمة القياس والتعديل المنزلي بالإمارات" : "Doorstep UAE Fitting & Alterations"}</option>
-                      <option>{isAr ? "هدايا كبار الشخصيات والشركات" : "Corporate & VIP Gifting"}</option>
+                    <select
+                      name="inquiryType"
+                      value={formData.inquiryType}
+                      onChange={handleChange}
+                      style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
+                    >
+                      <option value="Bespoke Made-to-Measure Jalabiya">{isAr ? "طلب تفصيل جلابية حسب المقاس" : "Bespoke Made-to-Measure Jalabiya"}</option>
+                      <option value="Moroccan Kaftan Bridal Consultation">{isAr ? "استشارة قفطان مغربي للعرائس" : "Moroccan Kaftan Bridal Consultation"}</option>
+                      <option value="Private d3 Salon Appointment">{isAr ? "حجز موعد خاص بصالون d3" : "Private d3 Salon Appointment"}</option>
+                      <option value="Doorstep UAE Fitting & Alterations">{isAr ? "خدمة القياس والتعديل المنزلي بالإمارات" : "Doorstep UAE Fitting & Alterations"}</option>
+                      <option value="Corporate & VIP Gifting">{isAr ? "هدايا كبار الشخصيات والشركات" : "Corporate & VIP Gifting"}</option>
                     </select>
                   </div>
 
@@ -114,6 +173,10 @@ export default function ContactPage() {
                       {isAr ? "تفاصيل طلبكِ / الموعد المفضل" : "Your Notes / Preferred Date"}
                     </label>
                     <textarea
+                      required
+                      name="message"
+                      value={formData.message}
+                      onChange={handleChange}
                       rows={4}
                       placeholder={isAr ? "يرجى ذكر التواريخ المفضلة، المناسبة، أو تفضيلات الأقمشة والقصات..." : "Please let us know your preferred dates, occasion, or any specific silhouettes..."}
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
@@ -122,10 +185,13 @@ export default function ContactPage() {
 
                   <button
                     type="submit"
+                    disabled={isSubmitting}
                     className="btn-solid-dark"
-                    style={{ width: "100%", padding: "14px", fontSize: "12px", letterSpacing: "0.15em", cursor: "pointer", marginTop: "8px" }}
+                    style={{ width: "100%", padding: "14px", fontSize: "12px", letterSpacing: "0.15em", cursor: isSubmitting ? "not-allowed" : "pointer", marginTop: "8px", opacity: isSubmitting ? 0.7 : 1 }}
                   >
-                    {isAr ? "إرسال الاستفسار للدار ←" : "Send Atelier Inquiry"}
+                    {isSubmitting
+                      ? (isAr ? "جاري الإرسال للدار..." : "Submitting to Atelier...")
+                      : (isAr ? "إرسال الاستفسار للدار ←" : "Send Atelier Inquiry")}
                   </button>
                 </form>
               )}
