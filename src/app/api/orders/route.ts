@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
-import { sendOrderAlertToAdmin } from "@/lib/email";
+import { sendOrderAlertToAdmin, sendOrderConfirmationToCustomer } from "@/lib/email";
 
 export async function POST(request: Request) {
   try {
@@ -109,6 +109,21 @@ export async function POST(request: Request) {
     } catch (emailErr) {
       console.error("[Order Email Alert Error]:", emailErr);
       // Never fail the customer's checkout if the notification email has a temporary issue
+    }
+
+    // 7. Send luxury order confirmation receipt to Customer
+    try {
+      await sendOrderConfirmationToCustomer({
+        orderNumber,
+        customer,
+        cartItems,
+        currency: currency || "AED",
+        totalAed: totalAed || 0,
+        subtotalAed: subtotalAed || 0,
+        deliveryAed: deliveryAed || 0,
+      });
+    } catch (custEmailErr) {
+      console.error("[Customer Confirmation Email Error]:", custEmailErr);
     }
 
     return NextResponse.json(

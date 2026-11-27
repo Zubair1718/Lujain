@@ -213,3 +213,118 @@ export async function sendInquiryAlertToAdmin(data: {
     console.error("[Resend Error] Failed to send inquiry email alert:", error);
   }
 }
+
+export async function sendOrderConfirmationToCustomer(data: OrderEmailData) {
+  if (!resend) {
+    console.warn(
+      "[Resend Alert] Skipping customer confirmation email because RESEND_API_KEY is not set."
+    );
+    return;
+  }
+
+  const itemsHtml = data.cartItems
+    .map(
+      (item) => `
+      <tr style="border-bottom: 1px solid #ECEFF4;">
+        <td style="padding: 12px 0; font-size: 14px; color: #1E2229;">
+          <strong style="color: #0E1015;">${item.title}</strong><br />
+          <span style="font-size: 12px; color: #7A8293;">Size: ${item.size || "Standard"} · Qty: ${item.quantity}</span>
+        </td>
+        <td style="padding: 12px 0; font-size: 14px; text-align: right; color: #0E1015; font-weight: 600;">
+          ${(item.priceAed * item.quantity).toLocaleString()} ${data.currency}
+        </td>
+      </tr>
+    `
+    )
+    .join("");
+
+  const emailHtml = `
+    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #E2E6EE; border-radius: 12px; overflow: hidden;">
+      <div style="background-color: #0E1015; padding: 36px 24px; text-align: center;">
+        <h1 style="color: #C5A059; margin: 0; font-size: 26px; letter-spacing: 0.18em; font-family: Georgia, serif;">LUJAIN ATELIER</h1>
+        <p style="color: #DDE2EC; margin: 8px 0 0; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;">Dubai Design District (d3)</p>
+      </div>
+
+      <div style="padding: 32px 24px;">
+        <div style="text-align: center; margin-bottom: 28px;">
+          <span style="display: inline-block; background-color: rgba(197, 160, 89, 0.12); color: #9E7A36; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; margin-bottom: 12px;">
+            Order Confirmed: ${data.orderNumber}
+          </span>
+          <h2 style="font-family: Georgia, serif; font-size: 24px; color: #0E1015; margin: 0 0 8px;">Order Received with Pleasure</h2>
+          <p style="font-size: 14px; color: #6E7687; line-height: 1.6; margin: 0 auto; max-width: 480px;">
+            Dear ${data.customer.firstName}, thank you for choosing Lujain. We have received your couture order and our artisans are preparing your garments.
+          </p>
+        </div>
+
+        <h3 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #0E1015; margin: 0 0 8px; border-bottom: 1px solid #ECEFF4; padding-bottom: 6px;">
+          Your Order Summary
+        </h3>
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
+          ${itemsHtml}
+        </table>
+
+        <div style="background-color: #FAFAFC; border: 1px solid #ECEFF4; border-radius: 8px; padding: 16px; margin-bottom: 24px;">
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: #6E7687; margin-bottom: 6px;">
+            <span>Subtotal:</span>
+            <span style="color: #0E1015; font-weight: 500;">${data.subtotalAed.toLocaleString()} ${data.currency}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 13px; color: #6E7687; margin-bottom: 8px;">
+            <span>Delivery:</span>
+            <span style="color: #0E1015; font-weight: 500;">${data.deliveryAed === 0 ? "Complimentary" : `${data.deliveryAed} ${data.currency}`}</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; color: #0E1015; padding-top: 8px; border-top: 1px solid #E2E6EE;">
+            <span>Total:</span>
+            <span style="color: #C5A059;">${data.totalAed.toLocaleString()} ${data.currency}</span>
+          </div>
+        </div>
+
+        <h3 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: #0E1015; margin: 0 0 8px; border-bottom: 1px solid #ECEFF4; padding-bottom: 6px;">
+          Delivery & Payment
+        </h3>
+        <table style="width: 100%; font-size: 13px; color: #6E7687; margin-bottom: 28px;">
+          <tr>
+            <td style="padding: 4px 0; width: 120px;"><strong>Destination:</strong></td>
+            <td style="padding: 4px 0; color: #0E1015;">${data.customer.deliveryAddress}, ${data.customer.city}</td>
+          </tr>
+          <tr>
+            <td style="padding: 4px 0;"><strong>Payment:</strong></td>
+            <td style="padding: 4px 0; color: #0E1015;">${data.customer.paymentMethod?.toUpperCase() || "COD"}</td>
+          </tr>
+          ${
+            data.customer.specialInstructions
+              ? `<tr>
+                  <td style="padding: 4px 0;"><strong>Sizing Notes:</strong></td>
+                  <td style="padding: 4px 0; color: #0E1015;">${data.customer.specialInstructions}</td>
+                </tr>`
+              : ""
+          }
+        </table>
+
+        <div style="padding: 16px; background-color: #F8F9FC; border: 1px solid #E2E6EE; border-radius: 8px; font-size: 13px; color: #6E7687; text-align: center; line-height: 1.6;">
+          <p style="margin: 0 0 6px; font-weight: 600; color: #0E1015;">What Happens Next?</p>
+          <p style="margin: 0 0 8px;">Our atelier concierge will contact you via WhatsApp or phone to confirm sizing details and coordinate delivery.</p>
+          <p style="margin: 0; font-size: 12px;">Hotline: <strong style="color: #0E1015;">+971 4 290 0000</strong> · Dubai Design District (d3), Building 7</p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  try {
+    const result = await resend.emails.send({
+      from: "Lujain Atelier <onboarding@resend.dev>",
+      to: [data.customer.email],
+      subject: `Order Confirmation: ${data.orderNumber} | LOJAIN ATELIER`,
+      html: emailHtml,
+    });
+
+    if (result.error) {
+      console.warn(
+        `[Resend Customer Confirmation] Notice: ${result.error.message}`
+      );
+    } else {
+      console.log(`[Resend] Order confirmation successfully sent to client: ${data.customer.email}`);
+    }
+  } catch (error) {
+    console.error("[Resend Error] Failed to send customer confirmation email:", error);
+  }
+}
