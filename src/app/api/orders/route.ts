@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
+import { sendOrderAlertToAdmin } from "@/lib/email";
 
 export async function POST(request: Request) {
   try {
@@ -92,6 +93,22 @@ export async function POST(request: Request) {
     if (itemsError) {
       console.error("[Orders API Error - Order Items table]:", itemsError);
       // Main order was already saved; log warning but don't fail customer experience
+    }
+
+    // 6. Send instant email notification to Atelier owner
+    try {
+      await sendOrderAlertToAdmin({
+        orderNumber,
+        customer,
+        cartItems,
+        currency: currency || "AED",
+        totalAed: totalAed || 0,
+        subtotalAed: subtotalAed || 0,
+        deliveryAed: deliveryAed || 0,
+      });
+    } catch (emailErr) {
+      console.error("[Order Email Alert Error]:", emailErr);
+      // Never fail the customer's checkout if the notification email has a temporary issue
     }
 
     return NextResponse.json(

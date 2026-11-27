@@ -177,6 +177,7 @@ export default function ContactPage() {
                       name="message"
                       value={formData.message}
                       onChange={handleChange}
+                      maxLength={1000}
                       rows={4}
                       placeholder={isAr ? "يرجى ذكر التواريخ المفضلة، المناسبة، أو تفضيلات الأقمشة والقصات..." : "Please let us know your preferred dates, occasion, or any specific silhouettes..."}
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
