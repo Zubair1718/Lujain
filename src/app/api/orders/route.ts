@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
 import { sendOrderAlertToAdmin } from "@/lib/email";
-import { sendWhatsAppOrderAlert } from "@/lib/whatsapp";
 
 export async function POST(request: Request) {
   try {
@@ -110,19 +109,6 @@ export async function POST(request: Request) {
     } catch (emailErr) {
       console.error("[Order Email Alert Error]:", emailErr);
       // Never fail the customer's checkout if the notification email has a temporary issue
-    }
-
-    // 7. Send automated WhatsApp alert to Atelier owner phone (if configured)
-    try {
-      await sendWhatsAppOrderAlert({
-        orderNumber,
-        customer,
-        cartItems,
-        totalAed: totalAed || 0,
-        currency: currency || "AED",
-      });
-    } catch (waErr) {
-      console.error("[Order WhatsApp Alert Error]:", waErr);
     }
 
     return NextResponse.json(
