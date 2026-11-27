@@ -55,6 +55,12 @@ export async function sendOrderAlertToAdmin(data: OrderEmailData) {
     )
     .join("");
 
+  const cleanPhone = data.customer.phone.replace(/[^0-9]/g, "");
+  const waGreeting = encodeURIComponent(
+    `Dear ${data.customer.firstName}, thank you for choosing Lujain Atelier.\nWe have received your order #${data.orderNumber}.\nOur atelier concierge is confirming your delivery details. When is a convenient time for you?`
+  );
+  const waLink = `https://wa.me/${cleanPhone}?text=${waGreeting}`;
+
   const emailHtml = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #E2E6EE; border-radius: 12px; overflow: hidden;">
       <div style="background-color: #0E1015; padding: 28px 24px; text-align: center;">
@@ -118,6 +124,13 @@ export async function sendOrderAlertToAdmin(data: OrderEmailData) {
           <p style="margin: 0; font-size: 20px; font-weight: 700; color: #0E1015;">
             ${data.totalAed.toLocaleString()} ${data.currency}
           </p>
+        </div>
+
+        <div style="margin-top: 24px; text-align: center;">
+          <a href="${waLink}" target="_blank" style="display: inline-block; background-color: #128C7E; color: #ffffff; text-decoration: none; padding: 14px 28px; border-radius: 8px; font-size: 13px; font-weight: 600; letter-spacing: 0.05em;">
+            💬 Open WhatsApp Chat with Client
+          </a>
+          <p style="margin: 8px 0 0; font-size: 11px; color: #7A8293;">Tap to message client directly with pre-filled greeting</p>
         </div>
       </div>
     </div>
