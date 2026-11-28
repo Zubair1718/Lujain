@@ -1,11 +1,9 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { PRODUCTS } from "@/data/catalog";
+import { fetchProductBySlugFromSupabase } from "@/lib/products";
 import ProductDetailClient from "@/components/ProductDetailClient";
 
-export function generateStaticParams() {
-  return PRODUCTS.map((p) => ({ slug: p.slug }));
-}
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({
   params,
@@ -13,7 +11,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = PRODUCTS.find((p) => p.slug === slug);
+  const product = await fetchProductBySlugFromSupabase(slug);
   if (!product) {
     return { title: "Piece Not Found | LUJAIN DUBAI" };
   }
@@ -29,7 +27,7 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = PRODUCTS.find((p) => p.slug === slug);
+  const product = await fetchProductBySlugFromSupabase(slug);
   if (!product) {
     notFound();
   }

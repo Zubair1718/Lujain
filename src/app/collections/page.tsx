@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { PRODUCTS, GarmentCategory } from "@/data/catalog";
+import { GarmentCategory } from "@/data/catalog";
 import { useStore } from "@/components/StoreContext";
 
 const CATEGORIES: ("All" | GarmentCategory)[] = [
@@ -32,7 +32,7 @@ function CollectionsContent() {
   const searchParams = useSearchParams();
   const catParam = searchParams.get("cat");
   const [activeCategory, setActiveCategory] = useState<"All" | GarmentCategory>("All");
-  const { addToCart, lang } = useStore();
+  const { addToCart, lang, products } = useStore();
 
   useEffect(() => {
     if (catParam && CATEGORIES.includes(catParam as any)) {
@@ -44,8 +44,8 @@ function CollectionsContent() {
 
   const filteredProducts =
     activeCategory === "All"
-      ? PRODUCTS
-      : PRODUCTS.filter((p) => p.category === activeCategory);
+      ? products
+      : products.filter((p) => p.category === activeCategory);
 
   return (
     <section className="section-wrap" style={{ paddingTop: "0px" }}>

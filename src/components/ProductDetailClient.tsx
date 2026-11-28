@@ -15,7 +15,6 @@ import {
 } from "lucide-react";
 import {
   Product,
-  PRODUCTS,
   formatPrice,
   buildWhatsAppUrl,
 } from "@/data/catalog";
@@ -28,7 +27,7 @@ export default function ProductDetailClient({
 }: {
   product: Product;
 }) {
-  const { currency, addToCart, wishlistSlugs, toggleWishlist, lang } = useStore();
+  const { currency, addToCart, wishlistSlugs, toggleWishlist, lang, products } = useStore();
   const isWishlisted = (wishlistSlugs || []).includes(product.slug);
   const isAr = lang === "ar";
   const [activeImageIdx, setActiveImageIdx] = useState(0);
@@ -71,7 +70,7 @@ export default function ProductDetailClient({
     }\n• Price: ${formatPrice(product.priceAed * quantity, currency)}\n\nPlease share payment & delivery confirmation.`
   );
 
-  const relatedProducts = PRODUCTS.filter((p) => p.slug !== product.slug).slice(
+  const relatedProducts = products.filter((p) => p.slug !== product.slug).slice(
     0,
     4
   );

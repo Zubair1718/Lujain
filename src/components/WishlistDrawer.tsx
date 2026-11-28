@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { X, Trash2 } from "lucide-react";
-import { PRODUCTS, formatPrice } from "@/data/catalog";
+import { formatPrice } from "@/data/catalog";
 import { useStore } from "./StoreContext";
 
 export default function WishlistDrawer() {
@@ -15,13 +15,14 @@ export default function WishlistDrawer() {
     setIsWishlistOpen,
     addToCart,
     lang,
+    products,
   } = useStore();
 
   const isAr = lang === "ar";
 
   if (!isWishlistOpen) return null;
 
-  const savedProducts = PRODUCTS.filter((p) => wishlistSlugs.includes(p.slug));
+  const savedProducts = products.filter((p) => wishlistSlugs.includes(p.slug));
 
   return (
     <div className="fixed inset-0 flex justify-end" style={{ zIndex: 99999 }} dir={isAr ? "rtl" : "ltr"}>

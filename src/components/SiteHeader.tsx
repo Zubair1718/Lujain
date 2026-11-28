@@ -15,7 +15,6 @@ import {
 } from "lucide-react";
 import {
   ANNOUNCEMENTS,
-  PRODUCTS,
   formatPrice,
   buildWhatsAppUrl,
 } from "@/data/catalog";
@@ -71,6 +70,7 @@ export default function SiteHeader({
     setIsWishlistOpen,
     isSearchOpen,
     setIsSearchOpen,
+    products,
   } = useStore();
 
   const [announcementIndex, setAnnouncementIndex] = useState(0);
@@ -93,7 +93,7 @@ export default function SiteHeader({
   }, []);
 
   const searchResults = searchQuery.trim()
-    ? PRODUCTS.filter(
+    ? products.filter(
         (p) =>
           p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
           p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||

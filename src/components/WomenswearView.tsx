@@ -4,10 +4,10 @@ import { useState, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import { ChevronDown, SlidersHorizontal, X } from "lucide-react";
 import {
-  PRODUCTS,
   COLLECTION_HERO_META,
   Product,
 } from "@/data/catalog";
+import { useStore } from "./StoreContext";
 import SiteHeader from "./SiteHeader";
 import CollectionHero from "./CollectionHero";
 import ProductCard from "./ProductCard";
@@ -37,6 +37,7 @@ export default function WomenswearView() {
 }
 
 function WomenswearContent({ collectionParam }: { collectionParam: string }) {
+  const { products } = useStore();
   const [noteExpanded, setNoteExpanded] = useState(false);
   const [sortBy, setSortBy] = useState<SortKey>("created-descending");
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
@@ -72,17 +73,17 @@ function WomenswearContent({ collectionParam }: { collectionParam: string }) {
   };
 
   const allCategories = useMemo(
-    () => Array.from(new Set(PRODUCTS.map((p) => p.category))),
-    []
+    () => Array.from(new Set(products.map((p) => p.category))),
+    [products]
   );
   const allColors = useMemo(
-    () => Array.from(new Set(PRODUCTS.map((p) => p.color))),
-    []
+    () => Array.from(new Set(products.map((p) => p.color))),
+    [products]
   );
   const allSizes = ["S", "M", "L", "XL", "BESPOKE"];
 
   const filteredProducts = useMemo(() => {
-    let items: Product[] = [...PRODUCTS];
+    let items: Product[] = [...products];
 
     // Top-level collection filter from nav
     if (collectionParam && collectionParam !== "ALL") {

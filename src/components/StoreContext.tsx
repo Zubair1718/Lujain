@@ -8,7 +8,7 @@ import React, {
   useSyncExternalStore,
   useCallback,
 } from "react";
-import { CurrencyCode, Product } from "@/data/catalog";
+import { CurrencyCode, Product, PRODUCTS as STATIC_PRODUCTS } from "@/data/catalog";
 
 export type Language = "en" | "ar";
 
@@ -113,6 +113,8 @@ interface StoreContextValue {
   setIsSearchOpen: (open: boolean) => void;
   lang: Language;
   setLang: (lang: Language) => void;
+  products: Product[];
+  refreshProducts: () => Promise<void>;
 }
 
 const StoreContext = createContext<StoreContextValue | null>(null);
@@ -127,6 +129,24 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [products, setProducts] = useState<Product[]>(STATIC_PRODUCTS);
+
+  const refreshProducts = useCallback(async () => {
+    try {
+      const res = await fetch("/api/products", { cache: "no-store" });
+      if (!res.ok) return;
+      const json = await res.json();
+      if (Array.isArray(json.products) && json.products.length > 0) {
+        setProducts(json.products);
+      }
+    } catch {
+      // keep static fallback on transient network error
+    }
+  }, []);
+
+  useEffect(() => {
+    refreshProducts();
+  }, [refreshProducts]);
 
   const setCurrency = useCallback((c: CurrencyCode) => {
     const curr = getSnapshot();
@@ -264,6 +284,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         setIsSearchOpen,
         lang,
         setLang,
+        products,
+        refreshProducts,
       }}
     >
       {children}
