@@ -70,7 +70,7 @@ export async function GET() {
 export async function PATCH(request: Request) {
   // Helper to send email notifications via Resend
   async function sendStatusEmail(order: any) {
-    const { email, status, order_number, first_name } = order;
+
     const adminEmail = process.env.ATELIER_NOTIFICATION_EMAIL || "admin@lujaindubai.com";
     const subject = `Order ${order_number} ${status.charAt(0).toUpperCase() + status.slice(1)}`;
     const body = `Hello ${first_name || ""},\n\nYour order #${order_number} status has been updated to **${status}**.\n\nThank you for choosing Lujain Dubai.\n\nBest regards,\nLujain Atelier`;
@@ -85,26 +85,6 @@ export async function PATCH(request: Request) {
         to: [email, adminEmail],
         subject,
         html: `<p>${body.replace(/\\n/g, "<br/>")}</p>`,
-      });
-      console.log('✅ Email sent successfully');
-    } catch (e) {
-      console.error('❌ Failed to send status email', e);
-    }
-    const { email, status, order_number, first_name } = order;
-    const adminEmail = process.env.ATELIER_NOTIFICATION_EMAIL || "admin@lujaindubai.com";
-    const subject = `Order ${order_number} ${status.charAt(0).toUpperCase() + status.slice(1)}`;
-    const body = `Hello ${first_name || ""},\n\nYour order #${order_number} status has been updated to **${status}**.\n\nThank you for choosing Lujain Dubai.\n\nBest regards,\nLujain Atelier`;
-    console.log('🛎️ Sending status email', { to: email, admin: adminEmail, subject });
-    if (!email) {
-      console.warn('⚠️ No customer email found, skipping email send');
-      return;
-    }
-    try {
-      await resend.emails.send({
-        from: `Lujain <${adminEmail}>`,
-        to: [email, adminEmail],
-        subject,
-        html: `<p>${body.replace(/\n/g, "<br/>")}</p>`,
       });
       console.log('✅ Email sent successfully');
     } catch (e) {
