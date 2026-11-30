@@ -92,7 +92,8 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-full bg-white text-black font-sans selection:bg-black selection:text-white"
       >
-        <StoreProvider>
+        <HtmlLang />
+          <StoreProvider>
           {children}
           <CartDrawer />
           <WishlistDrawer />

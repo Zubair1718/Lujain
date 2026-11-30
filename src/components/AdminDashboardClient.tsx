@@ -186,6 +186,10 @@ export default function AdminDashboardClient({
   };
 
   const handleOrderStatusChange = async (orderId: string, nextStatus: string) => {
+    // Ask for confirmation before updating status to avoid accidental clicks
+    const confirmed = window.confirm(`Change order status to "${nextStatus}"?`);
+    if (!confirmed) return;
+
     const res = await fetch("/api/admin/orders", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },

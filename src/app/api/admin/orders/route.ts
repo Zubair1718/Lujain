@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
+import { Resend } from "resend";
+const resend = new Resend(process.env.RESEND_API_KEY!);
+
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 
 const ALLOWED_STATUSES = [
@@ -61,6 +64,24 @@ export async function GET() {
 }
 
 export async function PATCH(request: Request) {
+  // Helper to send email notifications via Resend
+  async function sendStatusEmail(order: any) {
+    const { email, status, order_number } = order;
+    const adminEmail = process.env.ATELIER_NOTIFICATION_EMAIL || "admin@lujaindubai.com";
+    const subject = `Order ${order_number} ${status.charAt(0).toUpperCase() + status.slice(1)}`;
+    const body = `Hello ${order.first_name || ''},\n\nYour order #${order_number} status has been updated to **${status}**.\n\nThank you for choosing Lujain Dubai.\n\nBest regards,\nLujain Atelier`;
+    try {
+      await resend.emails.send({
+        from: `Lujain <${adminEmail}>`,
+        to: [email, adminEmail],
+        subject,
+        html: `<p>${body.replace(/\n/g, '<br/>')}</p>`,
+      });
+    } catch (e) {
+      console.error('Failed to send status email', e);
+    }
+  }
+
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -85,6 +106,11 @@ export async function PATCH(request: Request) {
       .single();
 
     if (error) {
+      return NextResponse.json({ error: error.message }, { status: 500 });
+    }
+    // send notification emails
+    await sendStatusEmail(data);
+
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
