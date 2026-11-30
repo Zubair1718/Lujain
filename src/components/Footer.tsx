@@ -17,7 +17,7 @@ export default function Footer() {
             src="/brand/lujain-horizontal-white.svg"
             alt="LOJAIN DUBAI"
             className="footer-svg-logo"
-            style={{ height: '30px', width: 'auto', display: 'inline-block', marginBottom: '12px' }}
+            style={{ height: '24px', width: 'auto', display: 'inline-block', marginBottom: '12px' }}
           />
           <span className="footer-brand-arabic">لُجَيْن — أزياء راقية ومحتشمة</span>
           <p className="footer-brand-p">
