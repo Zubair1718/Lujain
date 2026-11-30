@@ -1,22 +1,18 @@
-'use client';
-import React, { useEffect, useState } from 'react';
+import fs from 'fs';
+import path from 'path';
+import HomeClient from '@/components/HomeClient';
 
 export default function HomePage() {
-  const [html, setHtml] = useState('');
+  const htmlPath = path.join(process.cwd(), 'public', 'html-template', 'index.html');
+  const rawHtml = fs.readFileSync(htmlPath, 'utf-8');
+  const bodyMatch = rawHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+  const rawBody = bodyMatch ? bodyMatch[1] : rawHtml;
 
-  useEffect(() => {
-    // Load the static HTML template from the public folder at runtime on the client
-    fetch('/html-template/index.html')
-      .then((res) => res.text())
-      .then((raw) => {
-        const bodyMatch = raw.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
-        const bodyContent = bodyMatch ? bodyMatch[1] : raw;
-        setHtml(bodyContent.replace(/\r\n/g, '\n'));
-      })
-      .catch((e) => {
-        console.error('Failed to load template', e);
-      });
-  }, []);
+  // Strip the static main.js script tag (handled by HomeClient with StoreContext integration)
+  // and normalize CRLF -> LF to prevent SSR/client hydration mismatches.
+  const bodyHtml = rawBody
+    .replace(/<script\s+src="\/html-template\/js\/main\.js"[^>]*><\/script>/gi, '')
+    .replace(/\r\n/g, '\n');
 
-  return <div dangerouslySetInnerHTML={{ __html: html }} />;
+  return <HomeClient bodyHtml={bodyHtml} />;
 }

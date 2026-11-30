@@ -72,8 +72,12 @@ export async function PATCH(request: Request) {
   async function sendStatusEmail(order: any) {
 
     const adminEmail = process.env.ATELIER_NOTIFICATION_EMAIL || "admin@lujaindubai.com";
-    const subject = `Order ${order_number} ${status.charAt(0).toUpperCase() + status.slice(1)}`;
-    const body = `Hello ${first_name || ""},\n\nYour order #${order_number} status has been updated to **${status}**.\n\nThank you for choosing Lujain Dubai.\n\nBest regards,\nLujain Atelier`;
+    const orderNumber = order.order_number ?? order.id ?? "";
+    const status = order.status ?? "";
+    const email = order.email ?? "";
+    const firstName = order.first_name ?? "";
+    const subject = `Order ${orderNumber} ${status.charAt(0).toUpperCase() + status.slice(1)}`;
+    const body = `Hello ${firstName},\n\nYour order #${orderNumber} status has been updated to **${status}**.\n\nThank you for choosing Lujain Dubai.\n\nBest regards,\nLujain Atelier`;
     console.log('🛎️ Sending status email', { to: email, admin: adminEmail, subject });
     if (!email) {
       console.warn('⚠️ No customer email found, skipping email send');
@@ -84,7 +88,7 @@ export async function PATCH(request: Request) {
         from: `Lujain <${adminEmail}>`,
         to: [email, adminEmail],
         subject,
-        html: `<p>${body.replace(/\\n/g, "<br/>")}</p>`,
+        html: `<p>${body.replace(/\n/g, "<br>")}</p>`,
       });
       console.log('✅ Email sent successfully');
     } catch (e) {
