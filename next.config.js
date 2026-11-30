@@ -12,5 +12,5 @@ const nextConfig = {
   },
 };
 
-module.exports = {...nextConfig, srcDir: "src"};
+module.exports = { ...nextConfig, srcDir: "src" };
 
