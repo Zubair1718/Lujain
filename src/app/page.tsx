@@ -8,6 +8,6 @@ export default function HomePage() {
   const rawHtml = fs.readFileSync(filePath, 'utf-8');
   // Extract the body content so we don't duplicate <html>/<head> tags
   const bodyMatch = rawHtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
-  const bodyContent = bodyMatch ? bodyMatch[1] : rawHtml;
-  return <div dangerouslySetInnerHTML={{ __html: bodyContent }} />;
+  const normalized = bodyContent.replace(/\r\n/g, "\n");
+  return <div dangerouslySetInnerHTML={{ __html: normalized }} />;
 }
