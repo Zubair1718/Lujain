@@ -4,11 +4,13 @@
    ============================================================ */
 
 /* ─── RESET & ARCHITECTURAL PALETTE ─────────────────────── */
+@layer base {
 *, *::before, *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
+}
 }
 
 :root {
@@ -47,6 +49,7 @@
   --transition-slow: 0.8s var(--ease-luxury);
 }
 
+@layer base {
 html {
   scroll-behavior: smooth;
   font-size: 16px;
@@ -82,6 +85,7 @@ button {
   border: none;
   background: none;
   cursor: pointer;
+}
 }
 
 /* Header dropdown hover */
