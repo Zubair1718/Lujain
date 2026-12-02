@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Jost, Cormorant_Garamond, Almarai } from "next/font/google";
+import { Jost, Cormorant_Garamond, El_Messiri, Amiri, Tajawal } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/components/StoreContext";
 import CartDrawer from "@/components/CartDrawer";
@@ -21,10 +21,24 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
-const almarai = Almarai({
-  variable: "--font-almarai",
-  subsets: ["arabic"],
-  weight: ["300", "400", "700", "800"],
+const elMessiri = El_Messiri({
+  variable: "--font-el-messiri",
+  subsets: ["latin", "arabic"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const amiri = Amiri({
+  variable: "--font-amiri",
+  subsets: ["arabic", "latin"],
+  weight: ["400", "700"],
+  display: "swap",
+});
+
+const tajawal = Tajawal({
+  variable: "--font-tajawal",
+  subsets: ["arabic", "latin"],
+  weight: ["300", "400", "500", "700"],
   display: "swap",
 });
 
@@ -86,7 +100,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${jost.variable} ${cormorant.variable} ${almarai.variable} h-full antialiased`}
+      className={`${jost.variable} ${cormorant.variable} ${elMessiri.variable} ${amiri.variable} ${tajawal.variable} h-full antialiased`}
     >
       <body
         suppressHydrationWarning

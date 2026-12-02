@@ -4,10 +4,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { Heart } from "lucide-react";
 import { Product, formatPrice } from "@/data/catalog";
+import { getLocalizedProduct } from "@/data/translations";
 import { useStore } from "./StoreContext";
 
 export default function ProductCard({ product }: { product: Product }) {
-  const { currency, wishlistSlugs, toggleWishlist } = useStore();
+  const { currency, wishlistSlugs, toggleWishlist, lang } = useStore();
+  const loc = getLocalizedProduct(product, lang);
   const isWishlisted = wishlistSlugs.includes(product.slug);
   const hoverImage = product.images[1] ?? product.images[0];
 
@@ -74,8 +76,8 @@ export default function ProductCard({ product }: { product: Product }) {
         href={`/products/${product.slug}`}
         className="pt-3 text-center block group-hover:opacity-80 transition-opacity"
       >
-        <h3 className="text-[12px] sm:text-[13px] uppercase tracking-[0.16em] text-black leading-[1.45] font-normal">
-          {product.title}
+        <h3 className="font-serif text-[13px] sm:text-[14px] uppercase tracking-[0.14em] text-black leading-[1.45] font-normal">
+          {loc.title}
         </h3>
         <div className="mt-1.5 text-[13px] leading-snug">
           {product.compareAtAed ? (

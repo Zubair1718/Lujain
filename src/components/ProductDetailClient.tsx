@@ -18,6 +18,7 @@ import {
   formatPrice,
   buildWhatsAppUrl,
 } from "@/data/catalog";
+import { getLocalizedProduct } from "@/data/translations";
 import { useStore } from "@/components/StoreContext";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -30,6 +31,7 @@ export default function ProductDetailClient({
   const { currency, addToCart, wishlistSlugs, toggleWishlist, lang, products } = useStore();
   const isWishlisted = (wishlistSlugs || []).includes(product.slug);
   const isAr = lang === "ar";
+  const loc = getLocalizedProduct(product, lang);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [selectedSize, setSelectedSize] = useState<string>(
     product.sizes[0] || "M"
@@ -214,7 +216,7 @@ export default function ProductDetailClient({
                 style={{ marginBottom: "12px", display: "block" }}
                 className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-medium text-[#8C93A3]"
               >
-                {product.category} · {product.edits?.[0] || "Couture"}
+                {loc.category} · {product.edits?.[0] || "Couture"}
               </span>
 
               {/* Title with Generous Line Height */}
@@ -222,7 +224,7 @@ export default function ProductDetailClient({
                 style={{ marginBottom: "16px", lineHeight: 1.35 }}
                 className="text-2xl sm:text-3xl lg:text-[34px] xl:text-[36px] font-serif font-light text-[#0E1015] tracking-tight"
               >
-                {product.title}
+                {loc.title}
               </h1>
 
               {/* Price */}
@@ -274,7 +276,7 @@ export default function ProductDetailClient({
                     marginBottom: "20px",
                   }}
                 >
-                  {product.description}
+                  {loc.description}
                 </p>
 
                 {/* Atelier Specifications List with Explicit Vertical Margin Per Item */}

@@ -135,12 +135,12 @@
           <button class="drawer-close" onclick="closeMenu()" aria-label="Close menu">✕</button>
         </div>
         <ul class="drawer-nav">
-          <li><a href="/collections" onclick="closeMenu()">All Collections</a></li>
-          <li style="padding-left: 12px;"><a href="/collections?cat=Jalabiyas" onclick="closeMenu()"
+          <li><a href="/collections" onclick="closeMenu()" data-i18n="drawer_all">All Collections</a></li>
+          <li style="padding-left: 12px;"><a href="/collections?cat=Jalabiyas" onclick="closeMenu()" data-i18n="drawer_jalabiyas"
               style="font-size: 13px; color: #6E7687;">— Jalabiyas</a></li>
-          <li style="padding-left: 12px;"><a href="/collections?cat=Moroccan+Kaftans" onclick="closeMenu()"
+          <li style="padding-left: 12px;"><a href="/collections?cat=Moroccan+Kaftans" onclick="closeMenu()" data-i18n="drawer_kaftans"
               style="font-size: 13px; color: #6E7687;">— Moroccan Kaftans</a></li>
-          <li style="padding-left: 12px;"><a href="/collections?cat=Cape+Sets" onclick="closeMenu()"
+          <li style="padding-left: 12px;"><a href="/collections?cat=Cape+Sets" onclick="closeMenu()" data-i18n="drawer_capes"
               style="font-size: 13px; color: #6E7687;">— Cape Sets</a></li>
           <li><a href="/#bespoke-atelier" onclick="closeMenu()" data-i18n="nav_bespoke">Bespoke Atelier</a></li>
           <li><a href="/collections" onclick="closeMenu()" data-i18n="nav_rtw">Ready to Wear</a></li>
@@ -149,7 +149,7 @@
       </div>
       <div class="drawer-footer">
         <p data-i18n="drawer_address">Dubai Design District (d3), UAE</p>
-        <p style="margin-top: 6px;">Concierge: +971 4 290 0000</p>
+        <p style="margin-top: 6px;" data-i18n="drawer_concierge">Concierge: +971 4 290 0000</p>
       </div>
     </div>
   </div>
@@ -194,12 +194,12 @@
             </svg>
           </a>
           <div class="dropdown-menu">
-            <a href="/collections" class="dropdown-link">All Creations</a>
+            <a href="/collections" class="dropdown-link" data-i18n="dd_all">All Creations</a>
             <div class="dropdown-divider"></div>
-            <a href="/collections?cat=Jalabiyas" class="dropdown-link">Bespoke Jalabiyas</a>
-            <a href="/collections?cat=Moroccan+Kaftans" class="dropdown-link">Moroccan Kaftans</a>
-            <a href="/collections?cat=Cape+Sets" class="dropdown-link">Silk Cape Sets</a>
-            <a href="/collections?cat=Evening+Gown" class="dropdown-link">Evening Gowns</a>
+            <a href="/collections?cat=Jalabiyas" class="dropdown-link" data-i18n="dd_jalabiyas">Bespoke Jalabiyas</a>
+            <a href="/collections?cat=Moroccan+Kaftans" class="dropdown-link" data-i18n="dd_kaftans">Moroccan Kaftans</a>
+            <a href="/collections?cat=Cape+Sets" class="dropdown-link" data-i18n="dd_capes">Silk Cape Sets</a>
+            <a href="/collections?cat=Evening+Gown" class="dropdown-link" data-i18n="dd_gowns">Evening Gowns</a>
           </div>
         </div>
         <a href="/#bespoke-atelier" data-i18n="nav_bespoke">Bespoke Atelier</a>
@@ -281,17 +281,17 @@
       <!-- Hero Content -->
       <div class="hero-container">
         <div class="hero-content-box">
-          <span class="hero-eyebrow" id="heroEyebrow">
+          <span class="hero-eyebrow" id="heroEyebrow" data-i18n="hero_eyebrow_0">
             Bespoke Atelier · Dubai d3
           </span>
-          <h1 class="hero-headline" id="heroHeadline">
+          <h1 class="hero-headline" id="heroHeadline" data-i18n="hero_title_0">
             Liquid Silver
           </h1>
           <div class="hero-action-row">
-            <a href="/collections" class="btn-solid-light" id="heroCtaPrimary">
+            <a href="/collections" class="btn-solid-light" id="heroCtaPrimary" data-i18n="hero_cta1_0">
               Ready to Wear
             </a>
-            <a href="/contact" class="btn-outline-light" id="heroCtaSecondary">
+            <a href="/contact" class="btn-outline-light" id="heroCtaSecondary" data-i18n="hero_cta2_0">
               Bespoke Order
             </a>
           </div>
@@ -304,25 +304,25 @@
           <button class="hero-indicator-item active" onclick="jumpToSlide(0)" role="tab" aria-selected="true"
             aria-label="Slide 1: Midnight Bloom">
             <span class="num">01</span>
-            <span class="label">Bespoke</span>
+            <span class="label" data-i18n="hero_ind_0">Bespoke</span>
             <span class="line" aria-hidden="true"><span class="fill" id="fill0"></span></span>
           </button>
           <button class="hero-indicator-item" onclick="jumpToSlide(1)" role="tab" aria-selected="false"
             aria-label="Slide 2: Noor Champagne">
             <span class="num">02</span>
-            <span class="label">Silks</span>
+            <span class="label" data-i18n="hero_ind_1">Silks</span>
             <span class="line" aria-hidden="true"><span class="fill" id="fill1"></span></span>
           </button>
           <button class="hero-indicator-item" onclick="jumpToSlide(2)" role="tab" aria-selected="false"
             aria-label="Slide 3: Zumurrud Emerald">
             <span class="num">03</span>
-            <span class="label">Ceremonial</span>
+            <span class="label" data-i18n="hero_ind_2">Ceremonial</span>
             <span class="line" aria-hidden="true"><span class="fill" id="fill2"></span></span>
           </button>
           <button class="hero-indicator-item" onclick="jumpToSlide(3)" role="tab" aria-selected="false"
             aria-label="Slide 4: Shams Saffron">
             <span class="num">04</span>
-            <span class="label">Capsule</span>
+            <span class="label" data-i18n="hero_ind_3">Capsule</span>
             <span class="line" aria-hidden="true"><span class="fill" id="fill3"></span></span>
           </button>
         </div>
@@ -463,7 +463,7 @@
                 class="product-img-default" loading="lazy" />
               <img src="/images/catalog/midnight-bloom-hover.jpg" alt="Midnight Bloom Bisht Bodice Details"
                 class="product-img-hover" loading="lazy" />
-              <span class="product-badge bespoke">Bespoke Order</span>
+              <span class="product-badge bespoke" data-i18n="badge_bespoke">Bespoke Order</span>
               <button class="wishlist-button" onclick="event.preventDefault(); event.stopPropagation(); toggleWishlist(this)" aria-label="Save to Wishlist">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                   <path
@@ -473,10 +473,10 @@
             </a>
             <div class="product-meta">
               <div class="product-info">
-                <span class="product-tag">Japanese Crepe &amp; Crystal Placket</span>
-                <a href="/products/midnight-bloom-obsidian-bisht" class="product-name">Midnight Bloom Hand-Beaded
+                <span class="product-tag" data-i18n="p1_tag">Japanese Crepe &amp; Crystal Placket</span>
+                <a href="/products/midnight-bloom-obsidian-bisht" class="product-name" data-i18n="p1_name">Midnight Bloom Hand-Beaded
                   Bisht</a>
-                <div class="product-price">AED 1,550</div>
+                <div class="product-price" data-i18n="p1_price">AED 1,550</div>
               </div>
               <button class="card-cart-btn" onclick="addToCart('Midnight Bloom Bisht')" aria-label="Add to bag">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
@@ -495,7 +495,7 @@
                 class="product-img-default" loading="lazy" />
               <img src="/images/catalog/ivory-noor-hover.jpg" alt="Ivory Noor Bodice &amp; Pearl Clusters"
                 class="product-img-hover" loading="lazy" />
-              <span class="product-badge rtw">Ready to Wear</span>
+              <span class="product-badge rtw" data-i18n="badge_rtw">Ready to Wear</span>
               <button class="wishlist-button" onclick="event.preventDefault(); event.stopPropagation(); toggleWishlist(this)" aria-label="Save to Wishlist">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                   <path
@@ -505,10 +505,10 @@
             </a>
             <div class="product-meta">
               <div class="product-info">
-                <span class="product-tag">Heavy Matte Silk Crepe</span>
-                <a href="/products/ivory-noor-crepe-jalabiya" class="product-name">Ivory Noor Crystal &amp; Pearl
+                <span class="product-tag" data-i18n="p2_tag">Heavy Matte Silk Crepe</span>
+                <a href="/products/ivory-noor-crepe-jalabiya" class="product-name" data-i18n="p2_name">Ivory Noor Crystal &amp; Pearl
                   Jalabiya</a>
-                <div class="product-price">AED 1,350</div>
+                <div class="product-price" data-i18n="p2_price">AED 1,350</div>
               </div>
               <button class="card-cart-btn" onclick="addToCart('Ivory Noor Jalabiya')" aria-label="Add to bag">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
@@ -527,7 +527,7 @@
                 class="product-img-default" loading="lazy" />
               <img src="/images/catalog/green-cape-hover.jpg" alt="Zumurrud Emerald Antique Gold Zardozi"
                 class="product-img-hover" loading="lazy" />
-              <span class="product-badge bespoke">Bespoke Order</span>
+              <span class="product-badge bespoke" data-i18n="badge_bespoke">Bespoke Order</span>
               <button class="wishlist-button" onclick="event.preventDefault(); event.stopPropagation(); toggleWishlist(this)" aria-label="Save to Wishlist">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                   <path
@@ -537,10 +537,10 @@
             </a>
             <div class="product-meta">
               <div class="product-info">
-                <span class="product-tag">Pure Mulberry Satin &amp; French Organza</span>
-                <a href="/products/zumurrud-emerald-cape-kaftan" class="product-name">Zumurrud Emerald Draped Cape
+                <span class="product-tag" data-i18n="p3_tag">Pure Mulberry Satin &amp; French Organza</span>
+                <a href="/products/zumurrud-emerald-cape-kaftan" class="product-name" data-i18n="p3_name">Zumurrud Emerald Draped Cape
                   Kaftan</a>
-                <div class="product-price">AED 1,480</div>
+                <div class="product-price" data-i18n="p3_price">AED 1,480</div>
               </div>
               <button class="card-cart-btn" onclick="addToCart('Zumurrud Emerald Kaftan')" aria-label="Add to bag">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
@@ -559,7 +559,7 @@
                 class="product-img-default" loading="lazy" />
               <img src="/images/catalog/blue-jalabiya-hover.jpg" alt="Alya Powder Blue Beadwork Placket"
                 class="product-img-hover" loading="lazy" />
-              <span class="product-badge rtw">Ready to Wear</span>
+              <span class="product-badge rtw" data-i18n="badge_rtw">Ready to Wear</span>
               <button class="wishlist-button" onclick="event.preventDefault(); event.stopPropagation(); toggleWishlist(this)" aria-label="Save to Wishlist">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                   <path
@@ -569,10 +569,10 @@
             </a>
             <div class="product-meta">
               <div class="product-info">
-                <span class="product-tag">Printed French Organza &amp; Silk Slip</span>
-                <a href="/products/alya-powder-blue-organza-jalabiya" class="product-name">Alya Floral Sheer Organza
+                <span class="product-tag" data-i18n="p4_tag">Printed French Organza &amp; Silk Slip</span>
+                <a href="/products/alya-powder-blue-organza-jalabiya" class="product-name" data-i18n="p4_name">Alya Floral Sheer Organza
                   Jalabiya</a>
-                <div class="product-price">AED 1,250</div>
+                <div class="product-price" data-i18n="p4_price">AED 1,250</div>
               </div>
               <button class="card-cart-btn" onclick="addToCart('Alya Powder Blue Jalabiya')" aria-label="Add to bag">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
@@ -591,7 +591,7 @@
                 class="product-img-default" loading="lazy" />
               <img src="/images/catalog/noor-champagne-hover.jpg" alt="Noor Champagne Bodice Austrian Crystals"
                 class="product-img-hover" loading="lazy" />
-              <span class="product-badge rtw">Ready to Wear</span>
+              <span class="product-badge rtw" data-i18n="badge_rtw">Ready to Wear</span>
               <button class="wishlist-button" onclick="event.preventDefault(); event.stopPropagation(); toggleWishlist(this)" aria-label="Save to Wishlist">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                   <path
@@ -601,10 +601,10 @@
             </a>
             <div class="product-meta">
               <div class="product-info">
-                <span class="product-tag">Liquid Silk Crepe &amp; Micro-Pleats</span>
-                <a href="/products/noor-champagne-draped-evening-set" class="product-name">Noor Champagne Liquid Silk
+                <span class="product-tag" data-i18n="p5_tag">Liquid Silk Crepe &amp; Micro-Pleats</span>
+                <a href="/products/noor-champagne-draped-evening-set" class="product-name" data-i18n="p5_name">Noor Champagne Liquid Silk
                   Kaftan</a>
-                <div class="product-price">AED 1,420</div>
+                <div class="product-price" data-i18n="p5_price">AED 1,420</div>
               </div>
               <button class="card-cart-btn" onclick="addToCart('Noor Champagne Kaftan')" aria-label="Add to bag">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
@@ -623,7 +623,7 @@
                 class="product-img-default" loading="lazy" />
               <img src="/images/catalog/lime-jalabiya-hover.jpg" alt="Maha Pistachio Beaded Illusion Tulle"
                 class="product-img-hover" loading="lazy" />
-              <span class="product-badge bespoke">Bespoke Order</span>
+              <span class="product-badge bespoke" data-i18n="badge_bespoke">Bespoke Order</span>
               <button class="wishlist-button" onclick="event.preventDefault(); event.stopPropagation(); toggleWishlist(this)" aria-label="Save to Wishlist">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                   <path
@@ -633,10 +633,10 @@
             </a>
             <div class="product-meta">
               <div class="product-info">
-                <span class="product-tag">Pistachio Twill Silk &amp; Fresh Pearls</span>
-                <a href="/products/maha-pistachio-tulle-cape-jalabiya" class="product-name">Maha Pistachio Pearl &amp;
+                <span class="product-tag" data-i18n="p6_tag">Pistachio Twill Silk &amp; Fresh Pearls</span>
+                <a href="/products/maha-pistachio-tulle-cape-jalabiya" class="product-name" data-i18n="p6_name">Maha Pistachio Pearl &amp;
                   Gold Cape Jalabiya</a>
-                <div class="product-price">AED 1,190</div>
+                <div class="product-price" data-i18n="p6_price">AED 1,190</div>
               </div>
               <button class="card-cart-btn" onclick="addToCart('Maha Pistachio Jalabiya')" aria-label="Add to bag">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
@@ -655,7 +655,7 @@
                 class="product-img-default" loading="lazy" />
               <img src="/images/catalog/olive-coord-hover.jpg" alt="Salma Celadon Pearl Micro-Piping"
                 class="product-img-hover" loading="lazy" />
-              <span class="product-badge rtw">Ready to Wear</span>
+              <span class="product-badge rtw" data-i18n="badge_rtw">Ready to Wear</span>
               <button class="wishlist-button" onclick="event.preventDefault(); event.stopPropagation(); toggleWishlist(this)" aria-label="Save to Wishlist">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                   <path
@@ -665,10 +665,10 @@
             </a>
             <div class="product-meta">
               <div class="product-info">
-                <span class="product-tag">Botanical Silk Brocade &amp; Matte Crepe</span>
-                <a href="/products/salma-celadon-crepe-coord-set" class="product-name">Salma Celadon Scalloped Brocade
+                <span class="product-tag" data-i18n="p7_tag">Botanical Silk Brocade &amp; Matte Crepe</span>
+                <a href="/products/salma-celadon-crepe-coord-set" class="product-name" data-i18n="p7_name">Salma Celadon Scalloped Brocade
                   Co-ord</a>
-                <div class="product-price">AED 1,150</div>
+                <div class="product-price" data-i18n="p7_price">AED 1,150</div>
               </div>
               <button class="card-cart-btn" onclick="addToCart('Salma Celadon Co-ord')" aria-label="Add to bag">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
@@ -687,7 +687,7 @@
                 class="product-img-default" loading="lazy" />
               <img src="/images/catalog/purple-bisht-hover.jpg" alt="Layla Mauve Bisht Crystal Embellishments"
                 class="product-img-hover" loading="lazy" />
-              <span class="product-badge bespoke">Bespoke Order</span>
+              <span class="product-badge bespoke" data-i18n="badge_bespoke">Bespoke Order</span>
               <button class="wishlist-button" onclick="event.preventDefault(); event.stopPropagation(); toggleWishlist(this)" aria-label="Save to Wishlist">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                   <path
@@ -697,10 +697,10 @@
             </a>
             <div class="product-meta">
               <div class="product-info">
-                <span class="product-tag">Heavy Crepe Silk &amp; Organza Cuffs</span>
-                <a href="/products/layla-dusty-mauve-crystal-bisht" class="product-name">Layla Twin-Crystal Dusty Mauve
+                <span class="product-tag" data-i18n="p8_tag">Heavy Crepe Silk &amp; Organza Cuffs</span>
+                <a href="/products/layla-dusty-mauve-crystal-bisht" class="product-name" data-i18n="p8_name">Layla Twin-Crystal Dusty Mauve
                   Bisht</a>
-                <div class="product-price">AED 1,390</div>
+                <div class="product-price" data-i18n="p8_price">AED 1,390</div>
               </div>
               <button class="card-cart-btn" onclick="addToCart('Layla Mauve Bisht')" aria-label="Add to bag">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">

@@ -29,3 +29,104 @@ export const ARABIC_FAQS = [
     a: "يمكنكِ إضافة أي قطعة مباشرة إلى حقيبة التسوق وإتمام الطلب بسلاسة، أو النقر على زر الطلب عبر واتساب للتواصل الفوري مع فريق الاستشارات والتصميم في دبي وعجمان.",
   },
 ];
+
+export interface ProductArText {
+  title: string;
+  subtitle: string;
+  description: string;
+  category?: string;
+}
+
+export const PRODUCT_TRANSLATIONS_AR: Record<string, ProductArText> = {
+  "midnight-bloom-obsidian-bisht": {
+    title: "بشت ميدنايت بلوم المطرز يدوياً",
+    subtitle: "كريب ياباني متماسك مع ياقة مرصعة بكريستال الفضة الإسترلينية",
+    description:
+      "بشت فاخر من الكريب الياباني باللون الأسود العميق، مطرز يدوياً بياقة من الكريستال والخرز الفضي مع قصة واسعة انسيابية تناسب السهرات والمناسبات الراقية.",
+    category: "جلابيات",
+  },
+  "ivory-noor-crepe-jalabiya": {
+    title: "جلابية نور العاجية بالكريستال واللؤلؤ",
+    subtitle: "كريب حرير مطفي فاخر بصدر مطرز بالكريستال وحواف مقوسة",
+    description:
+      "جلابية عاجية أنيقة مصنوعة من الكريب الحريري الثقيل، مزينة بتطريز يدوي من الكريستال واللؤلؤ على الصدر والأكمام لحضور هادئ ومشرق.",
+    category: "جلابيات",
+  },
+  "zumurrud-emerald-cape-kaftan": {
+    title: "قفطان زمرد بكيب منسدل — أخضر غامق",
+    subtitle: "قفطان حرير زمردي مع تطريز زردوزي ذهبي عتيق وكيب أورجانزا شفاف",
+    description:
+      "قفطان زمردي فاخر من الساتان والحرير الطبيعي مع كيب من الأورجانزا الفرنسية المنسدلة وتطريزات نباتية يدوية بخيوط الزري العتيق.",
+    category: "قفاطين",
+  },
+  "alya-powder-blue-organza-jalabiya": {
+    title: "جلابية علياء من الأورجانزا المشجرة — أزرق سماوي",
+    subtitle: "جلابية أورجانزا مطرزة يدوياً مع بطانة حريرية وياقة كريستال",
+    description:
+      "جلابية ناعمة بلون أزرق سماوي هادئ، من الأورجانزا الفرنسية المطبوعة بالزهور فوق بطانة من الحرير الخالص مع تفاصيل كريستال رقيقة.",
+    category: "جلابيات",
+  },
+  "noor-champagne-draped-evening-set": {
+    title: "قفطان نور شامبانيا من الحرير السائل",
+    subtitle: "حرير سائل بلون الشامبانيا مع أكمام منحوتة بالكريستال المعدني",
+    description:
+      "طقم سهرة انسيابي بلون الشامبانيا مصنوع من كريب الحرير السائل وطيّات دقيقة تمنح حركة ناعمة وإشراقة فاخرة.",
+    category: "أطقم كيب",
+  },
+  "maha-pistachio-tulle-cape-jalabiya": {
+    title: "جلابية مها الفستقية باللؤلؤ والذهب",
+    subtitle: "جلابية حرير فستقي باستيل مع كيب تول مطرز باللؤلؤ والذهب",
+    description:
+      "جلابية باستيل فستقية مفعمة بالرقة مع كيب من التول الشفاف المطرز يدوياً بحبات اللؤلؤ الطبيعي والخيوط الذهبية.",
+    category: "جلابيات",
+  },
+  "salma-celadon-crepe-coord-set": {
+    title: "طقم سلمى سيلادون من البروكار المطرّز",
+    subtitle: "طقم من قطعتين من الكريب الأخضر الهادئ بحواف لؤلؤية مقوسة",
+    description:
+      "طقم عصري محتشم من قطعتين يجمع بين البروكار الحريري النباتي والكريب المطفي مع حواف مقوسة مطرزة بحبات اللؤلؤ الدقيقة.",
+    category: "أطقم كيب",
+  },
+  "layla-dusty-mauve-crystal-bisht": {
+    title: "بشت ليلى الموف بالكريستال المزدوج",
+    subtitle: "حرير ساتان موف ترابي مع تطريز كريستال ذهبي وفضي مزدوج",
+    description:
+      "بشت فاخر بلون الموف الهادئ من الحرير الثقيل مع أكمام أورجانزا وتطريز كريستال مزدوج يعكس الضوء برقي.",
+    category: "أطقم كيب",
+  },
+  "sorbet-blossom-silk-set": {
+    title: "طقم سهرة سوربيه بلوسوم الحريري",
+    subtitle: "حرير وردي باستيل بتصميم أكمام متدرجة وحواف مقوسة",
+    description:
+      "طقم سهرة ناعم بلون وردي باستيل من الحرير الطبيعي، يتميز بأكمام معمارية متدرجة تمنح إطلالة أنثوية راقية.",
+    category: "فساتين سهرة",
+  },
+  "shams-saffron-gold-organza-kaftan": {
+    title: "قفطان شمس من الأورجانزا النباتية — ذهبي زعفراني",
+    subtitle: "قفطان حرير زعفراني بطبقة أورجانزا مطرزة بأوراق ذهبية وفضية",
+    description:
+      "قفطان بلون الزعفران الذهبي يجمع بين الحرير الطبيعي وطبقة أورجانزا بنقوش أوراق متشابكة بالفضة والذهب.",
+    category: "قفاطين",
+  },
+};
+
+export function getLocalizedProduct(
+  product: { slug: string; title: string; subtitle: string; description: string; category: string },
+  lang: Language
+) {
+  if (lang !== "ar") {
+    return {
+      title: product.title,
+      subtitle: product.subtitle,
+      description: product.description,
+      category: product.category,
+    };
+  }
+  const ar = PRODUCT_TRANSLATIONS_AR[product.slug];
+  return {
+    title: ar?.title ?? product.title,
+    subtitle: ar?.subtitle ?? product.subtitle,
+    description: ar?.description ?? product.description,
+    category: ar?.category ?? product.category,
+  };
+}

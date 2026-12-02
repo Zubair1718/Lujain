@@ -1,6 +1,11 @@
 @import "./template.css";
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-jost), var(--font-tajawal), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-el-messiri), var(--font-amiri), Georgia, serif;
+}
+
 
 
 :root {
@@ -24,8 +29,20 @@ html,
 body {
   background-color: var(--color-body);
   color: var(--color-text);
-  font-family: var(--font-jost), var(--font-cormorant), var(--font-almarai), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-jost), var(--font-tajawal), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+
+[dir="rtl"] body,
+[dir="rtl"] .font-sans {
+  font-family: var(--font-tajawal), var(--font-amiri), sans-serif;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] .font-serif {
+  font-family: var(--font-el-messiri), var(--font-amiri), serif;
 }
 
 ::-webkit-scrollbar {

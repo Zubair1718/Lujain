@@ -28,10 +28,10 @@
   --silver-gradient: linear-gradient(135deg, #FFFFFF 0%, #DCE2ED 50%, #B8C2D4 75%, #FFFFFF 100%);
 
   /* Typography */
-  --font-display:    'Italiana', serif;
-  --font-serif:      'Cormorant Garamond', Georgia, serif;
-  --font-ui:         'Plus Jakarta Sans', sans-serif;
-  --font-arabic:     'Almarai', sans-serif;
+  --font-display:    var(--font-el-messiri), 'El Messiri', 'Cormorant Garamond', serif;
+  --font-serif:      var(--font-amiri), var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
+  --font-ui:         var(--font-jost), 'Jost', 'Plus Jakarta Sans', sans-serif;
+  --font-arabic:     var(--font-tajawal), var(--font-amiri), 'Tajawal', sans-serif;
 
   /* Spacing Scale */
   --container-max:   1440px;
@@ -68,6 +68,18 @@ body {
 
 [dir="rtl"] body {
   font-family: var(--font-arabic);
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] .hero-headline,
+[dir="rtl"] .section-title,
+[dir="rtl"] .pillar-title,
+[dir="rtl"] .cat-title,
+[dir="rtl"] .atelier-title,
+[dir="rtl"] .product-name {
+  font-family: var(--font-display), var(--font-amiri), serif;
 }
 
 img {
@@ -418,10 +430,10 @@ button {
 }
 
 .brand-wordmark {
-  font-family: var(--font-display), 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 25px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
+  font-weight: 600;
+  letter-spacing: 0.2em;
   line-height: 1;
   color: var(--obsidian);
   text-transform: uppercase;
