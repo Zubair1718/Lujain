@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Lock,
   LogOut,
@@ -88,11 +89,16 @@ const STATUS_BADGE_STYLES: Record<string, string> = {
   cancelled: "bg-rose-50 text-rose-800 border-rose-200",
 };
 
+const ADMIN_TAB_KEY = "lujain_admin_tab_active";
+const INACTIVITY_TIMEOUT_MS = 20 * 60 * 1000; // 20 minutes
+const SESSION_REFRESH_THROTTLE_MS = 2 * 60 * 1000; // 2 minutes
+
 export default function AdminDashboardClient({
   initialAuthenticated,
 }: {
   initialAuthenticated: boolean;
 }) {
+  const router = useRouter();
   const { refreshProducts } = useStore();
   const [authenticated, setAuthenticated] = useState(initialAuthenticated);
   const [password, setPassword] = useState("");
@@ -170,6 +176,9 @@ export default function AdminDashboardClient({
         return;
       }
       setPassword("");
+      try {
+        sessionStorage.setItem(ADMIN_TAB_KEY, "1");
+      } catch {}
       setAuthenticated(true);
     } catch {
       setAuthError("Unable to reach authentication service.");
@@ -178,12 +187,77 @@ export default function AdminDashboardClient({
     }
   };
 
-  const handleLogout = async () => {
+  const handleLogout = useCallback(async (reason?: string) => {
+    try {
+      sessionStorage.removeItem(ADMIN_TAB_KEY);
+    } catch {}
     await fetch("/api/admin/auth", { method: "DELETE" });
     setAuthenticated(false);
     setOrders([]);
     setProductRows([]);
-  };
+    if (reason) {
+      setAuthError(reason);
+    }
+  }, []);
+
+  // Require fresh login if the admin tab/page was closed and reopened,
+  // and auto-logout after 20 minutes of inactivity.
+  useEffect(() => {
+    if (!authenticated) return;
+
+    try {
+      if (sessionStorage.getItem(ADMIN_TAB_KEY) !== "1") {
+        handleLogout();
+        return;
+      }
+    } catch {}
+
+    let inactivityTimer: ReturnType<typeof setTimeout>;
+    let lastRefreshAt = Date.now();
+
+    const resetInactivity = () => {
+      clearTimeout(inactivityTimer);
+      inactivityTimer = setTimeout(() => {
+        handleLogout("Session expired after 20 minutes of inactivity.");
+      }, INACTIVITY_TIMEOUT_MS);
+
+      const now = Date.now();
+      if (now - lastRefreshAt >= SESSION_REFRESH_THROTTLE_MS) {
+        lastRefreshAt = now;
+        fetch("/api/admin/auth", { method: "PUT" }).catch(() => {});
+      }
+    };
+
+    const onPageHide = () => {
+      try {
+        sessionStorage.removeItem(ADMIN_TAB_KEY);
+      } catch {}
+      fetch("/api/admin/auth", { method: "DELETE", keepalive: true }).catch(() => {});
+    };
+
+    const events: Array<keyof WindowEventMap> = [
+      "mousemove",
+      "keydown",
+      "click",
+      "scroll",
+      "touchstart",
+    ];
+    events.forEach((ev) => window.addEventListener(ev, resetInactivity, { passive: true }));
+    window.addEventListener("pagehide", onPageHide);
+    resetInactivity();
+
+    return () => {
+      clearTimeout(inactivityTimer);
+      events.forEach((ev) => window.removeEventListener(ev, resetInactivity));
+      window.removeEventListener("pagehide", onPageHide);
+      if (typeof window !== "undefined" && window.location.pathname !== "/admin") {
+        try {
+          sessionStorage.removeItem(ADMIN_TAB_KEY);
+        } catch {}
+        fetch("/api/admin/auth", { method: "DELETE", keepalive: true }).catch(() => {});
+      }
+    };
+  }, [authenticated, handleLogout]);
 
   const handleOrderStatusChange = async (orderId: string, nextStatus: string) => {
     // Ask for confirmation before updating status to avoid accidental clicks
@@ -355,13 +429,17 @@ export default function AdminDashboardClient({
           </div>
 
           <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-md border border-white/20 hover:bg-white/10 transition"
+            <button
+              type="button"
+              onClick={async () => {
+                await handleLogout();
+                router.push("/");
+              }}
+              className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-md border border-white/20 hover:bg-white/10 transition cursor-pointer"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               Storefront
-            </Link>
+            </button>
             <button
               type="button"
               onClick={loadDashboardData}
@@ -373,7 +451,7 @@ export default function AdminDashboardClient({
             </button>
             <button
               type="button"
-              onClick={handleLogout}
+              onClick={() => handleLogout()}
               className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 transition cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />

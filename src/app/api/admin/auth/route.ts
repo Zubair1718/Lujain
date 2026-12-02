@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import {
   ADMIN_COOKIE_NAME,
   createAdminSessionToken,
+  isAdminAuthenticated,
   verifyAdminPassword,
 } from "@/lib/admin-auth";
 
@@ -32,13 +33,28 @@ export async function POST(request: Request) {
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
       path: "/",
-      maxAge: 60 * 60 * 24 * 7, // 7 days
+      // Session cookie (no maxAge/expires): cleared when browser closes
     });
 
     return response;
   } catch {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
+}
+
+export async function PUT() {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  const token = createAdminSessionToken();
+  const response = NextResponse.json({ success: true });
+  response.cookies.set(ADMIN_COOKIE_NAME, token, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+  });
+  return response;
 }
 
 export async function DELETE() {

@@ -2,7 +2,8 @@ import crypto from "node:crypto";
 import { cookies } from "next/headers";
 
 export const ADMIN_COOKIE_NAME = "lujain_admin_session";
-const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
+export const ADMIN_SESSION_TTL_MS = 1000 * 60 * 20; // 20 minutes of inactivity
+const SESSION_TTL_MS = ADMIN_SESSION_TTL_MS;
 
 function getAdminPassword(): string {
   return process.env.ADMIN_PASSWORD || "";
