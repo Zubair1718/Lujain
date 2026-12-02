@@ -158,7 +158,7 @@ export default function CheckoutPage() {
                       value={formData.firstName}
                       onChange={handleChange}
                       type="text"
-                      placeholder={isAr ? "الشيخة" : "Sheikha"}
+                      placeholder={isAr ? "الاسم الأول" : "First name"}
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
                     />
                   </div>
@@ -172,7 +172,7 @@ export default function CheckoutPage() {
                       value={formData.lastName}
                       onChange={handleChange}
                       type="text"
-                      placeholder={isAr ? "آل مكتوم" : "Al Maktoum"}
+                      placeholder={isAr ? "اسم العائلة" : "Last name"}
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
                     />
                   </div>
@@ -189,7 +189,7 @@ export default function CheckoutPage() {
                       value={formData.email}
                       onChange={handleChange}
                       type="email"
-                      placeholder="client@example.com"
+                      placeholder={isAr ? "البريد الإلكتروني" : "Email address"}
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
                     />
                   </div>
@@ -203,7 +203,7 @@ export default function CheckoutPage() {
                       value={formData.phone}
                       onChange={handleChange}
                       type="tel"
-                      placeholder="+971 50 000 0000"
+                      placeholder="+971 XX XXX XXXX"
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
                     />
                   </div>
@@ -219,7 +219,7 @@ export default function CheckoutPage() {
                     value={formData.deliveryAddress}
                     onChange={handleChange}
                     type="text"
-                    placeholder={isAr ? "جميرا 1، فيلا 42" : "Jumeirah 1, Villa 42"}
+                    placeholder={isAr ? "اسم الشارع، رقم الفيلا أو الشقة" : "Street address, villa / apartment"}
                     style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
                   />
                 </div>
@@ -256,7 +256,7 @@ export default function CheckoutPage() {
                       value={formData.specialInstructions}
                       onChange={handleChange}
                       type="text"
-                      placeholder={isAr ? "الطول 168 سم، طول العباية المعتاد" : "Height 168cm, standard abaya length"}
+                      placeholder={isAr ? "اكتبي ملاحظات المقاس أو التفصيل هنا..." : "Enter sizing or custom fitting notes..."}
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
                     />
                   </div>

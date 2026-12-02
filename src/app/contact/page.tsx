@@ -114,7 +114,7 @@ export default function ContactPage() {
                       value={formData.fullName}
                       onChange={handleChange}
                       type="text"
-                      placeholder={isAr ? "الشيخة النهيان" : "Sheikha Al Nahyan"}
+                      placeholder={isAr ? "الاسم الكامل" : "Full name"}
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
                     />
                   </div>
@@ -130,7 +130,7 @@ export default function ContactPage() {
                         value={formData.email}
                         onChange={handleChange}
                         type="email"
-                        placeholder="client@luxury.ae"
+                        placeholder={isAr ? "البريد الإلكتروني" : "Email address"}
                         style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
                       />
                     </div>
@@ -144,7 +144,7 @@ export default function ContactPage() {
                         value={formData.phone}
                         onChange={handleChange}
                         type="tel"
-                        placeholder="+971 50 123 4567"
+                        placeholder="+971 XX XXX XXXX"
                         style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
                       />
                     </div>
@@ -179,7 +179,7 @@ export default function ContactPage() {
                       onChange={handleChange}
                       maxLength={1000}
                       rows={4}
-                      placeholder={isAr ? "يرجى ذكر التواريخ المفضلة، المناسبة، أو تفضيلات الأقمشة والقصات..." : "Please let us know your preferred dates, occasion, or any specific silhouettes..."}
+                      placeholder={isAr ? "اكتبي رسالتكِ هنا..." : "Enter your message..."}
                       style={{ width: "100%", padding: "10px 12px", fontSize: "14px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC", boxSizing: "border-box" }}
                     ></textarea>
                   </div>
