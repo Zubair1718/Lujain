@@ -377,7 +377,7 @@ export const GARMENTS: GarmentItem[] = [
 ];
 
 export const CONCIERGE = {
-  brandName: { en: "LUJAIN ATELIER DUBAI", ar: "لُجَيْن أتيليه دبي" },
+  brandName: { en: "LUJAIN ATELIER DUBAI", ar: "لُوجَين أتيليه دبي" },
   whatsappNumber: "+971501234567",
   whatsappUrl: "https://wa.me/971501234567",
   email: "concierge@lujaindubai.com",

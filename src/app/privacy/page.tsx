@@ -5,7 +5,7 @@ import { ArrowLeft, Shield } from "lucide-react";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | LUJAIN DUBAI | لجين دبي",
+  title: "Privacy Policy | LUJAIN DUBAI | لُوجَين دبي",
   description:
     "Privacy Policy of Lujain Dubai regarding client measurements, order details, and personal data protection.",
 };

@@ -97,9 +97,9 @@ const HERO_SLIDES_DATA = [
   },
   {
     eyebrow_en: 'Private Salon · d3 Dubai',
-    eyebrow_ar: 'صالون لُجَيْن الخاص · دبي',
+    eyebrow_ar: 'صالون لُوجَين الخاص · دبي',
     title_en: 'The Custom Atelier',
-    title_ar: 'دار لُجَيْن للتفصيل',
+    title_ar: 'دار لُوجَين للتفصيل',
     cta_primary_en: 'Meet the Artisans',
     cta_primary_ar: 'تعرّفي على الدار',
     cta_secondary_en: 'WhatsApp Stylist',
@@ -119,7 +119,7 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     nav_contact: 'Contact',
     nav_silhouettes: 'Silhouettes',
     nav_story: 'The Atelier',
-    brand_sub: 'Liquid Silver · <span class="arabic-inline">لُجَيْن</span>',
+    brand_sub: 'Liquid Silver · <span class="arabic-inline">لُوجَين</span>',
     drawer_address: 'Dubai Design District (d3), UAE',
     pillar_bespoke_tag: 'Private Atelier',
     pillar_bespoke_title: 'Made to Measure',
@@ -144,7 +144,7 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     prod_subtitle: 'The Curated Capsule',
     prod_title: 'Recent Atelier Releases',
     prod_view_all: 'Explore Full Collection',
-    atelier_eyebrow: 'The Essence of Lujain · لُجَيْن',
+    atelier_eyebrow: 'The Essence of Lujain · لُوجَين',
     atelier_title: 'Woven in <span class="silver-word">Molten Silver</span>',
     atelier_desc:
       'Named after the classical Arabic word for pure, radiant silver, Lujain was born in Dubai Design District to craft modest couture that holds its architecture while moving like liquid silk.',
@@ -165,12 +165,12 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     f_l8: 'Doorstep Alterations',
     f_l9: 'Order Status Concierge',
     f_l10: 'Private Salon Bookings',
-    f_l11: 'The Origin of Lojain',
+    f_l11: 'The Origin of Lujain',
     f_l12: 'Fabric & Craftsmanship',
     f_l13: 'Dubai Flagship Salon',
     f_l14: 'Privacy Policy',
     f_l15: 'Terms & Conditions',
-    f_copy: '© 2026 LOJAIN Luxury Apparel LLC — Registered in Dubai, UAE 🇦🇪',
+    f_copy: '© 2026 LUJAIN Luxury Apparel LLC — Registered in Dubai, UAE 🇦🇪',
     f_vat: 'Prices in AED (د.إ) inclusive of UAE VAT',
   },
   ar: {
@@ -182,7 +182,7 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     nav_contact: 'التواصل',
     nav_silhouettes: 'القصّات',
     nav_story: 'الدار وقصتها',
-    brand_sub: 'الفضة السائلة · <span class="arabic-inline">لُجَيْن</span>',
+    brand_sub: 'الفضة السائلة · <span class="arabic-inline">لُوجَين</span>',
     drawer_address: 'حي دبي للتصميم (d3)، الإمارات العربية المتحدة',
     pillar_bespoke_tag: 'دار الحِرفة الخاصة',
     pillar_bespoke_title: 'تفصيل حسب مقاسكِ',
@@ -207,17 +207,17 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     prod_subtitle: 'المجموعة المختارة',
     prod_title: 'أحدث إصدارات الدار',
     prod_view_all: 'مشاهدة التشكيلة الكاملة',
-    atelier_eyebrow: 'أصل التسمية · لُجَيْن',
+    atelier_eyebrow: 'أصل التسمية · لُوجَين',
     atelier_title: 'منسوجة من <span class="silver-word">الفضة السائلة</span>',
     atelier_desc:
-      'مستوحاة من كلمة «لُجَيْن» التي تعني الفضة النقية اللامعة، تأسست الدار في حي دبي للتصميم لتبتكر أزياء محتشمة تجمع بين البنية المتقنة وانسياب الحرير.',
+      'مستوحاة من كلمة «لُوجَين» التي تعني الفضة النقية اللامعة، تأسست الدار في حي دبي للتصميم لتبتكر أزياء محتشمة تجمع بين البنية المتقنة وانسياب الحرير.',
     atelier_btn_origin: 'اكتشفي قصة الدار ←',
     atelier_btn_location: 'زيارة صالون d3 دبي',
     f_desc:
       'حي دبي للتصميم (d3)، الإمارات. أزياء راقية ومحتشمة تُصنع بأقمشة فضية انسيابية وحياكة فائقة الدقة.',
     f_col1: 'التشكيلات',
     f_col2: 'خدمة العملاء',
-    f_col3: 'دار لُجَيْن',
+    f_col3: 'دار لُوجَين',
     f_l1: 'عبايات تفصيل خاص',
     f_l2: 'قفاطين الحرير السائل',
     f_l3: 'أطقم وتنانير أنيقة',
@@ -228,12 +228,12 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     f_l8: 'خدمة التعديل المنزلي',
     f_l9: 'متابعة حالة طلبكِ',
     f_l10: 'حجز موعد بالصالون الخاص',
-    f_l11: 'قصة معنى اسم لُجَيْن',
+    f_l11: 'قصة معنى اسم لُوجَين',
     f_l12: 'الأقمشة وجودة الحِرفة',
     f_l13: 'صالون دبي الرئيسي',
     f_l14: 'سياسة الخصوصية',
     f_l15: 'الشروط والأحكام',
-    f_copy: '© 2026 شركة لُجَيْن للأزياء الفاخرة ذ.م.م — مسجلة في دبي، الإمارات 🇦🇪',
+    f_copy: '© 2026 شركة لُوجَين للأزياء الفاخرة ذ.م.م — مسجلة في دبي، الإمارات 🇦🇪',
     f_vat: 'جميع الأسعار بالدرهم الإماراتي (د.إ) شاملة ضريبة القيمة المضافة',
   },
 };
@@ -273,18 +273,24 @@ export default function HomeClient({ bodyHtml }: { bodyHtml: string }) {
     };
   }, [addToCart, toggleWishlist, setIsCartOpen, setIsWishlistOpen, setLang, products, lang]);
 
-  // Keep homepage header badges & heart buttons synced with StoreContext
+  // Keep homepage header badges, mobile icon visibility & heart buttons synced with StoreContext
   useEffect(() => {
     const cartBadge = document.getElementById('cartCountBadge');
     if (cartBadge) {
       cartBadge.textContent = String(cartCount);
     }
+    document.querySelectorAll('.nav-cart-btn').forEach((el) => {
+      el.classList.toggle('has-items', cartCount > 0);
+    });
 
     const wishlistBadge = document.getElementById('wishlistCountBadge');
     if (wishlistBadge) {
       wishlistBadge.textContent = String(wishlistSlugs.length);
       wishlistBadge.style.display = wishlistSlugs.length > 0 ? 'flex' : 'none';
     }
+    document.querySelectorAll('.nav-wishlist-btn').forEach((el) => {
+      el.classList.toggle('has-items', wishlistSlugs.length > 0);
+    });
 
     document.querySelectorAll<HTMLButtonElement>('.wishlist-button').forEach((btn) => {
       const href = btn

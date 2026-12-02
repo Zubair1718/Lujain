@@ -1,5 +1,5 @@
 /* ============================================================
-   LOJAIN — Bespoke Modest Atelier | Dubai, UAE
+   LUJAIN — Bespoke Modest Atelier | Dubai, UAE
    Quiet Luxury Architectural Stylesheet
    ============================================================ */
 
@@ -1569,6 +1569,7 @@ footer {
   .nav-container {
     padding: 0 24px;
     grid-template-columns: 1fr auto;
+    height: 70px;
   }
   .nav-left {
     justify-content: flex-start;
@@ -1576,8 +1577,9 @@ footer {
   }
   .nav-menu { display: none; }
   .mobile-menu-btn { display: flex; }
-  .brand-wordmark { font-size: 21px; letter-spacing: 0.18em; }
-  .brand-symbol { height: 24px; }
+  .brand-lockup { gap: 8px; }
+  .brand-wordmark { font-size: 20px; letter-spacing: 0.18em; }
+  .brand-symbol { height: 22px; }
   .hero-cinematic-slideshow { height: 80vh; min-height: 540px; }
   .hero-container { padding: 0 24px 72px; }
   .hero-bottom-bar { padding: 0 24px; }
@@ -1595,8 +1597,34 @@ footer {
     --space-xl: 60px;
   }
 
-  .nav-container { height: 74px; padding: 0 18px; gap: 12px; }
-  .brand-svg-logo { height: 44px; }
+  .nav-container {
+    grid-template-columns: 1fr auto 1fr;
+    height: 60px;
+    padding: 0 14px;
+    gap: 8px;
+  }
+  .nav-left {
+    display: contents;
+  }
+  .mobile-menu-btn {
+    justify-self: start;
+  }
+  .nav-brand {
+    justify-self: center;
+  }
+  .nav-right {
+    justify-self: end;
+    gap: 6px;
+  }
+  .nav-right .lang-toggle { display: none; }
+  .nav-wishlist-btn:not(.has-items),
+  .nav-cart-btn:not(.has-items) {
+    display: none;
+  }
+  .brand-lockup { gap: 6px; }
+  .brand-wordmark { font-size: 16px; letter-spacing: 0.16em; }
+  .brand-symbol { height: 18px; }
+  .brand-svg-logo { height: 36px; }
   .brand-sub { font-size: 7.5px; letter-spacing: 2.2px; }
   .brand-name { font-size: 26px; letter-spacing: 9px; }
   .hero-cinematic-slideshow { height: 75vh; min-height: 490px; }

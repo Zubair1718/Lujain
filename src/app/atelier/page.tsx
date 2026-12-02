@@ -19,7 +19,7 @@ export default function AtelierOriginPage() {
         <section className="bg-[#0E1015] text-white py-16 md:py-24 px-6 border-b border-white/10">
           <div className="max-w-4xl mx-auto text-center">
             <span className="inline-block text-[11px] uppercase tracking-[0.28em] text-[#C5A059] font-semibold mb-4">
-              {isAr ? 'أصل الدار · لُجَيْن دبي' : 'THE ORIGIN OF LUJAIN · لُجَيْن'}
+              {isAr ? 'أصل الدار · لُوجَين دبي' : 'THE ORIGIN OF LUJAIN · لُوجَين'}
             </span>
             <h1 className="font-serif text-4xl md:text-6xl font-normal tracking-tight leading-[1.1] mb-6">
               {isAr ? (
@@ -30,8 +30,8 @@ export default function AtelierOriginPage() {
             </h1>
             <p className="text-sm md:text-base text-white/75 max-w-2xl mx-auto leading-relaxed font-light">
               {isAr
-                ? 'في اللغة العربية الفصحى، «لُجَيْن» هو الاسم الأصيل للفضة النقية السائلة التي تعكس الضوء برقة واتزان. من حي دبي للتصميم (d3)، تأسست دار لُجَيْن لتمنح الأناقة المحتشمة حضوراً معمارياً وانسيابيةً خالدة.'
-                : 'In classical Arabic, “Lujain” (لُجَيْن) is the poetic word for pure, molten silver—precious metal that catches light with quiet grace. Founded in Dubai Design District (d3), our atelier reimagines modest couture with architectural precision and liquid movement.'}
+                ? 'في اللغة العربية الفصحى، «لُوجَين» هو الاسم الأصيل للفضة النقية السائلة التي تعكس الضوء برقة واتزان. من حي دبي للتصميم (d3)، تأسست دار لُوجَين لتمنح الأناقة المحتشمة حضوراً معمارياً وانسيابيةً خالدة.'
+                : 'In classical Arabic, “Lujain” (لُوجَين) is the poetic word for pure, molten silver—precious metal that catches light with quiet grace. Founded in Dubai Design District (d3), our atelier reimagines modest couture with architectural precision and liquid movement.'}
             </p>
           </div>
         </section>

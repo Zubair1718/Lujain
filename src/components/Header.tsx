@@ -60,7 +60,7 @@ export default function Header() {
             >
               <img
                 src="/brand/lujain-horizontal-black.svg"
-                alt="LOJAIN"
+                alt="LUJAIN"
                 className="brand-svg-logo"
                 style={{ height: '32px', width: 'auto' }}
               />
@@ -221,7 +221,7 @@ export default function Header() {
               <span></span>
             </button>
 
-            <Link href="/" className="nav-brand" aria-label="LOJAIN Atelier Home">
+            <Link href="/" className="nav-brand" aria-label="LUJAIN Atelier Home">
               <span className="brand-lockup">
                 <img
                   src="/brand/lujain-symbol-black.svg"
@@ -229,7 +229,7 @@ export default function Header() {
                   className="brand-symbol"
                   aria-hidden="true"
                 />
-                <span className="brand-wordmark">LOJAIN</span>
+                <span className="brand-wordmark">LUJAIN</span>
               </span>
             </Link>
           </div>
@@ -299,7 +299,7 @@ export default function Header() {
 
             <button
               type="button"
-              className="nav-icon-btn"
+              className={`nav-icon-btn nav-wishlist-btn ${wishlistSlugs.length > 0 ? 'has-items' : ''}`}
               aria-label="Saved Wishlist"
               onClick={() => setIsWishlistOpen(true)}
               style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, position: 'relative' }}
@@ -318,7 +318,7 @@ export default function Header() {
 
             <button
               type="button"
-              className="nav-icon-btn"
+              className={`nav-icon-btn nav-cart-btn ${cartCount > 0 ? 'has-items' : ''}`}
               aria-label="Shopping bag"
               onClick={() => setIsCartOpen(true)}
               style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, position: 'relative' }}

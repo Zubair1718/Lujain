@@ -1,13 +1,14 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { CURRENCIES, CurrencyCode, buildWhatsAppUrl } from "@/data/catalog";
 import { useStore } from "./StoreContext";
 
 export default function FloatingWidgets() {
-  const { currency, setCurrency } = useStore();
+  const { currency, setCurrency, lang, setLang } = useStore();
   const [open, setOpen] = useState(false);
+  const [langDismissed, setLangDismissed] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const activeCurrency =
@@ -70,6 +71,42 @@ export default function FloatingWidgets() {
           />
         </button>
       </div>
+
+      {/* Mobile-Only Floating Language Pill (Dismissible) */}
+      {!langDismissed && (
+        <div
+          className="md:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1 bg-white/95 backdrop-blur-md border border-[#DDE2EC] shadow-[0_4px_18px_rgba(14,16,21,0.12)] rounded-full p-1"
+          role="group"
+          aria-label="Language switcher"
+        >
+          <button
+            type="button"
+            onClick={() => setLang("en")}
+            className={`px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wider transition-colors cursor-pointer ${
+              lang === "en" ? "bg-[#0E1015] text-white" : "text-[#6E7687]"
+            }`}
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            onClick={() => setLang("ar")}
+            className={`px-2.5 py-1 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${
+              lang === "ar" ? "bg-[#0E1015] text-white" : "text-[#6E7687]"
+            }`}
+          >
+            عر
+          </button>
+          <button
+            type="button"
+            onClick={() => setLangDismissed(true)}
+            aria-label="Hide language switcher"
+            className="w-6 h-6 rounded-full flex items-center justify-center text-[#6E7687] hover:text-[#0E1015] hover:bg-[#F2F4F7] transition-colors cursor-pointer"
+          >
+            <X className="w-3 h-3" />
+          </button>
+        </div>
+      )}
 
       {/* Bottom-Right Floating WhatsApp Button matching Shaira */}
       <a

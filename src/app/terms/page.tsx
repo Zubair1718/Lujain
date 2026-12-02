@@ -5,7 +5,7 @@ import { ArrowLeft, Scale } from "lucide-react";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions | LUJAIN DUBAI | لجين دبي",
+  title: "Terms and Conditions | LUJAIN DUBAI | لُوجَين دبي",
   description:
     "Terms and Conditions governing handcrafted and bespoke garment orders, delivery, and customer service for Lujain Dubai.",
 };

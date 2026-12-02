@@ -313,7 +313,7 @@ export async function sendOrderConfirmationToCustomer(data: OrderEmailData) {
     const result = await resend.emails.send({
       from: "Lujain Atelier <onboarding@resend.dev>",
       to: [data.customer.email],
-      subject: `Order Confirmation: ${data.orderNumber} | LOJAIN ATELIER`,
+      subject: `Order Confirmation: ${data.orderNumber} | LUJAIN ATELIER`,
       html: emailHtml,
     });
 

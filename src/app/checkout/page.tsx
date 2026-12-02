@@ -108,8 +108,8 @@ export default function CheckoutPage() {
               </h1>
               <p style={{ fontSize: "14px", color: "#6E7687", lineHeight: 1.6, marginBottom: "24px" }}>
                 {isAr
-                  ? "شكراً لاختياركِ لُجَيْن. سيتواصل معكِ كونسيرج الدار عبر واتساب لتأكيد تفاصيل المقاس وموعد التسليم."
-                  : "Thank you for choosing LOJAIN. Our atelier concierge will contact you via WhatsApp to confirm sizing details and delivery schedule."}
+                  ? "شكراً لاختياركِ لُوجَين. سيتواصل معكِ كونسيرج الدار عبر واتساب لتأكيد تفاصيل المقاس وموعد التسليم."
+                  : "Thank you for choosing LUJAIN. Our atelier concierge will contact you via WhatsApp to confirm sizing details and delivery schedule."}
               </p>
               <div style={{ padding: "16px", backgroundColor: "#FAFAFC", border: "1px solid #DDE2EC", borderRadius: "8px", fontSize: "13px", color: "#6E7687", marginBottom: "32px", textAlign: isAr ? "right" : "left" }}>
                 <p style={{ margin: "0 0 6px" }}>
