@@ -113,8 +113,10 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
   en: {
     announcement:
       '✧ Bespoke Couture & Ready-to-Wear · Complimentary UAE Delivery over <strong>AED 250</strong> · Split in 4 with <strong>Tabby</strong>',
+    nav_collections: 'Collections',
     nav_bespoke: 'Bespoke Atelier',
     nav_rtw: 'Ready to Wear',
+    nav_contact: 'Contact',
     nav_silhouettes: 'Silhouettes',
     nav_story: 'The Atelier',
     brand_sub: 'Liquid Silver · <span class="arabic-inline">لُجَيْن</span>',
@@ -174,8 +176,10 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
   ar: {
     announcement:
       '✧ خياطة وتفصيل راقٍ وتصاميم جاهزة · توصيل مجاني داخل الإمارات للطلبات فوق <strong>250 درهم</strong> · قسّميها على 4 دفعات مع <strong>تابي</strong>',
+    nav_collections: 'التشكيلات',
     nav_bespoke: 'دار التفصيل',
     nav_rtw: 'التصاميم الجاهزة',
+    nav_contact: 'التواصل',
     nav_silhouettes: 'القصّات',
     nav_story: 'الدار وقصتها',
     brand_sub: 'الفضة السائلة · <span class="arabic-inline">لُجَيْن</span>',
@@ -647,7 +651,6 @@ export default function HomeClient({ bodyHtml }: { bodyHtml: string }) {
         .stagger-2 { transition-delay: 0.16s; }
         .stagger-3 { transition-delay: 0.24s; }
         .stagger-4 { transition-delay: 0.32s; }
-        .brand-svg-logo { height: 32px; width: auto; display: inline-block; }
         .footer-svg-logo { height: 30px; width: auto; display: inline-block; margin-bottom: 12px; }
       `}</style>
       <div suppressHydrationWarning dangerouslySetInnerHTML={{ __html: bodyHtml }} />

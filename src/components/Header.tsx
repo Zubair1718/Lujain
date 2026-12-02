@@ -171,7 +171,7 @@ export default function Header() {
                     textDecoration: 'none',
                   }}
                 >
-                  {lang === 'ar' ? 'التواصل والصالون' : 'Contact & Salon'}
+                  {lang === 'ar' ? 'التواصل' : 'Contact'}
                 </Link>
               </li>
             </ul>
@@ -207,7 +207,7 @@ export default function Header() {
       ════════════════════════════════════════════════════ */}
       <header className="nav" role="banner">
         <div className="nav-container">
-          {/* Left: Mobile button + Desktop Menu */}
+          {/* Left: Mobile button + Official Brand Logo */}
           <div className="nav-left">
             <button
               className="mobile-menu-btn"
@@ -221,59 +221,62 @@ export default function Header() {
               <span></span>
             </button>
 
-            <nav className="nav-menu" aria-label="Primary navigation">
-              {/* Collections with Dropdown */}
-              <div className="nav-item has-dropdown">
-                <Link href="/collections" data-i18n="nav_collections">
-                  {lang === 'ar' ? 'التشكيلات' : 'Collections'}
-                  <svg className="dropdown-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
-                </Link>
-                <div className="dropdown-menu">
-                  <Link href="/collections" className="dropdown-link">
-                    {lang === 'ar' ? 'جميع التصاميم' : 'All Creations'}
-                  </Link>
-                  <div className="dropdown-divider"></div>
-                  <Link href="/collections?cat=Jalabiyas" className="dropdown-link">
-                    {lang === 'ar' ? 'جلابيات مفصلة' : 'Bespoke Jalabiyas'}
-                  </Link>
-                  <Link href="/collections?cat=Moroccan+Kaftans" className="dropdown-link">
-                    {lang === 'ar' ? 'قفاطين مغربية' : 'Moroccan Kaftans'}
-                  </Link>
-                  <Link href="/collections?cat=Cape+Sets" className="dropdown-link">
-                    {lang === 'ar' ? 'أطقم كيب حرير' : 'Silk Cape Sets'}
-                  </Link>
-                  <Link href="/collections?cat=Evening+Gown" className="dropdown-link">
-                    {lang === 'ar' ? 'فساتين سهرة' : 'Evening Gowns'}
-                  </Link>
-                </div>
-              </div>
-
-              <Link href="/#bespoke-atelier" data-i18n="nav_bespoke">
-                {lang === 'ar' ? 'دار التفصيل الخاص' : 'Bespoke Atelier'}
-              </Link>
-              <Link href="/collections" data-i18n="nav_rtw">
-                {lang === 'ar' ? 'التصاميم الجاهزة' : 'Ready to Wear'}
-              </Link>
-              <Link href="/contact" data-i18n="nav_contact">
-                {lang === 'ar' ? 'التواصل والصالون' : 'Contact & Salon'}
-              </Link>
-            </nav>
+            <Link href="/" className="nav-brand" aria-label="LOJAIN Atelier Home">
+              <span className="brand-lockup">
+                <img
+                  src="/brand/lujain-symbol-black.svg"
+                  alt=""
+                  className="brand-symbol"
+                  aria-hidden="true"
+                />
+                <span className="brand-wordmark">LOJAIN</span>
+              </span>
+            </Link>
           </div>
 
-          {/* Center: Official Brand Logo SVG */}
-          <Link href="/" className="nav-brand" aria-label="LOJAIN Atelier Home">
-            <img
-              src="/brand/lujain-horizontal-black.svg"
-              alt="LOJAIN DUBAI"
-              className="brand-svg-logo"
-              style={{ height: "32px", width: "auto" }}
-            />
-            <span className="brand-sub" data-i18n="brand_sub">
-              {lang === 'ar' ? 'الفضة السائلة · لُجَيْن' : 'Liquid Silver · لُجَيْن'}
-            </span>
-          </Link>
+          {/* Center: Desktop Menu */}
+          <nav className="nav-menu" aria-label="Primary navigation">
+            {/* Collections with Dropdown */}
+            <div className="nav-item has-dropdown">
+              <Link href="/collections">
+                <span data-i18n="nav_collections">{lang === 'ar' ? 'التشكيلات' : 'Collections'}</span>
+                <svg className="dropdown-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </Link>
+              <div className="dropdown-menu">
+                <Link href="/collections" className="dropdown-link">
+                  {lang === 'ar' ? 'جميع التصاميم' : 'All Creations'}
+                </Link>
+                <div className="dropdown-divider"></div>
+                <Link href="/collections?cat=Jalabiyas" className="dropdown-link">
+                  {lang === 'ar' ? 'جلابيات مفصلة' : 'Bespoke Jalabiyas'}
+                </Link>
+                <Link href="/collections?cat=Moroccan+Kaftans" className="dropdown-link">
+                  {lang === 'ar' ? 'قفاطين مغربية' : 'Moroccan Kaftans'}
+                </Link>
+                <Link href="/collections?cat=Cape+Sets" className="dropdown-link">
+                  {lang === 'ar' ? 'أطقم كيب حرير' : 'Silk Cape Sets'}
+                </Link>
+                <Link href="/collections?cat=Evening+Gown" className="dropdown-link">
+                  {lang === 'ar' ? 'فساتين سهرة' : 'Evening Gowns'}
+                </Link>
+              </div>
+            </div>
+
+            <Link href="/#bespoke-atelier" data-i18n="nav_bespoke">
+              {lang === 'ar' ? 'دار التفصيل' : 'Bespoke Atelier'}
+            </Link>
+            <Link href="/collections" data-i18n="nav_rtw">
+              {lang === 'ar' ? 'التصاميم الجاهزة' : 'Ready to Wear'}
+            </Link>
+            <Link href="/#the-atelier" data-i18n="nav_story">
+              {lang === 'ar' ? 'الدار وقصتها' : 'The Atelier'}
+            </Link>
+            <Link href="/contact" data-i18n="nav_contact">
+              {lang === 'ar' ? 'التواصل' : 'Contact'}
+            </Link>
+          </nav>
 
           {/* Right: Lang, Wishlist, Cart */}
           <div className="nav-right">

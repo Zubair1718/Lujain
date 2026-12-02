@@ -144,7 +144,7 @@
               style="font-size: 13px; color: #6E7687;">— Cape Sets</a></li>
           <li><a href="/#bespoke-atelier" onclick="closeMenu()" data-i18n="nav_bespoke">Bespoke Atelier</a></li>
           <li><a href="/collections" onclick="closeMenu()" data-i18n="nav_rtw">Ready to Wear</a></li>
-          <li><a href="/contact" onclick="closeMenu()">Contact &amp; Salon</a></li>
+          <li><a href="/contact" onclick="closeMenu()" data-i18n="nav_contact">Contact</a></li>
         </ul>
       </div>
       <div class="drawer-footer">
@@ -168,44 +168,45 @@
   <header class="nav" role="banner">
     <div class="nav-container">
 
-      <!-- Left: Mobile button + Desktop Menu -->
+      <!-- Left: Mobile button + Official Brand Logo -->
       <div class="nav-left">
         <button class="mobile-menu-btn" id="hamburgerBtn" onclick="toggleMenu()" aria-label="Toggle navigation menu"
           aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
 
-        <nav class="nav-menu" aria-label="Primary navigation">
-          <div class="nav-item has-dropdown">
-            <a href="/collections" data-i18n="nav_collections">
-              Collections
-              <svg class="dropdown-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </a>
-            <div class="dropdown-menu hidden absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-1 ring-1 ring-black ring-opacity-5 z-20">
-              <a href="/collections" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors">All Creations</a>
-              <div class="dropdown-divider"></div>
-              <a href="/collections?cat=Jalabiyas" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors">Bespoke Jalabiyas</a>
-              <a href="/collections?cat=Moroccan+Kaftans" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition-colors">Moroccan Kaftans</a>
-              <a href="/collections?cat=Cape+Sets" class="dropdown-link">Silk Cape Sets</a>
-              <a href="/collections?cat=Evening+Gown" class="dropdown-link">Evening Gowns</a>
-            </div>
-          </div>
-          <a href="/#bespoke-atelier" data-i18n="nav_bespoke">Bespoke Atelier</a>
-          <a href="/collections" data-i18n="nav_rtw">Ready to Wear</a>
-          <a href="/contact" data-i18n="nav_contact">Contact &amp; Salon</a>
-        </nav>
+        <a href="/" class="nav-brand" aria-label="LOJAIN Atelier Home">
+          <span class="brand-lockup">
+            <img src="/brand/lujain-symbol-black.svg" alt="" class="brand-symbol" aria-hidden="true" />
+            <span class="brand-wordmark">LOJAIN</span>
+          </span>
+        </a>
       </div>
 
-      <!-- Center: Official Brand Logo SVG -->
-      <a href="/" class="nav-brand" aria-label="LOJAIN Atelier Home">
-        <img src="/brand/lujain-horizontal-black.svg" alt="LOJAIN DUBAI" class="brand-svg-logo" />
-        <span class="brand-sub" data-i18n="brand_sub">
-          Liquid Silver · <span class="arabic-inline">لُجَيْن</span>
-        </span>
-      </a>
+      <!-- Center: Desktop Navigation -->
+      <nav class="nav-menu" aria-label="Primary navigation">
+        <div class="nav-item has-dropdown">
+          <a href="/collections">
+            <span data-i18n="nav_collections">Collections</span>
+            <svg class="dropdown-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.75" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </a>
+          <div class="dropdown-menu">
+            <a href="/collections" class="dropdown-link">All Creations</a>
+            <div class="dropdown-divider"></div>
+            <a href="/collections?cat=Jalabiyas" class="dropdown-link">Bespoke Jalabiyas</a>
+            <a href="/collections?cat=Moroccan+Kaftans" class="dropdown-link">Moroccan Kaftans</a>
+            <a href="/collections?cat=Cape+Sets" class="dropdown-link">Silk Cape Sets</a>
+            <a href="/collections?cat=Evening+Gown" class="dropdown-link">Evening Gowns</a>
+          </div>
+        </div>
+        <a href="/#bespoke-atelier" data-i18n="nav_bespoke">Bespoke Atelier</a>
+        <a href="/collections" data-i18n="nav_rtw">Ready to Wear</a>
+        <a href="/#the-atelier" data-i18n="nav_story">The Atelier</a>
+        <a href="/contact" data-i18n="nav_contact">Contact</a>
+      </nav>
 
       <!-- Right: Lang, Wishlist, Cart -->
       <div class="nav-right">
