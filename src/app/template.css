@@ -1348,45 +1348,44 @@ button {
 
 /* ─── THE ATELIER EDITORIAL ──────────────────────────── */
 .atelier-editorial {
-  padding: var(--space-xl) var(--space-lg);
+  padding: 44px var(--space-lg);
   max-width: var(--container-max);
   margin: 0 auto;
 }
 
 .atelier-banner {
-  background: var(--obsidian);
+  background: radial-gradient(circle at 50% 0%, rgba(197, 160, 89, 0.14), transparent 60%),
+              linear-gradient(135deg, #0E1015 0%, #151922 100%);
+  border: 1px solid rgba(197, 160, 89, 0.22);
   border-radius: 16px;
   overflow: hidden;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: stretch;
-  min-height: 560px;
 }
 
 .atelier-content {
-  padding: 72px 64px;
+  padding: 56px 40px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  align-items: center;
+  text-align: center;
   color: var(--white);
 }
 
 .atelier-eyebrow {
   display: block;
   font-size: 10.5px;
-  letter-spacing: 4px;
+  letter-spacing: 3.5px;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.65);
-  margin-bottom: 20px;
+  color: var(--gold);
+  margin-bottom: 14px;
   font-weight: 600;
 }
 
 .atelier-title {
   font-family: var(--font-display);
-  font-size: clamp(36px, 4vw, 56px);
+  font-size: clamp(32px, 3.8vw, 50px);
   font-weight: 400;
   line-height: 1.08;
-  margin-bottom: 24px;
+  margin: 0 0 18px;
   color: var(--white);
 }
 
@@ -1399,34 +1398,19 @@ button {
 }
 
 .atelier-desc {
-  font-size: 14.5px;
-  color: rgba(255, 255, 255, 0.75);
-  line-height: 1.85;
+  font-size: 15.5px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.75;
   font-weight: 300;
-  margin-bottom: 36px;
-  max-width: 480px;
+  max-width: 620px;
+  margin: 0 0 30px;
 }
 
 .atelier-cta-row {
   display: flex;
-  gap: 16px;
+  justify-content: center;
+  gap: 14px;
   flex-wrap: wrap;
-}
-
-.atelier-visual {
-  position: relative;
-  overflow: hidden;
-}
-
-.atelier-visual img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.8s var(--ease-luxury);
-}
-
-.atelier-banner:hover .atelier-visual img {
-  transform: scale(1.03);
 }
 
 /* ─── QUIET LUXURY FOOTER ────────────────────────────── */
@@ -1600,8 +1584,8 @@ footer {
   .pillars-grid { grid-template-columns: 1fr; }
   .pillar-card { min-height: 420px; }
   .category-grid { grid-template-columns: repeat(2, 1fr); }
-  .atelier-banner { grid-template-columns: 1fr; }
-  .atelier-visual { min-height: 380px; }
+  .atelier-header-row { grid-template-columns: 1fr; gap: 16px; }
+  .atelier-pillars { grid-template-columns: 1fr; gap: 14px; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
 }
 
@@ -1644,7 +1628,7 @@ footer {
     left: 10px;
   }
 
-  .atelier-content { padding: 44px 24px; }
+  .atelier-content { padding: 32px 22px; gap: 22px; }
   .footer-inner { grid-template-columns: 1fr; gap: 36px; }
   .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
 }

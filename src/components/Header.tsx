@@ -196,9 +196,9 @@ export default function Header() {
       ════════════════════════════════════════════════════ */}
       <aside className="announcement-bar" data-i18n="announcement">
         {lang === 'ar' ? (
-          <>✧ خياطة وتفصيل راقٍ وتصاميم جاهزة · توصيل مجاني داخل الإمارات للطلبات فوق <strong>250 درهم</strong> · قسّميها على 4 دفعات مع <strong>تابي</strong></>
+          <>خياطة وتفصيل راقٍ وتصاميم جاهزة · توصيل مجاني داخل الإمارات للطلبات فوق <strong>250 درهم</strong> · قسّميها على 4 دفعات مع <strong>تابي</strong></>
         ) : (
-          <>✧ Bespoke Couture &amp; Ready-to-Wear · Complimentary UAE Delivery over <strong>AED 250</strong> · Split in 4 with <strong>Tabby</strong></>
+          <>Bespoke Couture &amp; Ready-to-Wear · Complimentary UAE Delivery over <strong>AED 250</strong> · Split in 4 with <strong>Tabby</strong></>
         )}
       </aside>
 

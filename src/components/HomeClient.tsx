@@ -112,7 +112,7 @@ const HERO_SLIDES_DATA = [
 const TRANSLATIONS: Record<Language, Record<string, string>> = {
   en: {
     announcement:
-      '✧ Bespoke Couture & Ready-to-Wear · Complimentary UAE Delivery over <strong>AED 250</strong> · Split in 4 with <strong>Tabby</strong>',
+      'Bespoke Couture & Ready-to-Wear · Complimentary UAE Delivery over <strong>AED 250</strong> · Split in 4 with <strong>Tabby</strong>',
     nav_collections: 'Collections',
     nav_bespoke: 'Bespoke Atelier',
     nav_rtw: 'Ready to Wear',
@@ -144,11 +144,11 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     prod_subtitle: 'The Curated Capsule',
     prod_title: 'Recent Atelier Releases',
     prod_view_all: 'Explore Full Collection',
-    atelier_eyebrow: 'The Essence of Lojain · لُجَيْن',
+    atelier_eyebrow: 'The Essence of Lujain · لُجَيْن',
     atelier_title: 'Woven in <span class="silver-word">Molten Silver</span>',
     atelier_desc:
-      'Derived from the classical Arabic word for radiant, fluid silver, Lojain was established in Dubai Design District (d3) to reimagine modern modesty. We engineer garments that hold their architecture while floating with effortless grace.',
-    atelier_btn_whatsapp: 'WhatsApp VIP Concierge',
+      'Named after the classical Arabic word for pure, radiant silver, Lujain was born in Dubai Design District to craft modest couture that holds its architecture while moving like liquid silk.',
+    atelier_btn_origin: 'Discover Our Origin →',
     atelier_btn_location: 'Visit d3 Atelier',
     f_desc:
       'Dubai Design District (d3), UAE. Bespoke modest couture engineered with fluid silver textures and meticulous tailoring.',
@@ -175,7 +175,7 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
   },
   ar: {
     announcement:
-      '✧ خياطة وتفصيل راقٍ وتصاميم جاهزة · توصيل مجاني داخل الإمارات للطلبات فوق <strong>250 درهم</strong> · قسّميها على 4 دفعات مع <strong>تابي</strong>',
+      'خياطة وتفصيل راقٍ وتصاميم جاهزة · توصيل مجاني داخل الإمارات للطلبات فوق <strong>250 درهم</strong> · قسّميها على 4 دفعات مع <strong>تابي</strong>',
     nav_collections: 'التشكيلات',
     nav_bespoke: 'دار التفصيل',
     nav_rtw: 'التصاميم الجاهزة',
@@ -210,8 +210,8 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     atelier_eyebrow: 'أصل التسمية · لُجَيْن',
     atelier_title: 'منسوجة من <span class="silver-word">الفضة السائلة</span>',
     atelier_desc:
-      'مستوحاة من كلمة «لُجَيْن» في لغة الضاد والتي تعني الفضة النقية اللامعة. تأسست الدار في حي دبي للتصميم (d3) لتقدم مفهوماً راقياً للأناقة المحتشمة، حيث تجتمع أصالة الحِرفة مع خفة الأقمشة الفضية.',
-    atelier_btn_whatsapp: 'محادثة خاصة عبر واتساب',
+      'مستوحاة من كلمة «لُجَيْن» التي تعني الفضة النقية اللامعة، تأسست الدار في حي دبي للتصميم لتبتكر أزياء محتشمة تجمع بين البنية المتقنة وانسياب الحرير.',
+    atelier_btn_origin: 'اكتشفي قصة الدار ←',
     atelier_btn_location: 'زيارة صالون d3 دبي',
     f_desc:
       'حي دبي للتصميم (d3)، الإمارات. أزياء راقية ومحتشمة تُصنع بأقمشة فضية انسيابية وحياكة فائقة الدقة.',

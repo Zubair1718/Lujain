@@ -96,7 +96,7 @@ export default function Footer() {
         <div className="footer-col">
           <h5>{isAr ? 'دار لُجَيْن' : 'The Atelier'}</h5>
           <ul>
-            <li><Link href="/#the-atelier">{isAr ? 'قصة معنى اسم لُجَيْن' : 'The Origin of Lojain'}</Link></li>
+            <li><Link href="/atelier">{isAr ? 'قصة معنى اسم لُجَيْن' : 'The Origin of Lojain'}</Link></li>
             <li><Link href="/faq">{isAr ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}</Link></li>
             <li><Link href="/contact">{isAr ? 'صالون دبي الرئيسي' : 'Dubai Flagship Salon'}</Link></li>
             <li><Link href="/privacy">{isAr ? 'سياسة الخصوصية' : 'Privacy Policy'}</Link></li>
