@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://lujaindubai.com"),
   title: "Luxury Womenswear & Gulf Couture | LUJAIN DUBAI",
   description:
-    "Explore Lujain Dubai's handcrafted Gulf womenswear — bespoke Jalabiyas, Moroccan Kaftans, and Silk Cape Sets tailored in the UAE. Ready to wear and made to measure.",
+    "Explore Lujain Dubai's handcrafted Gulf womenswear, bespoke Jalabiyas, Moroccan Kaftans, and Silk Cape Sets tailored in the UAE. Ready to wear and made to measure.",
   keywords: [
     "Lujain Dubai",
     "Luxury Womenswear UAE",

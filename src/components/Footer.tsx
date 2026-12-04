@@ -19,7 +19,7 @@ export default function Footer() {
             className="footer-svg-logo"
             style={{ height: '24px', width: 'auto', display: 'inline-block', marginBottom: '12px' }}
           />
-          <span className="footer-brand-arabic">لُوجَين — أزياء راقية ومحتشمة</span>
+          <span className="footer-brand-arabic">لُوجَين · أزياء راقية ومحتشمة</span>
           <p className="footer-brand-p">
             {isAr
               ? 'حي دبي للتصميم (d3)، الإمارات العربية المتحدة. أزياء محتشمة فاخرة مُصممة بتفاصيل فضية انسيابية وخياطة متقنة.'
@@ -110,8 +110,8 @@ export default function Footer() {
       <div className="footer-bottom">
         <p>
           {isAr
-            ? '© 2026 شركة لُوجَين للأزياء الفاخرة ذ.م.م — مسجلة في دبي، الإمارات 🇦🇪'
-            : '© 2026 LUJAIN Luxury Apparel LLC — Registered in Dubai, UAE 🇦🇪'}
+            ? '© 2026 شركة لُوجَين للأزياء الفاخرة ذ.م.م · مسجلة في دبي، الإمارات 🇦🇪'
+            : '© 2026 LUJAIN Luxury Apparel LLC · Registered in Dubai, UAE 🇦🇪'}
         </p>
         <div className="footer-payments">
           <span className="payment-pill">Visa</span>

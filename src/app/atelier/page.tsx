@@ -31,7 +31,7 @@ export default function AtelierOriginPage() {
             <p className="text-sm md:text-base text-white/75 max-w-2xl mx-auto leading-relaxed font-light">
               {isAr
                 ? 'في اللغة العربية الفصحى، «لُوجَين» هو الاسم الأصيل للفضة النقية السائلة التي تعكس الضوء برقة واتزان. من حي دبي للتصميم (d3)، تأسست دار لُوجَين لتمنح الأناقة المحتشمة حضوراً معمارياً وانسيابيةً خالدة.'
-                : 'In classical Arabic, “Lujain” (لُوجَين) is the poetic word for pure, molten silver—precious metal that catches light with quiet grace. Founded in Dubai Design District (d3), our atelier reimagines modest couture with architectural precision and liquid movement.'}
+                : 'In classical Arabic, “Lujain” (لُوجَين) is the poetic word for pure, molten silver, a precious metal that catches light with quiet grace. Founded in Dubai Design District (d3), our atelier reimagines modest couture with architectural precision and liquid movement.'}
             </p>
           </div>
         </section>
@@ -63,7 +63,7 @@ export default function AtelierOriginPage() {
               <p className="text-sm text-[#4B5262] leading-relaxed">
                 {isAr
                   ? 'نختار الكريب الياباني الفاخر، وحرير التوت الطبيعي، والكتان المنسوج بعناية، مع تطريزات يدوية بخيوط الزري والكريستال واللؤلؤ.'
-                  : 'We source fluid Japanese matte crepes, 100% mulberry silks, and tailored linens—finished by hand with sterling-toned zari piping, crystal plackets, and pearl clusters.'}
+                  : 'We source fluid Japanese matte crepes, 100% mulberry silks, and tailored linens, finished by hand with sterling-toned zari piping, crystal plackets, and pearl clusters.'}
               </p>
             </article>
 

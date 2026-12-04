@@ -215,8 +215,8 @@ export default function ContactPage() {
 
                   <div>
                     <p style={{ margin: "0 0 2px", fontWeight: 600, color: "#0E1015" }}>{isAr ? "أوقات الصالون" : "Salon Hours"}</p>
-                    <p style={{ margin: "0 0 2px" }}>{isAr ? "السبت – الخميس: 10:00 ص – 9:00 م" : "Saturday – Thursday: 10:00 AM – 9:00 PM"}</p>
-                    <p style={{ margin: 0 }}>{isAr ? "الجمعة: 2:00 م – 9:00 م (بموعد خاص مسبق)" : "Friday: 2:00 PM – 9:00 PM (By Private Appointment)"}</p>
+                    <p style={{ margin: "0 0 2px" }}>{isAr ? "السبت إلى الخميس: 10:00 ص إلى 9:00 م" : "Saturday to Thursday: 10:00 AM to 9:00 PM"}</p>
+                    <p style={{ margin: 0 }}>{isAr ? "الجمعة: 2:00 م إلى 9:00 م (بموعد خاص مسبق)" : "Friday: 2:00 PM to 9:00 PM (By Private Appointment)"}</p>
                   </div>
 
                   <div>

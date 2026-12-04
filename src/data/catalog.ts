@@ -91,7 +91,7 @@ export const PRODUCTS: Product[] = [
     fabric: "Structured Japanese Crepe with Silk Organza Facing",
     embroidery: "Hand-Embroidered Silver Crystal Bugle Beads & Metallic Needlework",
     silhouette: "Dramatic Draped Bisht With Engineered Side Venting",
-    dispatch: "48–72 Hours Dispatch (Ready Wear) · 10 Days (Bespoke)",
+    dispatch: "48 to 72 Hours Dispatch (Ready Wear) · 10 Days (Bespoke)",
     description:
       "Individually hand-set silver crystal bugle beads trace the placket of this midnight-obsidian silhouette, engineered for effortless drape and fluid Gulf ceremonial movement.",
     bestsellerRank: 1,
@@ -114,7 +114,7 @@ export const PRODUCTS: Product[] = [
     fabric: "Heavy Crepe Silk & Lightweight Chiffon Lining",
     embroidery: "Hand-Strung Pearls, Silver Diamanté & Delicate Scalloped Collar Work",
     silhouette: "Tailored Regal Column Jalabiya With Split Hem",
-    dispatch: "48–72 Hours Dispatch (Ready Wear) · 10 Days (Bespoke)",
+    dispatch: "48 to 72 Hours Dispatch (Ready Wear) · 10 Days (Bespoke)",
     description:
       "Sculpted from luminous bone-ivory crepe, the Ivory Noor Jalabiya pairs ceremonial restraint with silver crystal embellishment cascading from neckline to cuff.",
     bestsellerRank: 2,
@@ -138,7 +138,7 @@ export const PRODUCTS: Product[] = [
     fabric: "Pure Emerald Satin Silk & Silk Organza Cape",
     embroidery: "Antique Gold Zardozi, Faceted Crystals & Floral Vine Borders",
     silhouette: "Two-Piece Draped Cape Over Embroidered Column Kaftan",
-    dispatch: "Made to Measure · 7–10 Days Atelier Craft",
+    dispatch: "Made to Measure · 7 to 10 Days Atelier Craft",
     description:
       "Regal forest-emerald silk anchored by an ornate cathedral-shaped bodice panel of antique gold threads and crystal leaves, finished with a flowing organza cape edged in scalloped botanical embroidery.",
     bestsellerRank: 3,
@@ -163,7 +163,7 @@ export const PRODUCTS: Product[] = [
     fabric: "Printed Silk Organza & Crepe Slip",
     embroidery: "Hand-Beaded Silver Bugle Beads, Pastel Sequins & Crystal Trim",
     silhouette: "Belted Flowing A-Line Jalabiya With Bell Sleeves",
-    dispatch: "48–72 Hours Dispatch (Ready Wear) · 10 Days (Bespoke)",
+    dispatch: "48 to 72 Hours Dispatch (Ready Wear) · 10 Days (Bespoke)",
     description:
       "Tailored from translucent powder-blue floral organza layered over soft crepe silk, the Alya Jalabiya showcases dense silver and blush-toned beadwork framing the neckline, waist belt, and scalloped cuffs.",
     bestsellerRank: 4,
@@ -211,7 +211,7 @@ export const PRODUCTS: Product[] = [
     fabric: "Pistachio Crepe Silk & Embroidered French Tulle",
     embroidery: "Hand-Sewn Gold Dabka, Seed Pearls & Trailing Vine Sequins",
     silhouette: "Full-Length Flowing Cape Jalabiya With Heavily Encrusted Cuffs",
-    dispatch: "48–72 Hours Dispatch (Ready Wear) · 10 Days (Bespoke)",
+    dispatch: "48 to 72 Hours Dispatch (Ready Wear) · 10 Days (Bespoke)",
     description:
       "Luminous pastel pistachio silk framed by a sheer tulle cape cascading with delicate gold-leaf vines. The bodice and elongated cuffs are richly encrusted with pearls and champagne crystals.",
     bestsellerRank: 6,
@@ -259,7 +259,7 @@ export const PRODUCTS: Product[] = [
     fabric: "Dusty Mauve Satin Silk & Illusion Tulle",
     embroidery: "Twin-Tone Gold & Silver Mirror Crystals, Bugle Beads & Sequins",
     silhouette: "Belted Ceremonial Kaftan With Draped Sheer Side Panels",
-    dispatch: "48–72 Hours Dispatch (Ready Wear) · 10 Days (Bespoke)",
+    dispatch: "48 to 72 Hours Dispatch (Ready Wear) · 10 Days (Bespoke)",
     description:
       "Designed for evening majlis gatherings and celebrations, the Layla Bisht marries dusty-mauve silk with sculptural gold and silver crystal scrollwork along the bodice, belt, and vertical drape.",
     bestsellerRank: 8,
@@ -325,15 +325,15 @@ export const COLLECTION_HERO_META: Record<
 > = {
   ALL: {
     title: "WOMENSWEAR",
-    note: "Elevate your wardrobe with Lujain Dubai's curated Gulf couture — bespoke Jalabiyas, Moroccan Kaftans, and embroidered silk Cape Sets handcrafted in the UAE with pearl, crystal, and antique gold zardozi detailing. Available in standard ready-to-wear sizes (S–XL) or tailored to your exact measurements via our Ajman & Dubai atelier.",
+    note: "Elevate your wardrobe with Lujain Dubai's curated Gulf couture, bespoke Jalabiyas, Moroccan Kaftans, and embroidered silk Cape Sets handcrafted in the UAE with pearl, crystal, and antique gold zardozi detailing. Available in standard ready-to-wear sizes (S to XL) or tailored to your exact measurements via our Ajman & Dubai atelier.",
   },
   SALE: {
     title: "THE CELEBRATION EDIT · SALE",
-    note: "Discover limited-edition seasonal markdowns across our hand-beaded Jalabiyas and Moroccan Kaftans. Each piece retains Lujain Dubai's signature silk linings and artisanal crystal needlework with 48–72 hour UAE dispatch.",
+    note: "Discover limited-edition seasonal markdowns across our hand-beaded Jalabiyas and Moroccan Kaftans. Each piece retains Lujain Dubai's signature silk linings and artisanal crystal needlework with 48 to 72 hour UAE dispatch.",
   },
   "New Arrivals": {
     title: "NEW ARRIVALS",
-    note: "Introducing the newest silhouettes from Lujain Dubai — sheer printed organzas, twin-crystal mauve capes, and pearl-encrusted pistachio silks crafted for intimate receptions and festive evenings.",
+    note: "Introducing the newest silhouettes from Lujain Dubai, sheer printed organzas, twin-crystal mauve capes, and pearl-encrusted pistachio silks crafted for intimate receptions and festive evenings.",
   },
   Jalabiyas: {
     title: "JALABIYAS",
@@ -357,7 +357,7 @@ export const COLLECTION_HERO_META: Record<
   },
   "Lujain Classics": {
     title: "LUJAIN CLASSICS",
-    note: "Our most-requested signature silhouettes — timeless Gulf ceremonial designs perfected across seasons for effortless wearability and enduring poise.",
+    note: "Our most-requested signature silhouettes, timeless Gulf ceremonial designs perfected across seasons for effortless wearability and enduring poise.",
   },
   "72 Hours Dispatch": {
     title: "72 HOURS DISPATCH",

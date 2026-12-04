@@ -111,7 +111,7 @@ export default function Header() {
                   onClick={() => setIsMenuOpen(false)}
                   style={{ color: '#6E7687', fontSize: '13px', textDecoration: 'none' }}
                 >
-                  — {lang === 'ar' ? 'جلابيات مفصلة' : 'Bespoke Jalabiyas'}
+                  {lang === 'ar' ? 'جلابيات مفصلة' : 'Bespoke Jalabiyas'}
                 </Link>
               </li>
               <li style={{ paddingLeft: '12px' }}>
@@ -120,7 +120,7 @@ export default function Header() {
                   onClick={() => setIsMenuOpen(false)}
                   style={{ color: '#6E7687', fontSize: '13px', textDecoration: 'none' }}
                 >
-                  — {lang === 'ar' ? 'قفاطين مغربية' : 'Moroccan Kaftans'}
+                  {lang === 'ar' ? 'قفاطين مغربية' : 'Moroccan Kaftans'}
                 </Link>
               </li>
               <li style={{ paddingLeft: '12px' }}>
@@ -129,7 +129,7 @@ export default function Header() {
                   onClick={() => setIsMenuOpen(false)}
                   style={{ color: '#6E7687', fontSize: '13px', textDecoration: 'none' }}
                 >
-                  — {lang === 'ar' ? 'أطقم كيب حرير' : 'Cape Sets'}
+                  {lang === 'ar' ? 'أطقم كيب حرير' : 'Cape Sets'}
                 </Link>
               </li>
               <li>

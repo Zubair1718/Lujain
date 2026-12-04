@@ -1,4 +1,4 @@
-// HeroSection component – renders the hero slideshow
+// HeroSection component  to  renders the hero slideshow
 'use client';
 import React, { useEffect } from 'react';
 
@@ -19,7 +19,7 @@ export default function HeroSection() {
         <div className="hero-slide active" data-slide-index="0" aria-hidden="false">
           <img
             src="/images/catalog/midnight-bloom-primary.jpg"
-            alt="Bespoke Midnight Bloom Bisht — Made to Measure Dubai Atelier"
+            alt="Bespoke Midnight Bloom Bisht, Made to Measure Dubai Atelier"
             className="hero-slide-bg"
             loading="eager"
             fetchPriority="high"
@@ -30,7 +30,7 @@ export default function HeroSection() {
         <div className="hero-slide" data-slide-index="1" aria-hidden="true">
           <img
             src="/images/catalog/noor-champagne-primary.jpg"
-            alt="Noor Champagne Mulberry Silk Kaftan — Fluid Collection"
+            alt="Noor Champagne Mulberry Silk Kaftan, Fluid Collection"
             className="hero-slide-bg"
             loading="lazy"
           />
@@ -50,7 +50,7 @@ export default function HeroSection() {
         <div className="hero-slide" data-slide-index="3" aria-hidden="true">
           <img
             src="/images/catalog/mustard-kaftan-primary.jpg"
-            alt="Shams Saffron Botanical Organza Kaftan — Dubai d3 Ready to Wear"
+            alt="Shams Saffron Botanical Organza Kaftan, Dubai d3 Ready to Wear"
             className="hero-slide-bg"
             loading="lazy"
           />
@@ -80,7 +80,7 @@ export default function HeroSection() {
           <button
             className="hero-indicator-item active"
             onClick={() => {
-              // placeholder – real implementation resides in original JS
+              // placeholder  to  real implementation resides in original JS
             }}
             role="tab"
             aria-selected="true"
