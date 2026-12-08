@@ -230,9 +230,11 @@ function CollectionsContent() {
                   )}
                 </Link>
                 <span className={`product-badge ${p.edits?.includes("Couture") ? "bespoke" : "rtw"}`}>
-                  {p.edits?.includes("Couture")
-                    ? isAr ? "تفصيل خاص" : "Bespoke Order"
-                    : isAr ? "جاهز للارتداء" : "Ready to Wear"}
+                  {p.saleBadge
+                    ? p.saleBadge
+                    : p.edits?.includes("Couture")
+                      ? isAr ? "تفصيل خاص" : "Bespoke Order"
+                      : isAr ? "جاهز للارتداء" : "Ready to Wear"}
                 </span>
               </div>
               <div className="product-meta">
@@ -241,7 +243,14 @@ function CollectionsContent() {
                   <Link href={`/products/${p.slug}`} className="product-name">
                     {loc.title}
                   </Link>
-                  <div className="product-price">{formatPrice(p.priceAed, currency)}</div>
+                  <div className="product-price" style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
+                    <span>{formatPrice(p.priceAed, currency)}</span>
+                    {p.compareAtAed && p.compareAtAed > p.priceAed && (
+                      <span style={{ textDecoration: "line-through", color: "#8C93A3", fontSize: "12px", fontWeight: 400 }}>
+                        {formatPrice(p.compareAtAed, currency)}
+                      </span>
+                    )}
+                  </div>
                 </div>
                 <button
                   type="button"

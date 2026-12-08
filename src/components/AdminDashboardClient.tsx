@@ -24,6 +24,7 @@ import {
   Search,
   AlertCircle,
   ChevronRight,
+  Tag,
 } from "lucide-react";
 import { useStore } from "@/components/StoreContext";
 import type { ProductDbRow } from "@/lib/products";
@@ -132,12 +133,16 @@ export default function AdminDashboardClient({
   // New Product Form State
   const [showAddForm, setShowAddForm] = useState(false);
   const [savingProduct, setSavingProduct] = useState(false);
+  const [discountModalRow, setDiscountModalRow] = useState<ProductDbRow | null>(null);
+  const [discountInput, setDiscountInput] = useState("");
+  const [savingDiscount, setSavingDiscount] = useState(false);
   const [formState, setFormState] = useState({
     title: "",
     subtitle: "",
     category: "Jalabiyas",
     collectionEdit: "New Arrivals",
     priceAed: "",
+    discountPercent: "",
     color: "Obsidian Black",
     fabric: "Pure Silk & Chiffon",
     leadTime: "Made to Measure · 7 to 10 Days",
@@ -306,6 +311,7 @@ export default function AdminDashboardClient({
         body: JSON.stringify({
           ...formState,
           priceAed: Number(formState.priceAed),
+          discountPercent: formState.discountPercent ? Number(formState.discountPercent) : 0,
         }),
       });
       const json = await res.json();
@@ -319,6 +325,7 @@ export default function AdminDashboardClient({
         category: "Jalabiyas",
         collectionEdit: "New Arrivals",
         priceAed: "",
+        discountPercent: "",
         color: "Obsidian Black",
         fabric: "Pure Silk & Chiffon",
         leadTime: "Made to Measure · 7 to 10 Days",
@@ -357,6 +364,61 @@ export default function AdminDashboardClient({
       setProductRows((prev) => prev.filter((r) => r.id !== row.id));
       setStatusMessage("Product removed.");
       await refreshProducts();
+    }
+  };
+
+  const handleApplyDiscount = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!discountModalRow) return;
+    const pct = Number(discountInput);
+    if (!Number.isFinite(pct) || pct <= 0 || pct >= 95) {
+      setStatusMessage("Enter a valid discount between 1% and 94%.");
+      return;
+    }
+    setSavingDiscount(true);
+    try {
+      const res = await fetch("/api/products", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: discountModalRow.id, discount_percent: pct }),
+      });
+      const json = await res.json();
+      if (res.ok && json.row) {
+        setProductRows((prev) =>
+          prev.map((r) => (r.id === discountModalRow.id ? json.row : r))
+        );
+        setStatusMessage(`Applied ${Math.round(pct)}% discount to "${discountModalRow.title}".`);
+        setDiscountModalRow(null);
+        setDiscountInput("");
+        await refreshProducts();
+      } else {
+        setStatusMessage(json.error || "Failed to apply discount.");
+      }
+    } finally {
+      setSavingDiscount(false);
+    }
+  };
+
+  const handleClearDiscount = async (row: ProductDbRow) => {
+    setSavingDiscount(true);
+    try {
+      const res = await fetch("/api/products", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: row.id, clear_discount: true }),
+      });
+      const json = await res.json();
+      if (res.ok && json.row) {
+        setProductRows((prev) =>
+          prev.map((r) => (r.id === row.id ? json.row : r))
+        );
+        setStatusMessage(`Removed discount from "${row.title}".`);
+        setDiscountModalRow(null);
+        setDiscountInput("");
+        await refreshProducts();
+      }
+    } finally {
+      setSavingDiscount(false);
     }
   };
 
@@ -1523,6 +1585,22 @@ export default function AdminDashboardClient({
                     </div>
                     <div>
                       <label className="block text-xs text-[#4B5565] mb-1">
+                        Discount % (optional)
+                      </label>
+                      <input
+                        type="number"
+                        min="0"
+                        max="94"
+                        value={formState.discountPercent}
+                        onChange={(e) =>
+                          setFormState({ ...formState, discountPercent: e.target.value })
+                        }
+                        placeholder="e.g. 20"
+                        className="w-full px-3 py-2 text-sm border border-[#DDE2EC] rounded-lg"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs text-[#4B5565] mb-1">
                         Color
                       </label>
                       <input
@@ -1645,7 +1723,17 @@ export default function AdminDashboardClient({
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#ECEFF4]">
-                      {filteredProducts.map((row) => (
+                      {filteredProducts.map((row) => {
+                        const detailsObj =
+                          row.details && !Array.isArray(row.details) && typeof row.details === "object"
+                            ? row.details
+                            : {};
+                        const compareAt =
+                          typeof detailsObj.compareAtAed === "number" ? detailsObj.compareAtAed : null;
+                        const saleBadge =
+                          typeof detailsObj.saleBadge === "string" ? detailsObj.saleBadge : null;
+
+                        return (
                         <tr key={row.id} className="hover:bg-[#FAFAFC]">
                           <td className="px-4 py-3">
                             <div className="flex items-center gap-3">
@@ -1670,7 +1758,19 @@ export default function AdminDashboardClient({
                           </td>
                           <td className="px-4 py-3 text-[#4B5565]">{row.category}</td>
                           <td className="px-4 py-3 font-medium">
-                            AED {Number(row.price_aed).toLocaleString()}
+                            <div>AED {Number(row.price_aed).toLocaleString()}</div>
+                            {compareAt && compareAt > Number(row.price_aed) && (
+                              <div className="flex items-center gap-1.5 mt-0.5">
+                                <span className="line-through text-[11px] text-[#8C93A3] font-normal">
+                                  AED {compareAt.toLocaleString()}
+                                </span>
+                                {saleBadge && (
+                                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200 font-semibold">
+                                    {saleBadge}
+                                  </span>
+                                )}
+                              </div>
+                            )}
                           </td>
                           <td className="px-4 py-3">
                             <span
@@ -1685,6 +1785,20 @@ export default function AdminDashboardClient({
                           </td>
                           <td className="px-4 py-3 text-right">
                             <div className="inline-flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setDiscountModalRow(row);
+                                  setDiscountInput(
+                                    saleBadge ? saleBadge.replace(/[^\d]/g, "") : ""
+                                  );
+                                }}
+                                title="Set or remove discount"
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[11px] font-medium cursor-pointer"
+                              >
+                                <Tag className="w-3 h-3" />
+                                Discount
+                              </button>
                               <button
                                 type="button"
                                 onClick={() => handleToggleActive(row)}
@@ -1708,7 +1822,8 @@ export default function AdminDashboardClient({
                             </div>
                           </td>
                         </tr>
-                      ))}
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>
@@ -1778,6 +1893,109 @@ export default function AdminDashboardClient({
           )}
         </main>
       </div>
+
+      {/* Discount Modal */}
+      {discountModalRow && (() => {
+        const dObj =
+          discountModalRow.details &&
+          !Array.isArray(discountModalRow.details) &&
+          typeof discountModalRow.details === "object"
+            ? discountModalRow.details
+            : {};
+        const baseOriginal =
+          typeof dObj.compareAtAed === "number" && dObj.compareAtAed > 0
+            ? dObj.compareAtAed
+            : Number(discountModalRow.price_aed);
+        const pctNum = Number(discountInput);
+        const previewPrice =
+          Number.isFinite(pctNum) && pctNum > 0 && pctNum < 95
+            ? Math.max(1, Math.round(baseOriginal * (1 - pctNum / 100)))
+            : baseOriginal;
+
+        return (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+            <div className="bg-white rounded-xl border border-[#E2E6EE] w-full max-w-md p-6 shadow-2xl space-y-4">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="text-base font-semibold text-[#0E1015]">
+                    Manage Product Discount
+                  </h3>
+                  <p className="text-xs text-[#6E7687] mt-0.5">
+                    {discountModalRow.title}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDiscountModalRow(null)}
+                  className="p-1 text-[#6E7687] hover:text-[#0E1015] cursor-pointer"
+                  aria-label="Close"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <form onSubmit={handleApplyDiscount} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-medium text-[#4B5565] mb-1">
+                    Discount Percentage (%)
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    max="94"
+                    required
+                    value={discountInput}
+                    onChange={(e) => setDiscountInput(e.target.value)}
+                    placeholder="e.g. 20"
+                    className="w-full px-3 py-2 text-sm border border-[#DDE2EC] rounded-lg"
+                  />
+                </div>
+
+                <div className="bg-[#F7F9FC] border border-[#E6EAEF] rounded-lg p-3 text-xs flex items-center justify-between">
+                  <span className="text-[#6E7687]">
+                    Original: <strong>AED {baseOriginal.toLocaleString()}</strong>
+                  </span>
+                  <span className="text-emerald-700 font-semibold">
+                    Sale Price: AED {previewPrice.toLocaleString()}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+                  {typeof dObj.compareAtAed === "number" ? (
+                    <button
+                      type="button"
+                      disabled={savingDiscount}
+                      onClick={() => handleClearDiscount(discountModalRow)}
+                      className="px-3 py-2 text-xs text-rose-600 border border-rose-200 rounded-lg hover:bg-rose-50 cursor-pointer disabled:opacity-60"
+                    >
+                      Remove Discount
+                    </button>
+                  ) : (
+                    <span />
+                  )}
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setDiscountModalRow(null)}
+                      className="px-4 py-2 text-xs border border-[#DDE2EC] rounded-lg cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={savingDiscount}
+                      className="px-4 py-2 text-xs bg-[#0E1015] text-white rounded-lg hover:bg-black/85 cursor-pointer disabled:opacity-60"
+                    >
+                      {savingDiscount ? "Saving..." : "Apply Discount"}
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 }

@@ -90,6 +90,16 @@ export async function POST(request: Request) {
         ? body.description.trim()
         : subtitle || "Handcrafted in the UAE by Lujain Atelier.";
 
+    const discountPercent = Number(body?.discountPercent);
+    const hasDiscount =
+      Number.isFinite(discountPercent) && discountPercent > 0 && discountPercent < 95;
+    const finalPriceAed = hasDiscount
+      ? Math.round(priceAed * (1 - discountPercent / 100))
+      : priceAed;
+    const compareAtAed = hasDiscount ? priceAed : undefined;
+    const saleBadge = hasDiscount ? `${Math.round(discountPercent)}% OFF` : undefined;
+    const edits = hasDiscount ? [collectionEdit, "Sale"] : [collectionEdit];
+
     const images = [primaryImage, hoverImage].filter((x): x is string =>
       Boolean(x)
     );
@@ -103,7 +113,7 @@ export async function POST(request: Request) {
           subtitle,
           category,
           collection_edit: collectionEdit,
-          price_aed: priceAed,
+          price_aed: finalPriceAed,
           currency: "AED",
           lead_time: leadTime,
           fabric,
@@ -111,13 +121,14 @@ export async function POST(request: Request) {
           primary_image: primaryImage,
           hover_image: hoverImage,
           details: {
-            edits: [collectionEdit],
+            edits,
             colorGroup: inferColorGroup(color),
             sizes: ["S", "M", "L", "XL", "BESPOKE"],
             images,
             embroidery: "Handcrafted Atelier Needlework & Crystal Detailing",
             silhouette: "Tailored Ceremonial Silhouette",
             description,
+            ...(compareAtAed ? { compareAtAed, saleBadge } : {}),
             bestsellerRank: 99,
             createdOrder: Math.floor(Date.now() / 1000),
           },
@@ -156,6 +167,55 @@ export async function PATCH(request: Request) {
     }
     if (typeof body.title === "string" && body.title.trim()) {
       updates.title = body.title.trim().toUpperCase();
+    }
+
+    // Handle Discount % apply / clear
+    if (typeof body.discount_percent === "number" || body.clear_discount === true) {
+      const { data: existingRow, error: fetchErr } = await supabase
+        .from("products")
+        .select("price_aed, collection_edit, details")
+        .eq("id", id)
+        .single();
+
+      if (fetchErr || !existingRow) {
+        return NextResponse.json({ error: "Product not found." }, { status: 404 });
+      }
+
+      const detailsObj =
+        existingRow.details &&
+        !Array.isArray(existingRow.details) &&
+        typeof existingRow.details === "object"
+          ? { ...(existingRow.details as Record<string, unknown>) }
+          : {};
+
+      const currentEdits = Array.isArray(detailsObj.edits)
+        ? (detailsObj.edits as string[])
+        : existingRow.collection_edit
+          ? [String(existingRow.collection_edit)]
+          : ["New Arrivals"];
+
+      const baseOriginal =
+        typeof detailsObj.compareAtAed === "number" && detailsObj.compareAtAed > 0
+          ? detailsObj.compareAtAed
+          : Number(existingRow.price_aed);
+
+      if (body.clear_discount === true || body.discount_percent <= 0) {
+        updates.price_aed = baseOriginal;
+        delete detailsObj.compareAtAed;
+        delete detailsObj.saleBadge;
+        detailsObj.edits = currentEdits.filter((e) => e !== "Sale");
+        updates.details = detailsObj;
+      } else {
+        const pct = Math.min(95, Math.max(1, Math.round(body.discount_percent)));
+        const discountedPrice = Math.max(1, Math.round(baseOriginal * (1 - pct / 100)));
+        updates.price_aed = discountedPrice;
+        detailsObj.compareAtAed = baseOriginal;
+        detailsObj.saleBadge = `${pct}% OFF`;
+        if (!currentEdits.includes("Sale")) {
+          detailsObj.edits = [...currentEdits, "Sale"];
+        }
+        updates.details = detailsObj;
+      }
     }
 
     if (Object.keys(updates).length === 0) {
