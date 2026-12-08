@@ -1,0 +1,96 @@
+---
+title: "LUJAIN Dubai — Living Project Context & Continuity Log"
+repo: "https://github.com/Zubair1718/Lujain.git"
+workspace: "C:\\Users\\Laptoplab\\Downloads\\Lujain\\Lujain_new"
+branch: "main"
+lastUpdated: "2026-12-08"
+---
+
+> **INSTRUCTION FOR NEXT CONVERSATION (READ THIS FIRST):**
+> You are resuming an ongoing development and deployment session for **LUJAIN Dubai (`لُوجَين`)** as a direct sequel to the previous conversation.
+> 1. **Read this entire `PROJECT_CONTEXT.mdx` file** before taking action so you have full continuity of architecture, brand rules, recent commits, and current deployment state.
+> 2. **Keep logging in this exact `PROJECT_CONTEXT.mdx` file:** Whenever you complete meaningful changes, architectural decisions, bug fixes, or deployments in the new chat, update the **Chronological Session Log** and **Current State / Next Steps** sections of this file so nothing is ever lost between conversations.
+> 3. **Never** write raw secret values (passwords, API keys) into this file—reference key names in `.env.local` or Cloudflare/Vercel settings.
+
+---
+
+## 1. Project Overview & Tech Stack
+- **Brand:** **LUJAIN** (`لُوجَين`) — Bespoke Modest Couture & Ready-to-Wear Atelier in Dubai Design District (`d3`), UAE.
+- **Framework:** Next.js `16.4.6` (App Router, Turbopack), React `19.3.0`, TypeScript `5`, Tailwind CSS `v4`.
+- **Database & Storage:** Supabase (`@supabase/supabase-js`) — tables `products`, `orders`, `order_items`, `inquiries` (plus hidden config row `slug: "__lujain_promo_codes__"` in `products` for promo codes, and `product-images` bucket for compressed image uploads).
+- **Email:** Resend (`resend`) for order alerts, customer receipts, and order status updates.
+- **Deployment Target:** Migrated from **Vercel** to **Cloudflare Workers** via `@opennextjs/cloudflare` (`1.20.20`) and `wrangler` (`4.171.1`).
+- **Currency:** Standardized strictly to **AED** across the entire site (currency switcher removed).
+- **Languages:** Bilingual **English (`en`, LTR)** and **Arabic (`ar`, RTL)** with `lujain_lang` persisted in `localStorage` and synced via `StoreContext`.
+
+---
+
+## 2. Brand & Design Rules Established
+- **Spelling:** Always **`LUJAIN` / `Lujain`** in English (never `Lojain`) and **`لُوجَين`** in Arabic (never `لُجَيْن` or `لجين`).
+- **Typography (`next/font/google` in `src/app/layout.tsx`, `globals.css`, `template.css`):**
+  - `--font-display` / `font-serif`: **`El Messiri`** (soft Arabic-inspired Latin curves + Arabic support)
+  - `--font-serif` / `.arabic-inline`: **`Amiri`**
+  - `--font-arabic`: **`Tajawal`**
+  - `--font-ui` / `font-sans`: **`Jost`**
+- **Color Palette:** Obsidian `#0E1015`, Bone/Ivory `#FAFAFC`, Silver Border `#DDE2EC`, Slate Muted `#6E7687`, Champagne Gold `#C5A059`.
+- **Copy Style:** No prose em-dashes (`—`) or en-dashes (`–`) anywhere in user-facing copy.
+- **Form Placeholders:** Generic exemplary placeholders (`First name`, `Last name`, `Email address`, `+971 XX XXX XXXX`, `Enter your message...`)—never real/personal names.
+
+---
+
+## 3. Key Architecture & Files
+- **Homepage (`/`):**
+  - `src/app/page.tsx` (Server Component reads `public/html-template/index.html`, extracts `<body>`, strips `main.js`, normalizes CRLF→LF)
+  - `src/components/HomeClient.tsx` (Client controller wiring `addToCart`, `toggleWishlist`, `switchLanguage`, `nextSlide`/`prevSlide`, mobile drawer, and full EN/AR `TRANSLATIONS` dictionary to `StoreContext`)
+- **Shared Storefront Components:**
+  - `src/components/StoreContext.tsx` (Cart, Wishlist, Products, Language `en`/`ar`, fixed `currency: "AED"`)
+  - `src/components/Header.tsx` (Gold `lujain-symbol-gold.svg` + gold gradient `LUJAIN` wordmark; left logo + centered nav on desktop/tablet; centered logo + hamburger + conditional wishlist/cart icons on mobile `<= 768px`)
+  - `src/components/FloatingWidgets.tsx` (Movable & dismissible WhatsApp button + mobile-only floating `EN | عر | ×` pill; currency pill removed)
+  - `src/components/Footer.tsx`, `src/components/CartDrawer.tsx`, `src/components/WishlistDrawer.tsx`
+- **Pages:**
+  - `/collections` (`src/app/collections/page.tsx`): Category pills, **Order Type** filter (`All`, `Bespoke Order`, `Ready to Wear`), **Sort** (`New to Old`, `Old to New`, `Price: Low to High`, `Price: High to Low`), sale badges & strikethrough prices, localized titles.
+  - `/atelier` (`src/app/atelier/page.tsx`): Dedicated Origin of Lujain page linked from `#the-atelier` and footer.
+  - `/products/[slug]` (`src/components/ProductDetailClient.tsx`): Multi-image gallery, Arabic product translations via `src/data/translations.ts` (`getLocalizedProduct`).
+  - `/checkout` (`src/app/checkout/page.tsx`): Checkout form + **Promo Code** apply/remove box validated via `POST /api/promo-codes/validate` and verified server-side in `POST /api/orders`.
+  - `/admin` (`src/components/AdminDashboardClient.tsx`):
+    - **Security:** Session cookie (`lujain_admin_session`, no `maxAge`), `sessionStorage` tab marker, immediate logout on leaving `/admin` / Storefront click / `pagehide`, and **20-minute inactivity auto-logout** (`src/lib/admin-auth.ts`, `src/app/api/admin/auth/route.ts`).
+    - **UI:** Lujain Obsidian/Silver/Gold dashboard with sidebar (`Overview`, `Orders`, `Products`, `Customers`, `Promo Codes`), 4 KPIs (`AED` revenue, Orders, Customers, Avg. Order Value), Sales Overview SVG chart (`Daily` / `Weekly` / `Monthly` / `Yearly`), Atelier Alerts, 6-status Order Breakdown donut, Top Catalog Pieces, Product Discount modal (`PATCH /api/products`), Multi-Image Gallery & compressed WebP direct upload (`POST /api/admin/upload`).
+- **Cloudflare Config:**
+  - `open-next.config.ts`, `wrangler.jsonc` (`name: "lujain"`, `nodejs_compat`, `ASSETS` binding), `next.config.js` (`images: { unoptimized: true }`), `package.json` (`preview`, `deploy` scripts).
+
+---
+
+## 4. Environment Variables (Values in `.env.local` & Cloudflare `lujain` Settings)
+Required in **Cloudflare Runtime variables and secrets** (all 5) AND **Cloudflare Build variables and secrets** (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`):
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `RESEND_API_KEY`
+- `ATELIER_NOTIFICATION_EMAIL`
+- `ADMIN_PASSWORD`
+
+---
+
+## 5. Chronological Session Log
+- `f2fae9d` — Integrated homepage template handlers with `StoreContext` and fixed admin orders email helper.
+- `c257860` — Redesigned header with left brand lockup, centered nav, and luxury dropdown.
+- `a238cac` — Simplified `#the-atelier` section, added `/atelier` origin page, cleaned announcement bar.
+- `4bfee87` — Updated mobile header layout, floating language pill, and `LUJAIN` / `لُوجَين` branding site-wide.
+- `17d0245` — Applied Google Fonts (`El Messiri`, `Amiri`, `Tajawal`, `Jost`), full Arabic translations, and movable/dismissible floating widgets.
+- `9040378` — Enforced `/admin` logout on leave/close and 20-minute inactivity timeout.
+- `98fa290` — Replaced real-name form placeholders with generic exemplary placeholders.
+- `ecaec3a` — Removed prose em-dashes and en-dashes across website copy.
+- `6b8015e` — Added sorting (`New to Old`, `Old to New`, `Price Low/High`) and order-type filter on `/collections`.
+- `1bf6e2a` — Redesigned `/admin` dashboard with Overview analytics, sales chart, and customer directory.
+- `55497c2` — Added product discount management in `/admin` and sale badges on `/collections`.
+- `2c5f7dc` — Matched `/admin` theme to Lujain Obsidian/Silver/Gold palette, added `Daily/Weekly/Monthly/Yearly` chart periods, 6-status donut, and standardized site to `AED`.
+- `8be05f7` — Added gold `LUJAIN` brand lockup and end-to-end Promo Codes (Admin + Checkout + Orders API).
+- `1a683ab` — Added multi-image gallery (`3+` angles) and compressed WebP direct image upload (`/api/admin/upload`).
+- `9fbaf72` / `9a3f1f5` — Configured `@opennextjs/cloudflare` + `wrangler.jsonc` (`name: "lujain"`) and added build-time env guards in `src/lib/supabase.ts` and `src/app/api/admin/orders/route.ts`. Cloudflare build & deploy succeeded.
+- `pending` — Fixed live `/` 500 error (`ENOENT` on Cloudflare Workers for `public/html-template/index.html`) by moving the extracted homepage HTML into `src/data/homeTemplate.ts` (`HOME_BODY_HTML`) and removing runtime `fs.readFileSync` from `src/app/page.tsx`.
+
+---
+
+## 6. Current State & Immediate Next Steps
+1. **Push & Redeploy on Cloudflare:** Commit and push `src/data/homeTemplate.ts` and `src/app/page.tsx` to `main` so Cloudflare Workers rebuilds and serves `/` with `200 OK` (note: `/atelier`, `/collections`, `/api/health`, `/api/products` already return `200 OK`).
+2. **Supabase Storage Bucket (if not yet created):** Create a public bucket named `product-images` in Supabase Storage with `INSERT` + `SELECT` policies so `/admin` direct image upload works live.
+3. **Optional Custom Domain:** Connect `lujaindubai.com` in Cloudflare Worker `Domains` and verify DNS/SPF/DKIM in Resend.
