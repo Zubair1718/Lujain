@@ -18,7 +18,6 @@ import {
   LayoutDashboard,
   Users,
   TrendingUp,
-  DollarSign,
   Menu,
   X,
   Search,
@@ -63,6 +62,7 @@ interface OrderRow {
 }
 
 type AdminTab = "overview" | "orders" | "products" | "customers";
+type SalesPeriod = "daily" | "weekly" | "monthly" | "yearly";
 
 const ORDER_STATUSES = [
   "pending",
@@ -128,6 +128,7 @@ export default function AdminDashboardClient({
   const [orderStatusFilter, setOrderStatusFilter] = useState<string>("all");
   const [orderSearch, setOrderSearch] = useState("");
   const [productSearch, setProductSearch] = useState("");
+  const [salesPeriod, setSalesPeriod] = useState<SalesPeriod>("daily");
   const [hoveredPointIdx, setHoveredPointIdx] = useState<number | null>(null);
 
   // New Product Form State
@@ -485,60 +486,110 @@ export default function AdminDashboardClient({
     return Array.from(map.values()).sort((a, b) => b.totalSpent - a.totalSpent);
   }, [orders]);
 
-  // Daily Sales Series (last 7 active/recent days)
+  // Sales Series by Period (Daily / Weekly / Monthly / Yearly)
   const salesSeries = useMemo(() => {
-    const dayMap = new Map<string, number>();
     const today = new Date();
-    for (let i = 6; i >= 0; i--) {
-      const d = new Date(today);
-      d.setDate(today.getDate() - i);
-      const key = d.toISOString().slice(0, 10);
-      dayMap.set(key, 0);
+    const toLocalDayKey = (d: Date) =>
+      `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+
+    if (salesPeriod === "daily") {
+      const buckets = new Map<string, { label: string; amount: number }>();
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+        buckets.set(toLocalDayKey(d), {
+          label: d.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+          amount: 0,
+        });
+      }
+      activeOrders.forEach((o) => {
+        const d = new Date(o.created_at);
+        if (Number.isNaN(d.getTime())) return;
+        const key = toLocalDayKey(d);
+        const b = buckets.get(key);
+        if (b) b.amount += Number(o.total || 0);
+      });
+      return Array.from(buckets.entries()).map(([iso, val]) => ({ iso, ...val }));
+    }
+
+    if (salesPeriod === "weekly") {
+      const buckets: Array<{ iso: string; label: string; start: number; end: number; amount: number }> = [];
+      for (let i = 7; i >= 0; i--) {
+        const end = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i * 7, 23, 59, 59, 999);
+        const start = new Date(end.getFullYear(), end.getMonth(), end.getDate() - 6, 0, 0, 0, 0);
+        buckets.push({
+          iso: toLocalDayKey(start),
+          label: start.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
+          start: start.getTime(),
+          end: end.getTime(),
+          amount: 0,
+        });
+      }
+      activeOrders.forEach((o) => {
+        const t = new Date(o.created_at).getTime();
+        if (Number.isNaN(t)) return;
+        const b = buckets.find((w) => t >= w.start && t <= w.end);
+        if (b) b.amount += Number(o.total || 0);
+      });
+      return buckets.map(({ iso, label, amount }) => ({ iso, label, amount }));
+    }
+
+    if (salesPeriod === "monthly") {
+      const buckets = new Map<string, { label: string; amount: number }>();
+      for (let i = 11; i >= 0; i--) {
+        const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+        buckets.set(key, {
+          label: d.toLocaleDateString("en-US", { month: "short" }),
+          amount: 0,
+        });
+      }
+      activeOrders.forEach((o) => {
+        const d = new Date(o.created_at);
+        if (Number.isNaN(d.getTime())) return;
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+        const b = buckets.get(key);
+        if (b) b.amount += Number(o.total || 0);
+      });
+      return Array.from(buckets.entries()).map(([iso, val]) => ({ iso, ...val }));
+    }
+
+    // yearly (last 4 years)
+    const buckets = new Map<string, { label: string; amount: number }>();
+    for (let i = 3; i >= 0; i--) {
+      const y = String(today.getFullYear() - i);
+      buckets.set(y, { label: y, amount: 0 });
     }
     activeOrders.forEach((o) => {
-      const key = (o.created_at || "").slice(0, 10);
-      if (dayMap.has(key)) {
-        dayMap.set(key, (dayMap.get(key) || 0) + Number(o.total || 0));
-      }
+      const d = new Date(o.created_at);
+      if (Number.isNaN(d.getTime())) return;
+      const y = String(d.getFullYear());
+      const b = buckets.get(y);
+      if (b) b.amount += Number(o.total || 0);
     });
-    return Array.from(dayMap.entries()).map(([iso, amount]) => ({
-      iso,
-      label: new Date(iso + "T00:00:00").toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-      }),
-      amount,
-    }));
-  }, [activeOrders]);
+    return Array.from(buckets.entries()).map(([iso, val]) => ({ iso, ...val }));
+  }, [activeOrders, salesPeriod]);
 
-  // Order Status Donut Segments
+  // Order Status Donut Segments (All 6 statuses so total = 100%)
   const statusSegments = useMemo(() => {
     const total = orders.length || 1;
-    const delivered = orders.filter((o) => o.status === "delivered").length;
-    const inProgress = orders.filter(
-      (o) => o.status === "confirmed" || o.status === "crafting" || o.status === "shipped"
-    ).length;
-    const pending = orders.filter((o) => o.status === "pending").length;
-    return [
-      {
-        label: "Delivered",
-        count: delivered,
-        pct: Math.round((delivered / total) * 100),
-        color: "#10B981",
-      },
-      {
-        label: "In Progress",
-        count: inProgress,
-        pct: Math.round((inProgress / total) * 100),
-        color: "#3B82F6",
-      },
-      {
-        label: "Pending",
-        count: pending,
-        pct: Math.round((pending / total) * 100),
-        color: "#F59E0B",
-      },
+    const defs = [
+      { key: "delivered", label: "Delivered", color: "#0E1015" },
+      { key: "shipped", label: "Shipped", color: "#4B5565" },
+      { key: "crafting", label: "Crafting", color: "#8B5CF6" },
+      { key: "confirmed", label: "Confirmed", color: "#6E7687" },
+      { key: "pending", label: "Pending", color: "#C5A059" },
+      { key: "cancelled", label: "Cancelled", color: "#DC2626" },
     ];
+    return defs.map((d) => {
+      const count = orders.filter((o) => o.status === d.key).length;
+      return {
+        label: d.label,
+        count,
+        ratio: orders.length > 0 ? count / total : 0,
+        pct: orders.length > 0 ? Math.round((count / total) * 100) : 0,
+        color: d.color,
+      };
+    });
   }, [orders]);
 
   // Top Products by sales count + catalog fallback
@@ -712,7 +763,7 @@ export default function AdminDashboardClient({
         {/* Brand */}
         <div className="flex items-center justify-between px-2 py-2 mb-6">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shadow-xs">
+            <div className="w-8 h-8 rounded-lg bg-[#0E1015] text-[#C5A059] flex items-center justify-center shadow-xs">
               <ShoppingBag className="w-4 h-4" />
             </div>
             <div>
@@ -746,7 +797,7 @@ export default function AdminDashboardClient({
                 }}
                 className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-medium transition cursor-pointer ${
                   active
-                    ? "bg-emerald-50 text-emerald-700"
+                    ? "bg-[#0E1015] text-white"
                     : "text-[#4B5565] hover:bg-[#F5F7FA] hover:text-[#0E1015]"
                 }`}
               >
@@ -758,7 +809,7 @@ export default function AdminDashboardClient({
                   <span
                     className={`text-[11px] px-2 py-0.5 rounded-full ${
                       active
-                        ? "bg-emerald-100 text-emerald-800"
+                        ? "bg-white/15 text-white"
                         : "bg-[#F0F2F6] text-[#4B5565]"
                     }`}
                   >
@@ -780,8 +831,8 @@ export default function AdminDashboardClient({
           <p className="text-lg font-semibold text-[#0E1015] mt-0.5">
             AED {totalRevenueAed.toLocaleString()}
           </p>
-          <p className="text-[11px] text-emerald-600 mt-1 flex items-center gap-1">
-            <TrendingUp className="w-3 h-3" />
+          <p className="text-[11px] text-[#6E7687] mt-1 flex items-center gap-1">
+            <TrendingUp className="w-3 h-3 text-[#C5A059]" />
             {activeOrders.length} active orders
           </p>
         </div>
@@ -901,85 +952,107 @@ export default function AdminDashboardClient({
             <div className="space-y-6">
               {/* 4 KPI Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-                <div className="bg-white border border-[#E6EAEF] rounded-xl p-5 flex items-start justify-between">
+                <div className="bg-white border border-[#DDE2EC] rounded-xl p-5 flex items-start justify-between">
                   <div>
                     <p className="text-xs text-[#6E7687] font-medium">Total Revenue</p>
                     <p className="text-2xl font-semibold text-[#0E1015] mt-1">
                       AED {totalRevenueAed.toLocaleString()}
                     </p>
-                    <p className="text-[11px] text-emerald-600 mt-1.5 font-medium">
+                    <p className="text-[11px] text-[#6E7687] mt-1.5 font-medium">
                       {activeOrders.length} active orders
                     </p>
                   </div>
-                  <div className="w-10 h-10 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center">
-                    <DollarSign className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-full bg-[#F2F4F7] border border-[#DDE2EC] text-[#0E1015] flex items-center justify-center text-[11px] font-bold tracking-wider">
+                    AED
                   </div>
                 </div>
 
-                <div className="bg-white border border-[#E6EAEF] rounded-xl p-5 flex items-start justify-between">
+                <div className="bg-white border border-[#DDE2EC] rounded-xl p-5 flex items-start justify-between">
                   <div>
                     <p className="text-xs text-[#6E7687] font-medium">Orders</p>
                     <p className="text-2xl font-semibold text-[#0E1015] mt-1">
                       {orders.length}
                     </p>
-                    <p className="text-[11px] text-amber-600 mt-1.5 font-medium">
+                    <p className="text-[11px] text-[#C5A059] mt-1.5 font-medium">
                       {pendingCount} pending review
                     </p>
                   </div>
-                  <div className="w-10 h-10 rounded-full bg-sky-50 text-sky-600 flex items-center justify-center">
-                    <ShoppingBag className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-full bg-[#F2F4F7] border border-[#DDE2EC] text-[#0E1015] flex items-center justify-center">
+                    <ShoppingBag className="w-4 h-4" />
                   </div>
                 </div>
 
-                <div className="bg-white border border-[#E6EAEF] rounded-xl p-5 flex items-start justify-between">
+                <div className="bg-white border border-[#DDE2EC] rounded-xl p-5 flex items-start justify-between">
                   <div>
                     <p className="text-xs text-[#6E7687] font-medium">Customers</p>
                     <p className="text-2xl font-semibold text-[#0E1015] mt-1">
                       {customers.length}
                     </p>
-                    <p className="text-[11px] text-emerald-600 mt-1.5 font-medium">
+                    <p className="text-[11px] text-[#6E7687] mt-1.5 font-medium">
                       Unique atelier clients
                     </p>
                   </div>
-                  <div className="w-10 h-10 rounded-full bg-teal-50 text-teal-600 flex items-center justify-center">
-                    <Users className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-full bg-[#F2F4F7] border border-[#DDE2EC] text-[#0E1015] flex items-center justify-center">
+                    <Users className="w-4 h-4" />
                   </div>
                 </div>
 
-                <div className="bg-white border border-[#E6EAEF] rounded-xl p-5 flex items-start justify-between">
+                <div className="bg-white border border-[#DDE2EC] rounded-xl p-5 flex items-start justify-between">
                   <div>
                     <p className="text-xs text-[#6E7687] font-medium">Avg. Order Value</p>
                     <p className="text-2xl font-semibold text-[#0E1015] mt-1">
                       AED {avgOrderValueAed.toLocaleString()}
                     </p>
-                    <p className="text-[11px] text-purple-600 mt-1.5 font-medium">
+                    <p className="text-[11px] text-[#6E7687] mt-1.5 font-medium">
                       {productRows.filter((p) => p.is_active).length} active dresses
                     </p>
                   </div>
-                  <div className="w-10 h-10 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center">
-                    <TrendingUp className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-full bg-[#F2F4F7] border border-[#DDE2EC] text-[#0E1015] flex items-center justify-center">
+                    <TrendingUp className="w-4 h-4" />
                   </div>
                 </div>
               </div>
 
               {/* Sales Overview Chart + Atelier Alerts */}
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-                <div className="lg:col-span-2 bg-white border border-[#E6EAEF] rounded-xl p-5">
+                <div className="lg:col-span-2 bg-white border border-[#DDE2EC] rounded-xl p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <div>
                       <h2 className="text-sm font-semibold text-[#0E1015]">
                         Sales Overview
                       </h2>
                       <p className="text-xl font-semibold text-[#0E1015] mt-0.5">
-                        AED {totalRevenueAed.toLocaleString()}
+                        AED {salesSeries.reduce((s, x) => s + x.amount, 0).toLocaleString()}
                         <span className="text-xs font-normal text-[#6E7687] ml-2">
-                          Last 7 days trend
+                          {salesPeriod === "daily"
+                            ? "Last 7 days"
+                            : salesPeriod === "weekly"
+                              ? "Last 8 weeks"
+                              : salesPeriod === "monthly"
+                                ? "Last 12 months"
+                                : "Last 4 years"}
                         </span>
                       </p>
                     </div>
-                    <span className="text-[11px] px-2.5 py-1 rounded-md border border-[#E6EAEF] bg-[#FAFAFC] text-[#4B5565]">
-                      Daily
-                    </span>
+                    <div className="inline-flex bg-[#F5F6F9] border border-[#DDE2EC] rounded-lg p-0.5">
+                      {(["daily", "weekly", "monthly", "yearly"] as const).map((period) => (
+                        <button
+                          key={period}
+                          type="button"
+                          onClick={() => {
+                            setSalesPeriod(period);
+                            setHoveredPointIdx(null);
+                          }}
+                          className={`px-2.5 py-1 text-[11px] capitalize rounded-md transition cursor-pointer ${
+                            salesPeriod === period
+                              ? "bg-[#0E1015] text-white font-medium"
+                              : "text-[#6E7687] hover:text-[#0E1015]"
+                          }`}
+                        >
+                          {period}
+                        </button>
+                      ))}
+                    </div>
                   </div>
 
                   <div className="relative w-full overflow-hidden">
@@ -987,12 +1060,12 @@ export default function AdminDashboardClient({
                       viewBox={`0 0 ${chartW} ${chartH}`}
                       className="w-full h-48 overflow-visible"
                       role="img"
-                      aria-label="Daily sales overview chart"
+                      aria-label="Sales overview chart"
                     >
                       <defs>
                         <linearGradient id="salesAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#3B82F6" stopOpacity="0.24" />
-                          <stop offset="100%" stopColor="#3B82F6" stopOpacity="0.01" />
+                          <stop offset="0%" stopColor="#0E1015" stopOpacity="0.18" />
+                          <stop offset="100%" stopColor="#0E1015" stopOpacity="0.01" />
                         </linearGradient>
                       </defs>
 
@@ -1016,8 +1089,8 @@ export default function AdminDashboardClient({
                         <path
                           d={linePath}
                           fill="none"
-                          stroke="#2563EB"
-                          strokeWidth="2.5"
+                          stroke="#0E1015"
+                          strokeWidth="2.2"
                           strokeLinecap="round"
                           strokeLinejoin="round"
                         />
@@ -1034,9 +1107,9 @@ export default function AdminDashboardClient({
                             cx={pt.x}
                             cy={pt.y}
                             r={hoveredPointIdx === idx ? 5 : 3.5}
-                            fill="#2563EB"
-                            stroke="#FFFFFF"
-                            strokeWidth="2"
+                            fill="#C5A059"
+                            stroke="#0E1015"
+                            strokeWidth="1.5"
                           />
                         </g>
                       ))}
@@ -1211,11 +1284,11 @@ export default function AdminDashboardClient({
                           strokeWidth="12"
                         />
                         {statusSegments.map((seg) => {
-                          const segLen = (seg.pct / 100) * donutCirc;
+                          const segLen = seg.ratio * donutCirc;
                           const dashArray = `${segLen} ${donutCirc}`;
                           const dashOffset = -cumulativeOffset;
                           cumulativeOffset += segLen;
-                          if (seg.pct <= 0) return null;
+                          if (seg.count <= 0) return null;
                           return (
                             <circle
                               key={seg.label}
@@ -1294,7 +1367,7 @@ export default function AdminDashboardClient({
                             {p.soldQty > 0 ? `${p.soldQty} sold` : p.category}
                           </p>
                         </div>
-                        <p className="text-xs font-semibold text-emerald-700 mt-2">
+                        <p className="text-xs font-semibold text-[#0E1015] mt-2">
                           AED {Number(p.price_aed).toLocaleString()}
                         </p>
                       </div>
@@ -1794,7 +1867,7 @@ export default function AdminDashboardClient({
                                   );
                                 }}
                                 title="Set or remove discount"
-                                className="inline-flex items-center gap-1 px-2 py-1 rounded border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[11px] font-medium cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded border border-[#DDE2EC] bg-[#F5F6F9] text-[#0E1015] hover:bg-[#ECEEF3] text-[11px] font-medium cursor-pointer"
                               >
                                 <Tag className="w-3 h-3" />
                                 Discount
@@ -1873,7 +1946,7 @@ export default function AdminDashboardClient({
                             {c.city}, {c.country}
                           </td>
                           <td className="px-4 py-3 font-medium">{c.orderCount}</td>
-                          <td className="px-4 py-3 text-right font-semibold text-emerald-700">
+                          <td className="px-4 py-3 text-right font-semibold text-[#0E1015]">
                             AED {c.totalSpent.toLocaleString()}
                           </td>
                         </tr>

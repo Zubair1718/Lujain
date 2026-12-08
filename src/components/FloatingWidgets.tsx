@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { ChevronDown, X } from "lucide-react";
-import { CURRENCIES, CurrencyCode, buildWhatsAppUrl } from "@/data/catalog";
+import { X } from "lucide-react";
+import { buildWhatsAppUrl } from "@/data/catalog";
 import { useStore } from "./StoreContext";
 
 function DraggableFloating({
@@ -32,7 +32,6 @@ function DraggableFloating({
   });
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    // Ignore right-click
     if (e.button !== 0 && e.pointerType === "mouse") return;
     dragState.current = {
       active: true,
@@ -98,88 +97,15 @@ function DraggableFloating({
 }
 
 export default function FloatingWidgets() {
-  const { currency, setCurrency, lang, setLang } = useStore();
-  const [open, setOpen] = useState(false);
-  const [currencyDismissed, setCurrencyDismissed] = useState(false);
+  const { lang, setLang } = useStore();
   const [langDismissed, setLangDismissed] = useState(false);
   const [whatsappDismissed, setWhatsappDismissed] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  const activeCurrency =
-    CURRENCIES.find((c) => c.code === currency) ?? CURRENCIES[0];
-
-  useEffect(() => {
-    const onClickOutside = (e: MouseEvent) => {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(e.target as Node)
-      ) {
-        setOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", onClickOutside);
-    return () => document.removeEventListener("mousedown", onClickOutside);
-  }, []);
 
   return (
     <>
-      {/* Bottom-Left Currency Selector Pill (Movable & Dismissible) */}
-      {!currencyDismissed && (
-        <DraggableFloating className="fixed bottom-5 left-5 sm:bottom-8 sm:left-8 z-30">
-          <div ref={dropdownRef} className="relative flex items-center gap-1">
-            {open && (
-              <ul className="absolute bottom-full left-0 mb-2 bg-white border border-[#e8e8e1] shadow-lg rounded-[6px] overflow-hidden min-w-[130px] divide-y divide-[#e8e8e1]">
-                {CURRENCIES.map((c) => (
-                  <li key={c.code}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setCurrency(c.code as CurrencyCode);
-                        setOpen(false);
-                      }}
-                      className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 text-[13px] text-left hover:bg-[#f2f2f2] transition-colors cursor-pointer ${
-                        c.code === currency ? "font-semibold bg-[#f7f7f7]" : ""
-                      }`}
-                    >
-                      <span className="text-[15px] leading-none">{c.flag}</span>
-                      <span className="text-black">{c.code}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <div className="flex items-center bg-white border border-[#e8e8e1] shadow-[0_2px_12px_rgba(0,0,0,0.12)] rounded-[6px] overflow-hidden">
-              <button
-                type="button"
-                onClick={() => setOpen((o) => !o)}
-                aria-label="Select Currency"
-                className="flex items-center gap-2 px-3 py-2 text-[13px] font-medium text-black hover:bg-[#fafafa] transition-colors cursor-pointer"
-              >
-                <span className="text-[15px] leading-none">{activeCurrency.flag}</span>
-                <span>{activeCurrency.code}</span>
-                <ChevronDown
-                  className={`w-3.5 h-3.5 text-[#444] transition-transform ${
-                    open ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-              <button
-                type="button"
-                onClick={() => setCurrencyDismissed(true)}
-                aria-label="Hide currency selector"
-                className="px-1.5 py-2 text-[#8C93A3] hover:text-[#0E1015] hover:bg-[#F2F4F7] border-l border-[#e8e8e1] transition-colors cursor-pointer"
-              >
-                <X className="w-3 h-3" />
-              </button>
-            </div>
-          </div>
-        </DraggableFloating>
-      )}
-
       {/* Mobile-Only Floating Language Pill (Movable & Dismissible) */}
       {!langDismissed && (
-        <DraggableFloating className="md:hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-30">
+        <DraggableFloating className="md:hidden fixed bottom-5 left-5 z-30">
           <div
             className="flex items-center gap-1 bg-white/95 backdrop-blur-md border border-[#DDE2EC] shadow-[0_4px_18px_rgba(14,16,21,0.12)] rounded-full p-1"
             role="group"

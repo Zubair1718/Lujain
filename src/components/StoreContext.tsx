@@ -66,7 +66,7 @@ function getSnapshot(): PersistedState {
     }
     const parsed = JSON.parse(raw) as Partial<PersistedState>;
     cachedParsed = {
-      currency: parsed.currency ?? "AED",
+      currency: "AED",
       cartItems: Array.isArray(parsed.cartItems) ? parsed.cartItems : [],
       wishlistSlugs: Array.isArray(parsed.wishlistSlugs)
         ? parsed.wishlistSlugs
