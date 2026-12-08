@@ -31,6 +31,8 @@ dist/
 build/
 out/
 .next/
+.open-next/
+.wrangler/
 *.tsbuildinfo
 
 # ─── ENVIRONMENT ──────────────────────────────────────────
