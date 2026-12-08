@@ -10,5 +10,8 @@ if (!supabaseUrl || !supabaseAnonKey) {
   );
 }
 
-// Client helper for database queries
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+// Client helper for database queries (fallback keeps build-time static analysis safe if env vars are only injected at runtime)
+export const supabase = createClient(
+  supabaseUrl || "https://placeholder.supabase.co",
+  supabaseAnonKey || "placeholder-anon-key"
+);
