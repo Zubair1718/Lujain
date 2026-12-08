@@ -13,6 +13,10 @@ export default function CheckoutPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [confirmedOrderNumber, setConfirmedOrderNumber] = useState("");
+  const [promoInput, setPromoInput] = useState("");
+  const [appliedPromo, setAppliedPromo] = useState<{ code: string; discountPercent: number } | null>(null);
+  const [promoError, setPromoError] = useState("");
+  const [checkingPromo, setCheckingPromo] = useState(false);
   const isAr = lang === "ar";
 
   const [formData, setFormData] = useState({
@@ -30,8 +34,37 @@ export default function CheckoutPage() {
     (acc, item) => acc + item.priceAed * item.quantity,
     0
   );
+  const discountAed = appliedPromo
+    ? Math.round((subtotalAed * appliedPromo.discountPercent) / 100)
+    : 0;
   const deliveryAed = subtotalAed >= 250 ? 0 : 35;
-  const totalAed = subtotalAed + deliveryAed;
+  const totalAed = Math.max(0, subtotalAed - discountAed + deliveryAed);
+
+  const handleApplyPromo = async () => {
+    const code = promoInput.trim();
+    if (!code) return;
+    setCheckingPromo(true);
+    setPromoError("");
+    try {
+      const res = await fetch("/api/promo-codes/validate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.valid) {
+        setAppliedPromo(null);
+        setPromoError(isAr ? "كود الخصم غير صالح أو منتهي." : json.error || "Invalid promo code.");
+        return;
+      }
+      setAppliedPromo({ code: json.code, discountPercent: json.discountPercent });
+      setPromoInput("");
+    } catch {
+      setPromoError(isAr ? "تعذر التحقق من الكود." : "Unable to verify promo code.");
+    } finally {
+      setCheckingPromo(false);
+    }
+  };
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -61,6 +94,7 @@ export default function CheckoutPage() {
           subtotalAed,
           deliveryAed,
           totalAed,
+          promoCode: appliedPromo?.code || null,
         }),
       });
 
@@ -335,11 +369,59 @@ export default function CheckoutPage() {
                   ))}
                 </div>
 
+                {/* Promo Code Box */}
+                <div style={{ paddingTop: "14px", paddingBottom: "14px", borderTop: "1px solid #DDE2EC" }}>
+                  <label style={{ display: "block", fontSize: "11px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", color: "#0E1015", marginBottom: "8px" }}>
+                    {isAr ? "كود الخصم" : "Promo Code"}
+                  </label>
+                  {appliedPromo ? (
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 12px", backgroundColor: "#F5F6F9", border: "1px solid #C5A059", borderRadius: "6px", fontSize: "12px" }}>
+                      <span style={{ fontWeight: 600, color: "#0E1015" }}>
+                        {appliedPromo.code} ({appliedPromo.discountPercent}% {isAr ? "خصم" : "OFF"})
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setAppliedPromo(null)}
+                        style={{ background: "none", border: "none", color: "#B91C1C", fontSize: "11px", cursor: "pointer", textDecoration: "underline" }}
+                      >
+                        {isAr ? "إزالة" : "Remove"}
+                      </button>
+                    </div>
+                  ) : (
+                    <div style={{ display: "flex", gap: "8px" }}>
+                      <input
+                        type="text"
+                        value={promoInput}
+                        onChange={(e) => setPromoInput(e.target.value.toUpperCase())}
+                        placeholder={isAr ? "أدخلي كود الخصم" : "Enter promo code"}
+                        style={{ flex: 1, padding: "8px 10px", fontSize: "13px", border: "1px solid #DDE2EC", borderRadius: "4px", backgroundColor: "#FAFAFC" }}
+                      />
+                      <button
+                        type="button"
+                        onClick={handleApplyPromo}
+                        disabled={checkingPromo || !promoInput.trim()}
+                        style={{ padding: "8px 14px", fontSize: "11px", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.08em", backgroundColor: "#0E1015", color: "#FFFFFF", border: "none", borderRadius: "4px", cursor: "pointer" }}
+                      >
+                        {checkingPromo ? "..." : isAr ? "تطبيق" : "Apply"}
+                      </button>
+                    </div>
+                  )}
+                  {promoError && (
+                    <p style={{ margin: "6px 0 0", fontSize: "11px", color: "#B91C1C" }}>{promoError}</p>
+                  )}
+                </div>
+
                 <div style={{ paddingTop: "16px", borderTop: "1px solid #DDE2EC", display: "flex", flexDirection: "column", gap: "8px", fontSize: "13px" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", color: "#6E7687" }}>
                     <span>{isAr ? "المجموع الفرعي" : "Subtotal"}</span>
                     <span style={{ color: "#0E1015", fontWeight: 500 }}>{formatPrice(subtotalAed, currency)}</span>
                   </div>
+                  {discountAed > 0 && (
+                    <div style={{ display: "flex", justifyContent: "space-between", color: "#B38D44", fontWeight: 600 }}>
+                      <span>{isAr ? `خصم (${appliedPromo?.code})` : `Promo (${appliedPromo?.code})`}</span>
+                      <span>-{formatPrice(discountAed, currency)}</span>
+                    </div>
+                  )}
                   <div style={{ display: "flex", justifyContent: "space-between", color: "#6E7687" }}>
                     <span>{isAr ? "التوصيل" : "Delivery"}</span>
                     <span style={{ color: "#0E1015", fontWeight: 500 }}>

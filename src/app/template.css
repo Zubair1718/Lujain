@@ -435,7 +435,11 @@ button {
   font-weight: 600;
   letter-spacing: 0.2em;
   line-height: 1;
-  color: var(--obsidian);
+  color: #B38D44;
+  background: linear-gradient(135deg, #9B7732 0%, #C5A059 45%, #DEC07D 75%, #A68238 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   text-transform: uppercase;
 }
 

@@ -224,7 +224,7 @@ export default function Header() {
             <Link href="/" className="nav-brand" aria-label="LUJAIN Atelier Home">
               <span className="brand-lockup">
                 <img
-                  src="/brand/lujain-symbol-black.svg"
+                  src="/brand/lujain-symbol-gold.svg"
                   alt=""
                   className="brand-symbol"
                   aria-hidden="true"

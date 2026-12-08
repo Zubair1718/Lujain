@@ -19,6 +19,7 @@ export async function GET(request: Request) {
     const { data, error } = await supabase
       .from("products")
       .select("*")
+      .neq("slug", "__lujain_promo_codes__")
       .order("created_at", { ascending: false });
 
     if (error) {

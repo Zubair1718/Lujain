@@ -61,8 +61,16 @@ interface OrderRow {
   items: OrderItemRow[];
 }
 
-type AdminTab = "overview" | "orders" | "products" | "customers";
+type AdminTab = "overview" | "orders" | "products" | "customers" | "promos";
 type SalesPeriod = "daily" | "weekly" | "monthly" | "yearly";
+
+interface PromoCodeRow {
+  id: string;
+  code: string;
+  discountPercent: number;
+  isActive: boolean;
+  createdAt: string;
+}
 
 const ORDER_STATUSES = [
   "pending",
@@ -121,6 +129,10 @@ export default function AdminDashboardClient({
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [orders, setOrders] = useState<OrderRow[]>([]);
   const [productRows, setProductRows] = useState<ProductDbRow[]>([]);
+  const [promoCodes, setPromoCodes] = useState<PromoCodeRow[]>([]);
+  const [newPromoCode, setNewPromoCode] = useState("");
+  const [newPromoDiscount, setNewPromoDiscount] = useState("");
+  const [savingPromo, setSavingPromo] = useState(false);
   const [loadingData, setLoadingData] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
 
@@ -155,9 +167,10 @@ export default function AdminDashboardClient({
   const loadDashboardData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [ordersRes, productsRes] = await Promise.all([
+      const [ordersRes, productsRes, promosRes] = await Promise.all([
         fetch("/api/admin/orders", { cache: "no-store" }),
         fetch("/api/products?all=1", { cache: "no-store" }),
+        fetch("/api/promo-codes", { cache: "no-store" }),
       ]);
 
       if (ordersRes.status === 401 || productsRes.status === 401) {
@@ -172,6 +185,10 @@ export default function AdminDashboardClient({
       if (productsRes.ok) {
         const pJson = await productsRes.json();
         setProductRows(pJson.rows || []);
+      }
+      if (promosRes.ok) {
+        const prJson = await promosRes.json();
+        setPromoCodes(prJson.promoCodes || []);
       }
     } finally {
       setLoadingData(false);
@@ -365,6 +382,57 @@ export default function AdminDashboardClient({
       setProductRows((prev) => prev.filter((r) => r.id !== row.id));
       setStatusMessage("Product removed.");
       await refreshProducts();
+    }
+  };
+
+  const handleCreatePromo = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingPromo(true);
+    setStatusMessage("");
+    try {
+      const res = await fetch("/api/promo-codes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          code: newPromoCode.trim().toUpperCase(),
+          discountPercent: Number(newPromoDiscount),
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        setStatusMessage(json.error || "Failed to create promo code.");
+        return;
+      }
+      setPromoCodes(json.promoCodes || []);
+      setNewPromoCode("");
+      setNewPromoDiscount("");
+      setStatusMessage(`Promo code "${json.promoCode?.code}" created.`);
+    } finally {
+      setSavingPromo(false);
+    }
+  };
+
+  const handleTogglePromo = async (promo: PromoCodeRow) => {
+    const res = await fetch("/api/promo-codes", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: promo.id, isActive: !promo.isActive }),
+    });
+    if (res.ok) {
+      const json = await res.json();
+      setPromoCodes(json.promoCodes || []);
+    }
+  };
+
+  const handleDeletePromo = async (promo: PromoCodeRow) => {
+    if (!window.confirm(`Delete promo code "${promo.code}"?`)) return;
+    const res = await fetch(`/api/promo-codes?id=${encodeURIComponent(promo.id)}`, {
+      method: "DELETE",
+    });
+    if (res.ok) {
+      const json = await res.json();
+      setPromoCodes(json.promoCodes || []);
+      setStatusMessage(`Promo code "${promo.code}" deleted.`);
     }
   };
 
@@ -748,6 +816,12 @@ export default function AdminDashboardClient({
       icon: <Users className="w-4 h-4" />,
       badge: customers.length,
     },
+    {
+      id: "promos",
+      label: "Promo Codes",
+      icon: <Tag className="w-4 h-4" />,
+      badge: promoCodes.filter((p) => p.isActive).length,
+    },
   ];
 
   const tabTitles: Record<AdminTab, string> = {
@@ -755,6 +829,7 @@ export default function AdminDashboardClient({
     orders: "Orders Management",
     products: "Products Catalog",
     customers: "Clients Directory",
+    promos: "Promo Codes",
   };
 
   const sidebarContent = (
@@ -1961,6 +2036,120 @@ export default function AdminDashboardClient({
                     )}
                   </tbody>
                 </table>
+              </div>
+            </div>
+          )}
+
+          {/* PROMO CODES TAB */}
+          {activeTab === "promos" && (
+            <div className="space-y-6">
+              <form
+                onSubmit={handleCreatePromo}
+                className="bg-white border border-[#E6EAEF] rounded-xl p-5 flex flex-wrap items-end gap-4"
+              >
+                <div className="flex-1 min-w-[180px]">
+                  <label className="block text-xs font-medium text-[#4B5565] mb-1">
+                    Promo Code *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={newPromoCode}
+                    onChange={(e) => setNewPromoCode(e.target.value.toUpperCase())}
+                    placeholder="e.g. LUJAIN15"
+                    className="w-full px-3 py-2 text-sm border border-[#DDE2EC] rounded-lg uppercase"
+                  />
+                </div>
+                <div className="w-44">
+                  <label className="block text-xs font-medium text-[#4B5565] mb-1">
+                    Discount (%) *
+                  </label>
+                  <input
+                    type="number"
+                    min="1"
+                    max="90"
+                    required
+                    value={newPromoDiscount}
+                    onChange={(e) => setNewPromoDiscount(e.target.value)}
+                    placeholder="e.g. 15"
+                    className="w-full px-3 py-2 text-sm border border-[#DDE2EC] rounded-lg"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  disabled={savingPromo}
+                  className="px-5 py-2.5 bg-[#0E1015] text-white text-xs uppercase tracking-[0.12em] rounded-lg hover:bg-black/85 transition cursor-pointer disabled:opacity-60"
+                >
+                  {savingPromo ? "Creating..." : "Create Promo Code"}
+                </button>
+              </form>
+
+              <div className="bg-white border border-[#E6EAEF] rounded-xl overflow-hidden">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="bg-[#FAFAFC] border-b border-[#ECEFF4] text-[#6E7687] uppercase tracking-wider">
+                      <tr>
+                        <th className="px-4 py-3">Code</th>
+                        <th className="px-4 py-3">Discount</th>
+                        <th className="px-4 py-3">Status</th>
+                        <th className="px-4 py-3">Created</th>
+                        <th className="px-4 py-3 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#ECEFF4]">
+                      {promoCodes.map((promo) => (
+                        <tr key={promo.id} className="hover:bg-[#FAFAFC]">
+                          <td className="px-4 py-3 font-mono font-semibold text-[#0E1015]">
+                            {promo.code}
+                          </td>
+                          <td className="px-4 py-3 font-medium text-[#0E1015]">
+                            {promo.discountPercent}% OFF
+                          </td>
+                          <td className="px-4 py-3">
+                            <span
+                              className={`inline-block px-2 py-0.5 rounded-full text-[11px] border ${
+                                promo.isActive
+                                  ? "bg-[#F5F6F9] text-[#0E1015] border-[#C5A059]"
+                                  : "bg-gray-100 text-gray-600 border-gray-200"
+                              }`}
+                            >
+                              {promo.isActive ? "Active" : "Paused"}
+                            </span>
+                          </td>
+                          <td className="px-4 py-3 text-[#6E7687]">
+                            {new Date(promo.createdAt).toLocaleDateString()}
+                          </td>
+                          <td className="px-4 py-3 text-right">
+                            <div className="inline-flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => handleTogglePromo(promo)}
+                                className="px-2.5 py-1 rounded border border-[#DDE2EC] hover:bg-[#F5F6F9] text-[11px] cursor-pointer"
+                              >
+                                {promo.isActive ? "Pause" : "Activate"}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDeletePromo(promo)}
+                                title="Delete promo code"
+                                className="p-1.5 rounded border border-rose-200 text-rose-600 hover:bg-rose-50 cursor-pointer"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                      {promoCodes.length === 0 && (
+                        <tr>
+                          <td colSpan={5} className="px-4 py-10 text-center text-[#6E7687]">
+                            No promo codes created yet. Add one above (e.g. LUJAIN15).
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
           )}
