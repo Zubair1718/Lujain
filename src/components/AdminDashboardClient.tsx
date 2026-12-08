@@ -24,6 +24,7 @@ import {
   AlertCircle,
   ChevronRight,
   Tag,
+  Upload,
 } from "lucide-react";
 import { useStore } from "@/components/StoreContext";
 import type { ProductDbRow } from "@/lib/products";
@@ -146,6 +147,7 @@ export default function AdminDashboardClient({
   // New Product Form State
   const [showAddForm, setShowAddForm] = useState(false);
   const [savingProduct, setSavingProduct] = useState(false);
+  const [uploadingImages, setUploadingImages] = useState(false);
   const [discountModalRow, setDiscountModalRow] = useState<ProductDbRow | null>(null);
   const [discountInput, setDiscountInput] = useState("");
   const [savingDiscount, setSavingDiscount] = useState(false);
@@ -161,6 +163,7 @@ export default function AdminDashboardClient({
     leadTime: "Made to Measure · 7 to 10 Days",
     primaryImage: "",
     hoverImage: "",
+    extraImages: [] as string[],
     description: "",
   });
 
@@ -330,6 +333,13 @@ export default function AdminDashboardClient({
           ...formState,
           priceAed: Number(formState.priceAed),
           discountPercent: formState.discountPercent ? Number(formState.discountPercent) : 0,
+          images: [
+            formState.primaryImage,
+            formState.hoverImage,
+            ...formState.extraImages,
+          ]
+            .map((s) => s.trim())
+            .filter(Boolean),
         }),
       });
       const json = await res.json();
@@ -349,6 +359,7 @@ export default function AdminDashboardClient({
         leadTime: "Made to Measure · 7 to 10 Days",
         primaryImage: "",
         hoverImage: "",
+        extraImages: [],
         description: "",
       });
       setShowAddForm(false);
@@ -488,6 +499,100 @@ export default function AdminDashboardClient({
       }
     } finally {
       setSavingDiscount(false);
+    }
+  };
+
+  const compressImageFile = (file: File): Promise<File> =>
+    new Promise((resolve) => {
+      const img = new Image();
+      const objectUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(objectUrl);
+        const maxDim = 1200;
+        let { width, height } = img;
+        if (width > maxDim || height > maxDim) {
+          if (width >= height) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+          resolve(file);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, width, height);
+        canvas.toBlob(
+          (blob) => {
+            if (!blob) {
+              resolve(file);
+              return;
+            }
+            const base = file.name.replace(/\.[^.]+$/, "");
+            resolve(new File([blob], `${base}.webp`, { type: "image/webp" }));
+          },
+          "image/webp",
+          0.82
+        );
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objectUrl);
+        resolve(file);
+      };
+      img.src = objectUrl;
+    });
+
+  const handleImageFilesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files ? Array.from(e.target.files) : [];
+    if (files.length === 0) return;
+    setUploadingImages(true);
+    setStatusMessage("");
+    try {
+      const uploadedUrls: string[] = [];
+      for (const rawFile of files) {
+        const compressed = await compressImageFile(rawFile);
+        const fd = new FormData();
+        fd.append("file", compressed);
+        const res = await fetch("/api/admin/upload", {
+          method: "POST",
+          body: fd,
+        });
+        const json = await res.json();
+        if (!res.ok) {
+          setStatusMessage(json.error || "Image upload failed.");
+          break;
+        }
+        if (json.url) uploadedUrls.push(json.url);
+      }
+
+      if (uploadedUrls.length > 0) {
+        setFormState((prev) => {
+          const existing = [
+            prev.primaryImage,
+            prev.hoverImage,
+            ...prev.extraImages,
+          ]
+            .map((s) => s.trim())
+            .filter(Boolean);
+          const merged = [...existing, ...uploadedUrls];
+          return {
+            ...prev,
+            primaryImage: merged[0] || "",
+            hoverImage: merged[1] || "",
+            extraImages: merged.slice(2),
+          };
+        });
+        setStatusMessage(`Uploaded ${uploadedUrls.length} compressed image(s).`);
+      }
+    } finally {
+      setUploadingImages(false);
+      e.target.value = "";
     }
   };
 
@@ -1807,7 +1912,7 @@ export default function AdminDashboardClient({
                     </div>
                     <div>
                       <label className="block text-xs text-[#4B5565] mb-1">
-                        Hover Image URL (optional)
+                        Hover Image URL (2nd angle, optional)
                       </label>
                       <input
                         type="text"
@@ -1822,6 +1927,107 @@ export default function AdminDashboardClient({
                         className="w-full px-3 py-2 text-sm border border-[#DDE2EC] rounded-lg"
                       />
                     </div>
+                  </div>
+
+                  {/* Direct Multi-Image Upload from Device (Auto-Compressed) */}
+                  <div className="p-4 rounded-xl border border-dashed border-[#C5A059] bg-[#FAFAFC] space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <p className="text-xs font-semibold text-[#0E1015]">
+                          Upload Photos from PC / Phone (Auto-Compressed)
+                        </p>
+                        <p className="text-[11px] text-[#6E7687]">
+                          Select multiple angles at once. Resized to max 1200px WebP (~150 KB each) and saved to Supabase Storage.
+                        </p>
+                      </div>
+                      <label className="inline-flex items-center gap-2 px-4 py-2 bg-[#0E1015] text-white text-xs rounded-lg hover:bg-black/85 transition cursor-pointer">
+                        <Upload className="w-3.5 h-3.5" />
+                        <span>{uploadingImages ? "Uploading..." : "Choose Images"}</span>
+                        <input
+                          type="file"
+                          accept="image/*"
+                          multiple
+                          disabled={uploadingImages}
+                          onChange={handleImageFilesUpload}
+                          className="hidden"
+                        />
+                      </label>
+                    </div>
+
+                    {[formState.primaryImage, formState.hoverImage, ...formState.extraImages]
+                      .map((s) => s.trim())
+                      .filter(Boolean).length > 0 && (
+                      <div className="flex flex-wrap gap-2.5 pt-1">
+                        {[formState.primaryImage, formState.hoverImage, ...formState.extraImages]
+                          .map((s) => s.trim())
+                          .filter(Boolean)
+                          .map((url, idx) => (
+                            <div
+                              key={`${url}-${idx}`}
+                              className="relative w-16 h-20 rounded-lg overflow-hidden border border-[#DDE2EC] bg-white"
+                            >
+                              <img
+                                src={url}
+                                alt={`Preview ${idx + 1}`}
+                                className="w-full h-full object-cover"
+                              />
+                              <span className="absolute bottom-0 left-0 right-0 bg-black/65 text-white text-[9px] text-center py-0.5">
+                                {idx === 0 ? "Primary" : idx === 1 ? "Hover" : `#${idx + 1}`}
+                              </span>
+                            </div>
+                          ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Additional Gallery Images (3rd, 4th, 5th+ angles) */}
+                  <div className="space-y-2 pt-1">
+                    <div className="flex items-center justify-between">
+                      <label className="block text-xs text-[#4B5565]">
+                        Additional Gallery Images (3rd, 4th, 5th+ angles)
+                      </label>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setFormState((prev) => ({
+                            ...prev,
+                            extraImages: [...prev.extraImages, ""],
+                          }))
+                        }
+                        className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-1 rounded border border-[#DDE2EC] bg-[#FAFAFC] hover:bg-[#ECEEF3] cursor-pointer"
+                      >
+                        <Plus className="w-3 h-3" />
+                        Add Image URL
+                      </button>
+                    </div>
+                    {formState.extraImages.map((imgUrl, idx) => (
+                      <div key={idx} className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          value={imgUrl}
+                          onChange={(e) => {
+                            const next = [...formState.extraImages];
+                            next[idx] = e.target.value;
+                            setFormState({ ...formState, extraImages: next });
+                          }}
+                          placeholder={`Image ${idx + 3} URL (https://... or /images/catalog/...)`}
+                          className="flex-1 px-3 py-2 text-sm border border-[#DDE2EC] rounded-lg"
+                        />
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setFormState((prev) => ({
+                              ...prev,
+                              extraImages: prev.extraImages.filter((_, i) => i !== idx),
+                            }))
+                          }
+                          className="p-2 rounded border border-rose-200 text-rose-600 hover:bg-rose-50 cursor-pointer"
+                          aria-label="Remove image"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    ))}
                   </div>
 
                   <div>

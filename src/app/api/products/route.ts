@@ -43,8 +43,15 @@ export async function POST(request: Request) {
     const category =
       typeof body?.category === "string" ? body.category.trim() : "";
     const priceAed = Number(body?.priceAed);
+    const bodyImages = Array.isArray(body?.images)
+      ? (body.images as unknown[])
+          .filter((x): x is string => typeof x === "string" && x.trim().length > 0)
+          .map((x) => x.trim())
+      : [];
     const primaryImage =
-      typeof body?.primaryImage === "string" ? body.primaryImage.trim() : "";
+      typeof body?.primaryImage === "string" && body.primaryImage.trim()
+        ? body.primaryImage.trim()
+        : bodyImages[0] || "";
 
     if (!title || !category || !Number.isFinite(priceAed) || priceAed <= 0 || !primaryImage) {
       return NextResponse.json(
@@ -65,7 +72,7 @@ export async function POST(request: Request) {
     const hoverImage =
       typeof body?.hoverImage === "string" && body.hoverImage.trim()
         ? body.hoverImage.trim()
-        : null;
+        : bodyImages[1] || null;
     const collectionEdit =
       typeof body?.collectionEdit === "string" && body.collectionEdit.trim()
         ? body.collectionEdit.trim()
@@ -101,9 +108,10 @@ export async function POST(request: Request) {
     const saleBadge = hasDiscount ? `${Math.round(discountPercent)}% OFF` : undefined;
     const edits = hasDiscount ? [collectionEdit, "Sale"] : [collectionEdit];
 
-    const images = [primaryImage, hoverImage].filter((x): x is string =>
-      Boolean(x)
-    );
+    const images =
+      bodyImages.length > 0
+        ? bodyImages
+        : [primaryImage, hoverImage].filter((x): x is string => Boolean(x));
 
     const { data, error } = await supabase
       .from("products")
