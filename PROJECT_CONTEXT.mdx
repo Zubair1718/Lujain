@@ -54,7 +54,7 @@ lastUpdated: "2026-12-08"
   - `/checkout` (`src/app/checkout/page.tsx`): Checkout form + **Promo Code** apply/remove box validated via `POST /api/promo-codes/validate` and verified server-side in `POST /api/orders`.
   - `/admin` (`src/components/AdminDashboardClient.tsx`):
     - **Security:** Session cookie (`lujain_admin_session`, no `maxAge`), `sessionStorage` tab marker, immediate logout on leaving `/admin` / Storefront click / `pagehide`, and **20-minute inactivity auto-logout** (`src/lib/admin-auth.ts`, `src/app/api/admin/auth/route.ts`).
-    - **UI:** Lujain Obsidian/Silver/Gold dashboard with sidebar (`Overview`, `Orders`, `Products`, `Customers`, `Promo Codes`), 4 KPIs (`AED` revenue, Orders, Customers, Avg. Order Value), Sales Overview SVG chart (`Daily` / `Weekly` / `Monthly` / `Yearly`), Atelier Alerts, 6-status Order Breakdown donut, Top Catalog Pieces, Product Discount modal (`PATCH /api/products`), Multi-Image Gallery & compressed WebP direct upload (`POST /api/admin/upload`).
+    - **UI:** Lujain Obsidian/Silver/Gold dashboard with sidebar (`Overview`, `Orders`, `Products`, `Customers`, `Inquiries`, `Promo Codes`), 4 KPIs (`AED` revenue, Orders, Customers, Avg. Order Value), Sales Overview SVG chart (`Daily` / `Weekly` / `Monthly` / `Yearly`), Atelier Alerts, 6-status Order Breakdown donut, Top Catalog Pieces, Client Inquiries viewer (`/api/admin/inquiries`), Product Discount modal (`PATCH /api/products`), Multi-Image Gallery & compressed WebP direct upload (`POST /api/admin/upload`).
 - **Cloudflare Config:**
   - `open-next.config.ts`, `wrangler.jsonc` (`name: "lujain"`, `nodejs_compat`, `ASSETS` binding), `next.config.js` (`images: { unoptimized: true }`), `package.json` (`preview`, `deploy` scripts).
 

@@ -25,6 +25,7 @@ import {
   ChevronRight,
   Tag,
   Upload,
+  Mail,
 } from "lucide-react";
 import { useStore } from "@/components/StoreContext";
 import type { ProductDbRow } from "@/lib/products";
@@ -62,8 +63,18 @@ interface OrderRow {
   items: OrderItemRow[];
 }
 
-type AdminTab = "overview" | "orders" | "products" | "customers" | "promos";
+type AdminTab = "overview" | "orders" | "products" | "customers" | "inquiries" | "promos";
 type SalesPeriod = "daily" | "weekly" | "monthly" | "yearly";
+
+interface InquiryRow {
+  id: string;
+  full_name: string;
+  email: string;
+  phone: string | null;
+  inquiry_type: string | null;
+  message: string;
+  created_at: string;
+}
 
 interface PromoCodeRow {
   id: string;
@@ -131,6 +142,9 @@ export default function AdminDashboardClient({
   const [orders, setOrders] = useState<OrderRow[]>([]);
   const [productRows, setProductRows] = useState<ProductDbRow[]>([]);
   const [promoCodes, setPromoCodes] = useState<PromoCodeRow[]>([]);
+  const [inquiries, setInquiries] = useState<InquiryRow[]>([]);
+  const [inquirySearch, setInquirySearch] = useState("");
+  const [inquiryTypeFilter, setInquiryTypeFilter] = useState<string>("all");
   const [newPromoCode, setNewPromoCode] = useState("");
   const [newPromoDiscount, setNewPromoDiscount] = useState("");
   const [savingPromo, setSavingPromo] = useState(false);
@@ -170,13 +184,14 @@ export default function AdminDashboardClient({
   const loadDashboardData = useCallback(async () => {
     setLoadingData(true);
     try {
-      const [ordersRes, productsRes, promosRes] = await Promise.all([
+      const [ordersRes, productsRes, promosRes, inquiriesRes] = await Promise.all([
         fetch("/api/admin/orders", { cache: "no-store" }),
         fetch("/api/products?all=1", { cache: "no-store" }),
         fetch("/api/promo-codes", { cache: "no-store" }),
+        fetch("/api/admin/inquiries", { cache: "no-store" }),
       ]);
 
-      if (ordersRes.status === 401 || productsRes.status === 401) {
+      if (ordersRes.status === 401 || productsRes.status === 401 || inquiriesRes.status === 401) {
         setAuthenticated(false);
         return;
       }
@@ -192,6 +207,10 @@ export default function AdminDashboardClient({
       if (promosRes.ok) {
         const prJson = await promosRes.json();
         setPromoCodes(prJson.promoCodes || []);
+      }
+      if (inquiriesRes.ok) {
+        const inqJson = await inquiriesRes.json();
+        setInquiries(inqJson.inquiries || []);
       }
     } finally {
       setLoadingData(false);
@@ -659,6 +678,43 @@ export default function AdminDashboardClient({
     return Array.from(map.values()).sort((a, b) => b.totalSpent - a.totalSpent);
   }, [orders]);
 
+  const inquiryTypes = useMemo(() => {
+    const types = new Set<string>();
+    inquiries.forEach((inq) => {
+      if (inq.inquiry_type) types.add(inq.inquiry_type);
+    });
+    return Array.from(types);
+  }, [inquiries]);
+
+  const filteredInquiries = useMemo(() => {
+    const q = inquirySearch.trim().toLowerCase();
+    return inquiries.filter((inq) => {
+      const matchesType =
+        inquiryTypeFilter === "all" || inq.inquiry_type === inquiryTypeFilter;
+      if (!matchesType) return false;
+      if (!q) return true;
+      return (
+        inq.full_name.toLowerCase().includes(q) ||
+        inq.email.toLowerCase().includes(q) ||
+        (inq.phone || "").toLowerCase().includes(q) ||
+        (inq.inquiry_type || "").toLowerCase().includes(q) ||
+        inq.message.toLowerCase().includes(q)
+      );
+    });
+  }, [inquiries, inquirySearch, inquiryTypeFilter]);
+
+  const deleteInquiry = async (id: string) => {
+    const res = await fetch(`/api/admin/inquiries?id=${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    });
+    if (res.ok) {
+      setInquiries((prev) => prev.filter((item) => item.id !== id));
+      setStatusMessage("Inquiry removed.");
+    } else {
+      setStatusMessage("Failed to remove inquiry.");
+    }
+  };
+
   // Sales Series by Period (Daily / Weekly / Monthly / Yearly)
   const salesSeries = useMemo(() => {
     const today = new Date();
@@ -922,6 +978,12 @@ export default function AdminDashboardClient({
       badge: customers.length,
     },
     {
+      id: "inquiries",
+      label: "Inquiries",
+      icon: <Mail className="w-4 h-4" />,
+      badge: inquiries.length,
+    },
+    {
       id: "promos",
       label: "Promo Codes",
       icon: <Tag className="w-4 h-4" />,
@@ -934,6 +996,7 @@ export default function AdminDashboardClient({
     orders: "Orders Management",
     products: "Products Catalog",
     customers: "Clients Directory",
+    inquiries: "Client Inquiries",
     promos: "Promo Codes",
   };
 
@@ -2243,6 +2306,123 @@ export default function AdminDashboardClient({
                   </tbody>
                 </table>
               </div>
+            </div>
+          )}
+
+          {/* INQUIRIES TAB */}
+          {activeTab === "inquiries" && (
+            <div className="space-y-4">
+              {/* Filter Bar */}
+              <div className="bg-white border border-[#E6EAEF] rounded-xl p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+                <div className="relative flex-1 max-w-md">
+                  <Search className="w-4 h-4 text-[#6E7687] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={inquirySearch}
+                    onChange={(e) => setInquirySearch(e.target.value)}
+                    placeholder="Search by name, email, phone, or message..."
+                    className="w-full pl-9 pr-3 py-2 text-xs bg-[#FAFAFC] border border-[#DDE2EC] rounded-lg focus:outline-none focus:border-[#0E1015]"
+                  />
+                </div>
+                <div className="flex items-center gap-2">
+                  <select
+                    value={inquiryTypeFilter}
+                    onChange={(e) => setInquiryTypeFilter(e.target.value)}
+                    className="px-3 py-2 text-xs bg-[#FAFAFC] border border-[#DDE2EC] rounded-lg focus:outline-none focus:border-[#0E1015]"
+                  >
+                    <option value="all">All Inquiry Types ({inquiries.length})</option>
+                    {inquiryTypes.map((type) => (
+                      <option key={type} value={type}>
+                        {type}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {/* Inquiries List */}
+              {filteredInquiries.length === 0 ? (
+                <div className="bg-white border border-[#E6EAEF] rounded-xl px-6 py-12 text-center text-xs text-[#6E7687]">
+                  {loadingData
+                    ? "Loading client inquiries..."
+                    : inquiries.length === 0
+                      ? "No contact form messages yet."
+                      : "No inquiries match your filter."}
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {filteredInquiries.map((inq) => {
+                    const cleanPhone = (inq.phone || "").replace(/[^\d]/g, "");
+                    const dateLabel = inq.created_at
+                      ? new Date(inq.created_at).toLocaleString("en-AE", {
+                          dateStyle: "medium",
+                          timeStyle: "short",
+                        })
+                      : "";
+                    return (
+                      <div
+                        key={inq.id}
+                        className="bg-white border border-[#E6EAEF] rounded-xl p-5 hover:border-[#C5A059]/60 transition-colors"
+                      >
+                        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 mb-3">
+                          <div>
+                            <div className="flex flex-wrap items-center gap-2">
+                              <h3 className="text-sm font-semibold text-[#0E1015]">
+                                {inq.full_name}
+                              </h3>
+                              {inq.inquiry_type && (
+                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#F7F3EA] text-[#8E6F32] border border-[#E6D7B5]">
+                                  {inq.inquiry_type}
+                                </span>
+                              )}
+                            </div>
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-xs text-[#6E7687]">
+                              <a
+                                href={`mailto:${inq.email}`}
+                                className="hover:text-[#0E1015] hover:underline"
+                              >
+                                {inq.email}
+                              </a>
+                              {inq.phone && <span>{inq.phone}</span>}
+                              {cleanPhone && (
+                                <a
+                                  href={`https://wa.me/${cleanPhone}`}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1 text-emerald-700 hover:underline font-medium"
+                                >
+                                  <MessageCircle className="w-3.5 h-3.5" />
+                                  WhatsApp
+                                </a>
+                              )}
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-3 self-start">
+                            {dateLabel && (
+                              <span className="text-[11px] text-[#6E7687] whitespace-nowrap">
+                                {dateLabel}
+                              </span>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => deleteInquiry(inq.id)}
+                              title="Delete inquiry"
+                              className="p-1.5 rounded-lg text-[#6E7687] hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </div>
+
+                        <p className="text-xs leading-relaxed text-[#2D333F] bg-[#FAFAFC] border border-[#ECEFF4] rounded-lg p-3.5 whitespace-pre-wrap">
+                          {inq.message}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           )}
 
