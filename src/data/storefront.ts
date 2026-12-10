@@ -380,7 +380,7 @@ export const CONCIERGE = {
   brandName: { en: "LUJAIN ATELIER DUBAI", ar: "لُوجَين أتيليه دبي" },
   whatsappNumber: "+971501234567",
   whatsappUrl: "https://wa.me/971501234567",
-  email: "concierge@lujaindubai.com",
+  email: "contact@lujainemb.com",
   address: {
     en: "Building 7, Dubai Design District (d3), Dubai, UAE",
     ar: "المبنى 7، حي دبي للتصميم (d3)، دبي، الإمارات العربية المتحدة"

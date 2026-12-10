@@ -71,7 +71,7 @@ export async function PATCH(request: Request) {
   // Helper to send email notifications via Resend
   async function sendStatusEmail(order: any) {
 
-    const adminEmail = process.env.ATELIER_NOTIFICATION_EMAIL || "admin@lujaindubai.com";
+    const adminEmail = process.env.ATELIER_NOTIFICATION_EMAIL || "contact@lujainemb.com";
     const orderNumber = order.order_number ?? order.id ?? "";
     const status = order.status ?? "";
     const email = order.email ?? "";
@@ -85,7 +85,7 @@ export async function PATCH(request: Request) {
     }
     try {
       await resend.emails.send({
-        from: `Lujain <${adminEmail}>`,
+        from: "Lujain <contact@lujainemb.com>",
         to: [email, adminEmail],
         subject,
         html: `<p>${body.replace(/\n/g, "<br>")}</p>`,

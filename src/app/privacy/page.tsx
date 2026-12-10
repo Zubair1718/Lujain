@@ -105,7 +105,7 @@ export default function PrivacyPolicy() {
               5. Client Rights
             </h2>
             <p>
-              Under UAE PDPL regulations, you retain full rights to inspect, update, or request the permanent deletion of your contact details and measurement records from our records at any time. To exercise these rights, please contact orders@lujaindubai.com.
+              Under UAE PDPL regulations, you retain full rights to inspect, update, or request the permanent deletion of your contact details and measurement records from our records at any time. To exercise these rights, please contact contact@lujainemb.com.
             </p>
           </section>
 
@@ -119,7 +119,7 @@ export default function PrivacyPolicy() {
             <div className="p-5 bg-white border border-[#E8E4DD] text-xs space-y-1 font-mono text-[#1A1A1A] shadow-2xs">
               <div>Lujain Dubai</div>
               <div>Based in Ajman, United Arab Emirates</div>
-              <div>Email: orders@lujaindubai.com | WhatsApp: +971 50 123 4567</div>
+              <div>Email: contact@lujainemb.com | WhatsApp: +971 50 123 4567</div>
             </div>
           </section>
         </div>

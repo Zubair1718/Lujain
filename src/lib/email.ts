@@ -5,7 +5,7 @@ const resend = resendApiKey ? new Resend(resendApiKey) : null;
 
 // The email address where you want to receive new order and booking alerts
 const ATELIER_ADMIN_EMAIL =
-  process.env.ATELIER_NOTIFICATION_EMAIL || "zubigr13@gmail.com";
+  process.env.ATELIER_NOTIFICATION_EMAIL || "contact@lujainemb.com";
 
 interface OrderEmailData {
   orderNumber: string;
@@ -138,7 +138,7 @@ export async function sendOrderAlertToAdmin(data: OrderEmailData) {
 
   try {
     await resend.emails.send({
-      from: "Lujain Orders <onboarding@resend.dev>",
+      from: "Lujain Orders <contact@lujainemb.com>",
       to: [ATELIER_ADMIN_EMAIL],
       subject: `🛍️ New Order: ${data.orderNumber} - ${data.customer.firstName} ${data.customer.lastName}`,
       html: emailHtml,
@@ -203,7 +203,7 @@ export async function sendInquiryAlertToAdmin(data: {
 
   try {
     await resend.emails.send({
-      from: "Lujain Concierge <onboarding@resend.dev>",
+      from: "Lujain Concierge <contact@lujainemb.com>",
       to: [ATELIER_ADMIN_EMAIL],
       subject: `💌 New Salon Booking Request: ${data.fullName}`,
       html: emailHtml,
@@ -311,7 +311,7 @@ export async function sendOrderConfirmationToCustomer(data: OrderEmailData) {
 
   try {
     const result = await resend.emails.send({
-      from: "Lujain Atelier <onboarding@resend.dev>",
+      from: "Lujain Atelier <contact@lujainemb.com>",
       to: [data.customer.email],
       subject: `Order Confirmation: ${data.orderNumber} | LUJAIN ATELIER`,
       html: emailHtml,
