@@ -85,7 +85,6 @@ interface PromoCodeRow {
 }
 
 const ORDER_STATUSES = [
-  "pending",
   "confirmed",
   "crafting",
   "shipped",
@@ -631,8 +630,8 @@ export default function AdminDashboardClient({
     [activeOrders.length, totalRevenueAed]
   );
 
-  const pendingCount = useMemo(
-    () => orders.filter((o) => o.status === "pending").length,
+  const confirmedCount = useMemo(
+    () => orders.filter((o) => o.status === "confirmed").length,
     [orders]
   );
 
@@ -798,15 +797,14 @@ export default function AdminDashboardClient({
     return Array.from(buckets.entries()).map(([iso, val]) => ({ iso, ...val }));
   }, [activeOrders, salesPeriod]);
 
-  // Order Status Donut Segments (All 6 statuses so total = 100%)
+  // Order Status Donut Segments (All 5 statuses so total = 100%)
   const statusSegments = useMemo(() => {
     const total = orders.length || 1;
     const defs = [
       { key: "delivered", label: "Delivered", color: "#0E1015" },
       { key: "shipped", label: "Shipped", color: "#4B5565" },
       { key: "crafting", label: "Crafting", color: "#8B5CF6" },
-      { key: "confirmed", label: "Confirmed", color: "#6E7687" },
-      { key: "pending", label: "Pending", color: "#C5A059" },
+      { key: "confirmed", label: "Confirmed", color: "#C5A059" },
       { key: "cancelled", label: "Cancelled", color: "#DC2626" },
     ];
     return defs.map((d) => {
@@ -1217,7 +1215,7 @@ export default function AdminDashboardClient({
                       {orders.length}
                     </p>
                     <p className="text-[11px] text-[#C5A059] mt-1.5 font-medium">
-                      {pendingCount} pending review
+                      {confirmedCount} confirmed
                     </p>
                   </div>
                   <div className="w-10 h-10 rounded-full bg-[#F2F4F7] border border-[#DDE2EC] text-[#0E1015] flex items-center justify-center">
@@ -1387,14 +1385,14 @@ export default function AdminDashboardClient({
                       <div className="flex items-center justify-between p-3 rounded-lg bg-[#FAFAFC] border border-[#ECEFF4]">
                         <div>
                           <p className="text-xs font-medium text-[#0E1015]">
-                            Pending Orders
+                            Confirmed Orders
                           </p>
                           <p className="text-[11px] text-[#6E7687]">
-                            Awaiting confirmation
+                            Ready for tailoring
                           </p>
                         </div>
-                        <span className="text-xs font-semibold text-amber-600">
-                          {pendingCount} orders
+                        <span className="text-xs font-semibold text-[#C5A059]">
+                          {confirmedCount} orders
                         </span>
                       </div>
 

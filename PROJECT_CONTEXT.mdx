@@ -91,18 +91,16 @@ Required in **Cloudflare Runtime variables and secrets** (all 5) AND **Cloudflar
 - `5120d95` — Added **Client Inquiries** tab in `/admin` (`src/app/api/admin/inquiries/route.ts` `GET`/`DELETE` + `Inquiries` tab in `AdminDashboardClient.tsx` with search, type filter, WhatsApp/email links, and delete).
 - `993b893` — Updated `metadataBase` and `openGraph.url` in `src/app/layout.tsx` to `https://lujainemb.com`, and replaced all `lujaindubai.com`, `onboarding@resend.dev`, and personal Gmail fallback references in `src/lib/email.ts`, `src/app/api/admin/orders/route.ts`, `src/app/privacy/page.tsx`, and `src/data/storefront.ts` with `contact@lujainemb.com`.
 - `lujainemb.com` added to Cloudflare DNS (nameservers `jill.ns.cloudflare.com` & `kyle.ns.cloudflare.com` set in Adnan's Namecheap account), verified **Active**, and both `lujainemb.com` and `www.lujainemb.com` attached as Custom Domains on the `lujain` Worker (after clearing Namecheap's imported parking `A`/`CNAME` records).
+- Verified `lujainemb.com` in the new Resend account (`contact@lujainemb.com`), updated `RESEND_API_KEY` & `ATELIER_NOTIFICATION_EMAIL` (`contact@lujainemb.com`) in Cloudflare Runtime Variables & `.env.local`.
+- Hardened `src/lib/email.ts` & `src/app/api/admin/orders/route.ts` (request-time `Resend` init, `result.error` checks, 429 retry, `replyTo`), set new orders to auto-confirm (`status: "confirmed"` in `src/app/api/orders/route.ts`), removed manual `"pending"` verification from `/admin`, and guarded `/checkout` against direct URL access when the shopping bag is empty.
 
 ---
 
 ## 6. Current State & Immediate Next Steps (Next Chat)
-1. **Cloudflare SSL/TLS & Live Domain Check:**
-   - Confirm **`lujainemb.com` → SSL/TLS → Overview** is set to **Full (strict)**.
-   - Confirm `https://lujainemb.com` and `https://www.lujainemb.com` load the live site (`200 OK`).
-2. **Email / Resend Setup with `contact@lujainemb.com` (Zero-Downtime Order):**
-   - Check **Cloudflare → `lujainemb.com` → DNS → Records** to ensure `MX` (and SPF) records for `contact@lujainemb.com` are present so it can receive email.
-   - Sign up for a dedicated Resend account using `contact@lujainemb.com` (keep old Resend key active until tested).
-   - In the new Resend account, add & verify `lujainemb.com` (**Domains → Add Domain** → add DKIM/SPF records in Cloudflare DNS).
-   - Generate a new `RESEND_API_KEY` and update **`RESEND_API_KEY`** + **`ATELIER_NOTIFICATION_EMAIL`** (`contact@lujainemb.com`) in **Cloudflare → `lujain` → Settings → Variables and Secrets** (and `.env.local`).
-   - Test a live order / status email, then delete the old Resend key/account.
+1. **Deploy & Verify Live Changes:**
+   - Push the latest commit to `main` so Cloudflare Workers builds & deploys the auto-confirm order flow, Resend email reliability fixes, and `/checkout` direct-URL guard.
+   - Test a live order on `https://lujainemb.com` and confirm both `contact@lujainemb.com` and the customer email receive the confirmation receipt, and that `https://lujainemb.com/checkout` redirects to `/collections` when visited directly with an empty bag.
+2. **Retire Old Resend Key/Account:**
+   - Once live customer + admin emails are verified on the new Resend account, delete the old Resend key/account.
 3. **Supabase Storage Bucket (if not yet created):**
    - Ensure public bucket `product-images` exists in Supabase Storage with `INSERT` + `SELECT` policies so `/admin` direct image upload works live.

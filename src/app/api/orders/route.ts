@@ -77,7 +77,7 @@ export async function POST(request: Request) {
           subtotal: subtotalAed || 0,
           delivery_fee: deliveryAed || 0,
           total: finalTotalAed || totalAed || 0,
-          status: "pending",
+          status: "confirmed",
         },
       ])
       .select()
@@ -125,7 +125,7 @@ export async function POST(request: Request) {
         customer,
         cartItems,
         currency: currency || "AED",
-        totalAed: totalAed || 0,
+        totalAed: finalTotalAed || totalAed || 0,
         subtotalAed: subtotalAed || 0,
         deliveryAed: deliveryAed || 0,
       });
@@ -138,10 +138,13 @@ export async function POST(request: Request) {
     try {
       await sendOrderConfirmationToCustomer({
         orderNumber,
-        customer,
+        customer: {
+          ...customer,
+          email: customer.email.trim().toLowerCase(),
+        },
         cartItems,
         currency: currency || "AED",
-        totalAed: totalAed || 0,
+        totalAed: finalTotalAed || totalAed || 0,
         subtotalAed: subtotalAed || 0,
         deliveryAed: deliveryAed || 0,
       });

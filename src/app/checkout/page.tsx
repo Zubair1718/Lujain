@@ -1,14 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useStore } from "@/components/StoreContext";
 import { formatPrice } from "@/data/catalog";
 
 export default function CheckoutPage() {
+  const router = useRouter();
   const { cartItems, currency, clearCart, lang } = useStore();
+  const [mounted, setMounted] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -18,6 +21,16 @@ export default function CheckoutPage() {
   const [promoError, setPromoError] = useState("");
   const [checkingPromo, setCheckingPromo] = useState(false);
   const isAr = lang === "ar";
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (mounted && !isSubmitted && cartItems.length === 0) {
+      router.replace("/collections");
+    }
+  }, [mounted, isSubmitted, cartItems.length, router]);
 
   const [formData, setFormData] = useState({
     firstName: "",
@@ -114,6 +127,10 @@ export default function CheckoutPage() {
       setIsSubmitting(false);
     }
   };
+
+  if (!mounted || (!isSubmitted && cartItems.length === 0)) {
+    return null;
+  }
 
   return (
     <>

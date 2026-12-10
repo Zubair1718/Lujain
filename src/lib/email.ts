@@ -1,11 +1,41 @@
 import { Resend } from "resend";
 
-const resendApiKey = process.env.RESEND_API_KEY || "";
-const resend = resendApiKey ? new Resend(resendApiKey) : null;
+function getResendClient(): Resend | null {
+  const apiKey = process.env.RESEND_API_KEY?.trim() || "";
+  return apiKey ? new Resend(apiKey) : null;
+}
 
-// The email address where you want to receive new order and booking alerts
-const ATELIER_ADMIN_EMAIL =
-  process.env.ATELIER_NOTIFICATION_EMAIL || "contact@lujainemb.com";
+function getAdminEmail(): string {
+  return process.env.ATELIER_NOTIFICATION_EMAIL?.trim() || "contact@lujainemb.com";
+}
+
+async function sendEmailSafely(
+  resend: Resend,
+  payload: Parameters<Resend["emails"]["send"]>[0],
+  label: string
+) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const result = await resend.emails.send(payload);
+    if (!result.error) {
+      console.log(`[Resend] ${label} sent:`, result.data?.id || "ok");
+      return;
+    }
+
+    const msg = result.error.message || JSON.stringify(result.error);
+    const isRateLimit =
+      msg.toLowerCase().includes("rate") ||
+      msg.toLowerCase().includes("too many") ||
+      (result.error as { statusCode?: number }).statusCode === 429;
+
+    if (isRateLimit && attempt === 0) {
+      await new Promise((resolve) => setTimeout(resolve, 650));
+      continue;
+    }
+
+    console.error(`[Resend Error] ${label} failed:`, msg);
+    return;
+  }
+}
 
 interface OrderEmailData {
   orderNumber: string;
@@ -32,9 +62,11 @@ interface OrderEmailData {
 }
 
 export async function sendOrderAlertToAdmin(data: OrderEmailData) {
+  const resend = getResendClient();
+  const adminEmail = getAdminEmail();
   if (!resend) {
     console.warn(
-      "[Resend Alert] Skipping email alert because RESEND_API_KEY is not set in .env.local"
+      "[Resend Alert] Skipping email alert because RESEND_API_KEY is not set."
     );
     return;
   }
@@ -137,13 +169,17 @@ export async function sendOrderAlertToAdmin(data: OrderEmailData) {
   `;
 
   try {
-    await resend.emails.send({
-      from: "Lujain Orders <contact@lujainemb.com>",
-      to: [ATELIER_ADMIN_EMAIL],
-      subject: `🛍️ New Order: ${data.orderNumber} - ${data.customer.firstName} ${data.customer.lastName}`,
-      html: emailHtml,
-    });
-    console.log(`[Resend] Order alert sent to ${ATELIER_ADMIN_EMAIL}`);
+    await sendEmailSafely(
+      resend,
+      {
+        from: "Lujain Orders <contact@lujainemb.com>",
+        to: [adminEmail],
+        replyTo: data.customer.email || adminEmail,
+        subject: `🛍️ New Order: ${data.orderNumber} - ${data.customer.firstName} ${data.customer.lastName}`,
+        html: emailHtml,
+      },
+      `Order alert to ${adminEmail}`
+    );
   } catch (error) {
     console.error("[Resend Error] Failed to send order email alert:", error);
   }
@@ -156,9 +192,11 @@ export async function sendInquiryAlertToAdmin(data: {
   inquiryType?: string;
   message: string;
 }) {
+  const resend = getResendClient();
+  const adminEmail = getAdminEmail();
   if (!resend) {
     console.warn(
-      "[Resend Alert] Skipping email alert because RESEND_API_KEY is not set in .env.local"
+      "[Resend Alert] Skipping email alert because RESEND_API_KEY is not set."
     );
     return;
   }
@@ -202,19 +240,25 @@ export async function sendInquiryAlertToAdmin(data: {
   `;
 
   try {
-    await resend.emails.send({
-      from: "Lujain Concierge <contact@lujainemb.com>",
-      to: [ATELIER_ADMIN_EMAIL],
-      subject: `💌 New Salon Booking Request: ${data.fullName}`,
-      html: emailHtml,
-    });
-    console.log(`[Resend] Inquiry alert sent to ${ATELIER_ADMIN_EMAIL}`);
+    await sendEmailSafely(
+      resend,
+      {
+        from: "Lujain Concierge <contact@lujainemb.com>",
+        to: [adminEmail],
+        replyTo: data.email || adminEmail,
+        subject: `💌 New Salon Booking Request: ${data.fullName}`,
+        html: emailHtml,
+      },
+      `Inquiry alert to ${adminEmail}`
+    );
   } catch (error) {
     console.error("[Resend Error] Failed to send inquiry email alert:", error);
   }
 }
 
 export async function sendOrderConfirmationToCustomer(data: OrderEmailData) {
+  const resend = getResendClient();
+  const adminEmail = getAdminEmail();
   if (!resend) {
     console.warn(
       "[Resend Alert] Skipping customer confirmation email because RESEND_API_KEY is not set."
@@ -310,20 +354,17 @@ export async function sendOrderConfirmationToCustomer(data: OrderEmailData) {
   `;
 
   try {
-    const result = await resend.emails.send({
-      from: "Lujain Atelier <contact@lujainemb.com>",
-      to: [data.customer.email],
-      subject: `Order Confirmation: ${data.orderNumber} | LUJAIN ATELIER`,
-      html: emailHtml,
-    });
-
-    if (result.error) {
-      console.warn(
-        `[Resend Customer Confirmation] Notice: ${result.error.message}`
-      );
-    } else {
-      console.log(`[Resend] Order confirmation successfully sent to client: ${data.customer.email}`);
-    }
+    await sendEmailSafely(
+      resend,
+      {
+        from: "Lujain Atelier <contact@lujainemb.com>",
+        to: [data.customer.email],
+        replyTo: adminEmail,
+        subject: `Order Confirmation: ${data.orderNumber} | LUJAIN ATELIER`,
+        html: emailHtml,
+      },
+      `Customer confirmation to ${data.customer.email}`
+    );
   } catch (error) {
     console.error("[Resend Error] Failed to send customer confirmation email:", error);
   }

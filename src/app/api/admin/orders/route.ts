@@ -2,12 +2,9 @@ import { NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY || "re_placeholder");
-
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 
 const ALLOWED_STATUSES = [
-  "pending",
   "confirmed",
   "crafting",
   "shipped",
@@ -70,11 +67,16 @@ export async function GET() {
 export async function PATCH(request: Request) {
   // Helper to send email notifications via Resend
   async function sendStatusEmail(order: any) {
-
-    const adminEmail = process.env.ATELIER_NOTIFICATION_EMAIL || "contact@lujainemb.com";
+    const apiKey = process.env.RESEND_API_KEY?.trim() || "";
+    if (!apiKey) {
+      console.warn("[Resend] RESEND_API_KEY is not set; skipping status email");
+      return;
+    }
+    const resend = new Resend(apiKey);
+    const adminEmail = process.env.ATELIER_NOTIFICATION_EMAIL?.trim() || "contact@lujainemb.com";
     const orderNumber = order.order_number ?? order.id ?? "";
     const status = order.status ?? "";
-    const email = order.email ?? "";
+    const email = (order.email ?? "").trim();
     const firstName = order.first_name ?? "";
     const subject = `Order ${orderNumber} ${status.charAt(0).toUpperCase() + status.slice(1)}`;
     const body = `Hello ${firstName},\n\nYour order #${orderNumber} status has been updated to **${status}**.\n\nThank you for choosing Lujain Dubai.\n\nBest regards,\nLujain Atelier`;
@@ -84,13 +86,18 @@ export async function PATCH(request: Request) {
       return;
     }
     try {
-      await resend.emails.send({
+      const result = await resend.emails.send({
         from: "Lujain <contact@lujainemb.com>",
         to: [email, adminEmail],
+        replyTo: adminEmail,
         subject,
         html: `<p>${body.replace(/\n/g, "<br>")}</p>`,
       });
-      console.log('✅ Email sent successfully');
+      if (result.error) {
+        console.error("❌ Failed to send status email:", result.error.message);
+      } else {
+        console.log("✅ Status email sent successfully:", result.data?.id || "ok");
+      }
     } catch (e) {
       console.error('❌ Failed to send status email', e);
     }
