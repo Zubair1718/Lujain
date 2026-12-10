@@ -27,7 +27,7 @@ export default function Footer() {
           </p>
           <div className="footer-socials">
             <a
-              href="https://instagram.com"
+              href="https://www.instagram.com/lujain.dubai/"
               target="_blank"
               rel="noopener noreferrer"
               className="social-btn"
@@ -40,18 +40,18 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="https://tiktok.com"
+              href="https://www.facebook.com/lujain.dubai"
               target="_blank"
               rel="noopener noreferrer"
               className="social-btn"
-              aria-label="TikTok"
+              aria-label="Facebook"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
               </svg>
             </a>
             <a
-              href="https://wa.me/971501234567"
+              href="https://wa.me/971544739261"
               target="_blank"
               rel="noopener noreferrer"
               className="social-btn"
@@ -81,7 +81,7 @@ export default function Footer() {
           <h5>{isAr ? 'خدمة العملاء' : 'Client Services'}</h5>
           <ul>
             <li>
-              <a href="https://wa.me/971501234567" target="_blank" rel="noopener noreferrer">
+              <a href="https://wa.me/971544739261" target="_blank" rel="noopener noreferrer">
                 {isAr ? 'دليل أخذ المقاسات بدقة' : 'Custom Sizing Consultation'}
               </a>
             </li>

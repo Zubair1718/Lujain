@@ -58,7 +58,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     },
     ctaSecondary: {
       label: { en: "WHATSAPP STYLING CONCIERGE", ar: "المساعد الشخصي عبر واتساب" },
-      href: "https://wa.me/971501234567"
+      href: "https://wa.me/971544739261"
     }
   }
 ];
@@ -378,8 +378,8 @@ export const GARMENTS: GarmentItem[] = [
 
 export const CONCIERGE = {
   brandName: { en: "LUJAIN ATELIER DUBAI", ar: "لُوجَين أتيليه دبي" },
-  whatsappNumber: "+971501234567",
-  whatsappUrl: "https://wa.me/971501234567",
+  whatsappNumber: "+971544739261",
+  whatsappUrl: "https://wa.me/971544739261",
   email: "contact@lujainemb.com",
   address: {
     en: "Building 7, Dubai Design District (d3), Dubai, UAE",

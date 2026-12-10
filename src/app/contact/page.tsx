@@ -221,14 +221,14 @@ export default function ContactPage() {
 
                   <div>
                     <p style={{ margin: "0 0 2px", fontWeight: 600, color: "#0E1015" }}>{isAr ? "الكونسيرج المباشر" : "Direct Concierge"}</p>
-                    <p style={{ margin: "0 0 2px" }}>{isAr ? "الهاتف: 0000 290 4 971+" : "Phone: +971 4 290 0000"}</p>
+                    <p style={{ margin: "0 0 2px" }}>{isAr ? "الهاتف: +971544739261" : "Phone: +971544739261"}</p>
                     <a
-                      href="https://wa.me/971501234567"
+                      href="https://wa.me/971544739261"
                       target="_blank"
                       rel="noopener noreferrer"
                       style={{ color: "#C5A059", textDecoration: "none", fontWeight: 500 }}
                     >
-                      {isAr ? "واتساب: 4567 123 50 971+ (محادثة فورية) ←" : "WhatsApp: +971 50 123 4567 (Instant Chat) →"}
+                      {isAr ? "واتساب: +971544739261 (محادثة فورية) ←" : "WhatsApp: +971544739261 (Instant Chat) →"}
                     </a>
                   </div>
                 </div>
@@ -248,7 +248,7 @@ export default function ContactPage() {
                     : "For clientele seeking utmost privacy, our master fitter and stylist can bring custom fabric selections and silhouette samples directly to your residence across Dubai, Abu Dhabi, and Sharjah."}
                 </p>
                 <a
-                  href="https://wa.me/971501234567"
+                  href="https://wa.me/971544739261"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-solid-light"

@@ -164,7 +164,7 @@ export default function CheckoutPage() {
               </p>
               <div style={{ padding: "16px", backgroundColor: "#FAFAFC", border: "1px solid #DDE2EC", borderRadius: "8px", fontSize: "13px", color: "#6E7687", marginBottom: "32px", textAlign: isAr ? "right" : "left" }}>
                 <p style={{ margin: "0 0 6px" }}>
-                  <strong style={{ color: "#0E1015" }}>{isAr ? "الخط الساخن للكونسيرج: " : "Concierge Hotline: "}</strong> +971 4 290 0000
+                  <strong style={{ color: "#0E1015" }}>{isAr ? "الخط الساخن للكونسيرج: " : "Concierge Hotline: "}</strong> +971544739261
                 </p>
                 <p style={{ margin: 0 }}>
                   <strong style={{ color: "#0E1015" }}>{isAr ? "مقر الدار: " : "Atelier Location: "}</strong>

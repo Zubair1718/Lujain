@@ -1,0 +1,87 @@
+---
+title: "LUJAIN Dubai — End-to-End QA & Website Test Cases"
+domain: "https://lujainemb.com"
+lastUpdated: "2026-12-10"
+---
+
+# LUJAIN Dubai (`لُوجَين`) — Complete Website Test Suite
+
+Use this checklist to verify every page, flow, integration, and edge case on `https://lujainemb.com` (and `https://www.lujainemb.com`) after any deployment.
+
+---
+
+## 1. Domain, SSL & Core Navigation
+
+| ID | Area | Steps | Expected Result |
+| :--- | :--- | :--- | :--- |
+| TC-01 | Primary Domain & SSL | Open `https://lujainemb.com` and `https://www.lujainemb.com` | Both load `200 OK` over valid HTTPS with no certificate warnings. |
+| TC-02 | Header Navigation (Desktop) | Click all top nav links (`Collections`, `Bespoke Atelier`, `Ready to Wear`, `The Atelier`, `Contact`) | Each route loads cleanly; header remains aligned with gold `LUJAIN` lockup. |
+| TC-03 | Mobile Header & Drawer | Resize to `<= 768px` (or open on mobile), tap hamburger menu | Centered `LUJAIN` logo; drawer opens with working category & page links and `+971544739261` concierge number. |
+| TC-04 | Direct `/checkout` Guard | With an **empty** shopping bag, type `https://lujainemb.com/checkout` directly in the browser | Page does **not** render the checkout form; immediately redirects to `/collections`. |
+| TC-05 | Legal & Info Pages | Visit `/atelier`, `/faq`, `/privacy`, `/terms` | All pages render without console/500 errors and show `contact@lujainemb.com` & `+971544739261`. |
+
+---
+
+## 2. Branding, Social Links & Contact Info
+
+| ID | Area | Steps | Expected Result |
+| :--- | :--- | :--- | :--- |
+| TC-06 | TikTok Removed | Inspect Footer (homepage & inner pages) and Header | No TikTok icon or link appears anywhere on the site. |
+| TC-07 | Instagram Link | Click Instagram icon in Header and Footer | Opens `https://www.instagram.com/lujain.dubai/` in a new tab. |
+| TC-08 | Facebook Link | Click Facebook icon in Header and Footer | Opens `https://www.facebook.com/lujain.dubai` in a new tab. |
+| TC-09 | WhatsApp & Phone Format | Check WhatsApp buttons (Header, Footer, Floating Widget, `/contact`, `/faq`, `/checkout`) | All WhatsApp links open `https://wa.me/971544739261`; displayed phone number is `+971544739261` (no spaces). |
+| TC-10 | Currency & Spelling | Check prices and brand text across `/`, `/collections`, `/cart`, `/checkout` | All prices are strictly in **AED**; spelling is `LUJAIN` / `Lujain` and `لُوجَين`. |
+
+---
+
+## 3. Bilingual (EN / AR) & Floating Widgets
+
+| ID | Area | Steps | Expected Result |
+| :--- | :--- | :--- | :--- |
+| TC-11 | Language Switch | Switch language from `EN` to `AR` (header toggle or mobile floating pill) | Layout flips to RTL, Arabic fonts apply, navigation/product/checkout copy translates, and choice persists on refresh. |
+| TC-12 | Floating Widgets | Drag or dismiss the floating WhatsApp button / mobile language pill | Widget moves smoothly or dismisses cleanly without blocking page buttons. |
+
+---
+
+## 4. Collections, Product Detail, Cart & Wishlist
+
+| ID | Area | Steps | Expected Result |
+| :--- | :--- | :--- | :--- |
+| TC-13 | Category & Order-Type Filters | On `/collections`, filter by category (`Jalabiyas`, `Moroccan Kaftans`, `Cape Sets`, etc.) and Order Type (`All`, `Bespoke Order`, `Ready to Wear`) | Product grid updates accurately to match active filters. |
+| TC-14 | Sorting | Test `New to Old`, `Old to New`, `Price: Low to High`, `Price: High to Low` | Grid reorders correctly; discounted items show sale badge and strikethrough original price. |
+| TC-15 | Product Detail Gallery | Open `/products/[slug]`, click thumbnail images | Main image switches cleanly across all gallery angles. |
+| TC-16 | Wishlist | Click heart icon on a product, open Wishlist drawer | Item appears in Wishlist drawer, persists across reload, and can be removed. |
+| TC-17 | Shopping Bag (Cart) | Select size, click **Add to Bag**, adjust quantity in Cart drawer & `/cart` | Subtotal updates in AED; delivery is `AED 35` under `AED 250` and `Complimentary` (`0`) at `AED 250+`. |
+
+---
+
+## 5. Promo Codes, Checkout & Order Emails
+
+| ID | Area | Steps | Expected Result |
+| :--- | :--- | :--- | :--- |
+| TC-18 | Promo Code Validation | On `/checkout`, enter an invalid code, then a valid active promo code | Invalid code shows error; valid code applies percentage discount to summary total. |
+| TC-19 | Place Order & Auto-Confirm | Fill checkout form with a real test email and submit | Order succeeds (`201`), shows **Order Received with Pleasure** + `LOJ-2026-XXXX` reference, and clears bag without redirecting away. |
+| TC-20 | Admin Order Alert Email | Check `contact@lujainemb.com` inbox after TC-19 | Admin alert email arrives from `Lujain Orders <contact@lujainemb.com>` with items, total, and WhatsApp link. |
+| TC-21 | Customer Confirmation Email | Check the customer email inbox (and Spam) used in TC-19 | Customer receipt arrives from `Lujain Atelier <contact@lujainemb.com>` with order summary and `+971544739261` hotline. |
+| TC-22 | Auto-Confirmed Status | Check `/admin` → Orders for the new order from TC-19 | Order status is immediately **`confirmed`** (no `pending` status). |
+
+---
+
+## 6. Contact & Private Salon Inquiries
+
+| ID | Area | Steps | Expected Result |
+| :--- | :--- | :--- | :--- |
+| TC-23 | Submit Inquiry | On `/contact`, submit the inquiry/booking form | Success confirmation appears on page. |
+| TC-24 | Inquiry Email & Admin View | Check `contact@lujainemb.com` inbox and `/admin` → **Inquiries** tab | Alert email arrives from `Lujain Concierge <contact@lujainemb.com>`, and inquiry appears in `/admin` with working WhatsApp/email/delete actions. |
+
+---
+
+## 7. Admin Dashboard (`/admin`) & Security
+
+| ID | Area | Steps | Expected Result |
+| :--- | :--- | :--- | :--- |
+| TC-25 | Admin Login & Guard | Visit `/admin` logged out, enter wrong password, then correct `ADMIN_PASSWORD` | Wrong password returns `401`; correct password loads Overview dashboard. |
+| TC-26 | Order Status Update Email | In `/admin` → Orders, change an order status (e.g. `confirmed` → `crafting` or `shipped`) | Dropdown only lists `confirmed`, `crafting`, `shipped`, `delivered`, `cancelled` (no `pending`); status updates and sends email to both customer & `contact@lujainemb.com`. |
+| TC-27 | Product Create / Discount / Upload | In `/admin` → Products, upload WebP images, apply/remove a discount | Images upload to Supabase `product-images` bucket and discount reflects on `/collections`. |
+| TC-28 | Promo Code CRUD | In `/admin` → Promo Codes, create a test code, verify on `/checkout`, then delete it | Created code works at checkout and disappears immediately after deletion. |
+| TC-29 | Auto-Logout on Leave / Inactivity | Navigate away from `/admin` (or click Storefront link), then click Back to `/admin` | Session is cleared and `/admin` requires re-authentication. |

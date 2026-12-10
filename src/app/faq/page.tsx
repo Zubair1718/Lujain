@@ -45,7 +45,7 @@ export default function FaqPage() {
             </p>
             <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "16px" }}>
               <a
-                href="https://wa.me/971501234567"
+                href="https://wa.me/971544739261"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-solid-dark"

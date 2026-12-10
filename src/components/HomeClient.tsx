@@ -105,7 +105,7 @@ const HERO_SLIDES_DATA = [
     cta_secondary_en: 'WhatsApp Stylist',
     cta_secondary_ar: 'استشارة واتساب',
     link_primary: '#the-atelier',
-    link_secondary: 'https://wa.me/97142900000',
+    link_secondary: 'https://wa.me/971544739261',
   },
 ];
 
@@ -125,7 +125,7 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     drawer_kaftans: 'Moroccan Kaftans',
     drawer_capes: 'Cape Sets',
     drawer_address: 'Dubai Design District (d3), UAE',
-    drawer_concierge: 'Concierge: +971 4 290 0000',
+    drawer_concierge: 'Concierge: +971544739261',
     dd_all: 'All Creations',
     dd_jalabiyas: 'Bespoke Jalabiyas',
     dd_kaftans: 'Moroccan Kaftans',
@@ -232,7 +232,7 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     drawer_kaftans: 'قفاطين مغربية',
     drawer_capes: 'أطقم كيب',
     drawer_address: 'حي دبي للتصميم (d3)، الإمارات العربية المتحدة',
-    drawer_concierge: 'الكونسيرج: 0000 290 4 971+',
+    drawer_concierge: 'الكونسيرج: +971544739261',
     dd_all: 'جميع التصاميم',
     dd_jalabiyas: 'جلابيات مفصلة',
     dd_kaftans: 'قفاطين مغربية',

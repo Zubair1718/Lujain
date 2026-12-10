@@ -347,7 +347,7 @@ export async function sendOrderConfirmationToCustomer(data: OrderEmailData) {
         <div style="padding: 16px; background-color: #F8F9FC; border: 1px solid #E2E6EE; border-radius: 8px; font-size: 13px; color: #6E7687; text-align: center; line-height: 1.6;">
           <p style="margin: 0 0 6px; font-weight: 600; color: #0E1015;">What Happens Next?</p>
           <p style="margin: 0 0 8px;">Our atelier concierge will contact you via WhatsApp or phone to confirm sizing details and coordinate delivery.</p>
-          <p style="margin: 0; font-size: 12px;">Hotline: <strong style="color: #0E1015;">+971 4 290 0000</strong> · Dubai Design District (d3), Building 7</p>
+          <p style="margin: 0; font-size: 12px;">Hotline: <strong style="color: #0E1015;">+971544739261</strong> · Dubai Design District (d3), Building 7</p>
         </div>
       </div>
     </div>

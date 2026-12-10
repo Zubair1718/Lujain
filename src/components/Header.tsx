@@ -186,7 +186,7 @@ export default function Header() {
             }}
           >
             <p>{lang === 'ar' ? 'حي دبي للتصميم (d3)، الإمارات العربية المتحدة' : 'Dubai Design District (d3), UAE'}</p>
-            <p style={{ marginTop: '6px' }}>{lang === 'ar' ? 'الكونسيرج: 0000 290 4 971+' : 'Concierge: +971 4 290 0000'}</p>
+            <p style={{ marginTop: '6px' }}>{lang === 'ar' ? 'الكونسيرج: +971544739261' : 'Concierge: +971544739261'}</p>
           </div>
         </div>
       </div>

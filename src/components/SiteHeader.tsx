@@ -143,7 +143,7 @@ export default function SiteHeader({
               </button>
 
               <a
-                href="https://instagram.com/lujaindubai"
+                href="https://www.instagram.com/lujain.dubai/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden sm:inline-flex text-black hover:opacity-65 transition-opacity"
@@ -152,13 +152,11 @@ export default function SiteHeader({
                 <InstagramSvg className="w-[15px] h-[15px]" />
               </a>
               <a
-                href={buildWhatsAppUrl(
-                  "Hello Lujain Dubai, I would like to inquire about your collection."
-                )}
+                href="https://www.facebook.com/lujain.dubai"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hidden sm:inline-flex text-black hover:opacity-65 transition-opacity"
-                aria-label="Lujain Dubai on Facebook / Concierge"
+                aria-label="Lujain Dubai on Facebook"
               >
                 <FacebookSvg className="w-[15px] h-[15px]" />
               </a>

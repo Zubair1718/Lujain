@@ -66,7 +66,7 @@ export interface Product {
   createdOrder: number;
 }
 
-export const WHATSAPP_NUMBER = "971501234567";
+export const WHATSAPP_NUMBER = "971544739261";
 
 export function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
