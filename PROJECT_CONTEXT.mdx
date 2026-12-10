@@ -89,15 +89,20 @@ Required in **Cloudflare Runtime variables and secrets** (all 5) AND **Cloudflar
 - `c4ab4b1` — Fixed live `/` 500 error (`ENOENT` on Cloudflare Workers for `public/html-template/index.html`) by moving the extracted homepage HTML into `src/data/homeTemplate.ts` (`HOME_BODY_HTML`) and removing runtime `fs.readFileSync` from `src/app/page.tsx`.
 - Cloudflare Runtime Variables & Secrets (`ADMIN_PASSWORD`, `RESEND_API_KEY`, `ATELIER_NOTIFICATION_EMAIL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`) added in Cloudflare `lujain` Worker Settings → Runtime; live `/` (`200 OK`), `/admin` login, and order alert emails verified working.
 - `5120d95` — Added **Client Inquiries** tab in `/admin` (`src/app/api/admin/inquiries/route.ts` `GET`/`DELETE` + `Inquiries` tab in `AdminDashboardClient.tsx` with search, type filter, WhatsApp/email links, and delete).
-- Updated `metadataBase` and `openGraph.url` in `src/app/layout.tsx` from `lujaindubai.com` to `https://lujainemb.com`, and replaced all `lujaindubai.com`, `onboarding@resend.dev`, and personal Gmail fallback references in `src/lib/email.ts`, `src/app/api/admin/orders/route.ts`, `src/app/privacy/page.tsx`, and `src/data/storefront.ts` with `contact@lujainemb.com`.
-- `lujainemb.com` added to Cloudflare DNS (nameservers `jill.ns.cloudflare.com` & `kyle.ns.cloudflare.com` set in Namecheap) and verified **Active**.
+- `993b893` — Updated `metadataBase` and `openGraph.url` in `src/app/layout.tsx` to `https://lujainemb.com`, and replaced all `lujaindubai.com`, `onboarding@resend.dev`, and personal Gmail fallback references in `src/lib/email.ts`, `src/app/api/admin/orders/route.ts`, `src/app/privacy/page.tsx`, and `src/data/storefront.ts` with `contact@lujainemb.com`.
+- `lujainemb.com` added to Cloudflare DNS (nameservers `jill.ns.cloudflare.com` & `kyle.ns.cloudflare.com` set in Adnan's Namecheap account), verified **Active**, and both `lujainemb.com` and `www.lujainemb.com` attached as Custom Domains on the `lujain` Worker (after clearing Namecheap's imported parking `A`/`CNAME` records).
 
 ---
 
-## 6. Current State & Immediate Next Steps (Going Live on `lujainemb.com`)
-1. **Attach Custom Domains to `lujain` Worker:**
-   - Go to **Workers & Pages → `lujain` → Settings → Domains & Routes → + Add → Custom domain** and add `lujainemb.com` and `www.lujainemb.com` (with **SSL/TLS** set to **Full (strict)**).
-2. **Verify `lujainemb.com` in Resend & Update Keys:**
-   - Ensure `contact@lujainemb.com` MX/DNS records are present in Cloudflare DNS before signing up/verifying in Resend.
-   - Add `lujainemb.com` in Resend → **Domains**, add its DKIM/SPF DNS records in Cloudflare DNS, and update `RESEND_API_KEY` and `ATELIER_NOTIFICATION_EMAIL` (`contact@lujainemb.com`) in Cloudflare Worker Runtime Variables & Secrets.
-3. **Supabase Storage Bucket (if not yet created):** Ensure public bucket `product-images` exists in Supabase Storage with `INSERT` + `SELECT` policies so `/admin` direct image upload works live.
+## 6. Current State & Immediate Next Steps (Next Chat)
+1. **Cloudflare SSL/TLS & Live Domain Check:**
+   - Confirm **`lujainemb.com` → SSL/TLS → Overview** is set to **Full (strict)**.
+   - Confirm `https://lujainemb.com` and `https://www.lujainemb.com` load the live site (`200 OK`).
+2. **Email / Resend Setup with `contact@lujainemb.com` (Zero-Downtime Order):**
+   - Check **Cloudflare → `lujainemb.com` → DNS → Records** to ensure `MX` (and SPF) records for `contact@lujainemb.com` are present so it can receive email.
+   - Sign up for a dedicated Resend account using `contact@lujainemb.com` (keep old Resend key active until tested).
+   - In the new Resend account, add & verify `lujainemb.com` (**Domains → Add Domain** → add DKIM/SPF records in Cloudflare DNS).
+   - Generate a new `RESEND_API_KEY` and update **`RESEND_API_KEY`** + **`ATELIER_NOTIFICATION_EMAIL`** (`contact@lujainemb.com`) in **Cloudflare → `lujain` → Settings → Variables and Secrets** (and `.env.local`).
+   - Test a live order / status email, then delete the old Resend key/account.
+3. **Supabase Storage Bucket (if not yet created):**
+   - Ensure public bucket `product-images` exists in Supabase Storage with `INSERT` + `SELECT` policies so `/admin` direct image upload works live.
